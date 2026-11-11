@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 1 record(s) for SE x food_nonalcoholic_beverages. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "SE-food_nonalcoholic_beverages-swedish-language-livsfs-2014-4",
+   "market": "SE",
+   "tier": 1,
+   "product_category": "food_nonalcoholic_beverages",
+   "product_subcategory": "prepacked food and beverages (incl. alcoholic beverages as foods)",
+   "requirement": "Mandatory food information on food sold in Sweden must be given in Swedish (or a language that differs only insignificantly from Swedish); multiple languages are allowed. LIVSFS 2014:4 also sets national rules for non-prepacked food (allergens, meat origin in restaurants from 2025-03-01).",
+   "regulation": "Livsmedelsverkets föreskrifter LIVSFS 2014:4 om livsmedelsinformation (consolidated incl. LIVSFS 2025:2); Regulation (EU) 1169/2011 Art. 15",
+   "authority": "Livsmedelsverket (Swedish Food Agency)",
+   "authority_type": "national",
+   "physical_label_impact": "Swedish-language version of all FIC mandatory particulars on the pack (stickering allowed).",
+   "digital_label_impact": "Language requirement applies to the mandatory label; a Swedish QR page does not replace on-pack Swedish particulars. TwinLabel can serve sv-SE content variants for supplementary information.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Swedish mandatory particulars must be physically on pack.",
+   "fields_symbols_languages": "Swedish; FIC Art. 9 particulars; min. x-height 1.2/0.9 mm",
+   "exceptions": "Non-prepacked foods: info may be oral/written per LIVSFS 8-11 c §§.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://www.livsmedelsverket.se/4ae949/globalassets/om-oss/lagstiftning/livsmedelsinfo-till-konsum---markning/livsfs-2014-4-kons-2025-2.pdf",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + pdftotext",
+    "note": "Text: information shall be given in Swedish; another language allowed if it differs only insignificantly from Swedish"
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "IT",
+ "product_category": "cosmetics_personal_care",
+ "record_id": "IT-cosmetics_personal_care-dm-27-09-2018-italian",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": "v002 records: IT-cosmetics_personal_care-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)",
+ "after": "v003: Replaced the placeholder (v002) with verified record IT-cosmetics_personal_care-dm-27-09-2018-italian (DM Salute 27 settembre 2018 art. 3: Italian for Art. 19(1)(b),(c),(d),(f) and 19(2)-(4); sanctions D.Lgs. 204/2015 art. 13). New/revised record_ids: IT-cosmetics_personal_care-dm-27-09-2018-italian.",
+ "source_url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.progressivo=0&art.idArticolo=3&art.versione=1&art.codiceRedazionale=18A07468&art.dataPubblicazioneGazzetta=2018-11-23&art.idGruppo=1&art.idSottoArticolo1=10&art.idSottoArticolo=1&art.flagTipoArticolo=0",
+ "confidence": "high",
+ "materiality_note": "Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions)."
+}

@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"detected_at\": \"2026-10-14\",\n \"market\": \"IT\",\n \"product_category\": \"alcoholic_beverages_spirits\",\n \"record_id\": \"IT-alcoholic_beverages_spirits-lotto-dlgs-231-2017\",\n \"change_type\": \"new_evidence\",\n \"material\": false,\n \"before\": \"v002 records: IT-alcoholic_beverages_spirits-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)\",\n \"after\": \"v003: Replaced the placeholder (v002) with two verified Italian national records: lot indication preceded by 'L' (D.Lgs. 231/2017 art. 17, Dir. 2011/91/EU transposition) and Italian-language consumer information (Codice del consumo art. 9; scope caveat art. 8). Wine e-label rules remain EU-level (EU records apply). New/revised record_ids: IT-alcoholic_beverages_spirits-lotto-dlgs-231-2017, IT-alcoholic_beverages_spirits-italian-language.\",\n \"source_url\": \"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2017-12-15;231~art17\",\n \"confidence\": \"medium\",\n \"materiality_note\": \"Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions).\"\n}",
+  "content_sha256": "d500b69f1cba697e19602728eb07812659ccd114b0278f8a0054a70e0bb4aa6d",
+  "content_size_bytes": 1208,
+  "created_at": "2026-10-14T14:52:41.917882Z",
+  "created_by": {
+    "session_id": "sesn_01AGtPpkhqKqdVFXqUHHLFye",
+    "type": "session_actor"
+  },
+  "id": "memver_017SAAov7oAK6PsZ5hZJMa8u",
+  "memory_id": "mem_01BGBbvDP7ZcEPBhab7riS7y",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/changelog/2026-10-14-007-IT-alcoholic_beverages_spirits.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

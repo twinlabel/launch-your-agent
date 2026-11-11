@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline for SE x alcoholic_beverages_spirits (revision round of run 2026-10-14): explicit cell-status record — no national deviation verified; EU records apply.",
+ "records": [
+  {
+   "record_id": "SE-alcoholic_beverages_spirits-national-deviation-status",
+   "market": "SE",
+   "tier": 1,
+   "product_category": "alcoholic_beverages_spirits",
+   "product_subcategory": "cell status: EU baseline applies; national deviations not verified",
+   "requirement": "NO Sweden-specific consumer-labelling deviation for alcoholic_beverages_spirits was verified in this run. The EU-level requirements apply in Sweden (directly, or via national transposition for directives): see records EU-alcoholic_beverages_spirits-wine-e-label, EU-alcoholic_beverages_spirits-wine-package-2026-471, EU-alcoholic_beverages_spirits-spirits-ingredient-exemption. Still to verify for Sweden: national language requirements for wine/spirits labels and e-labels, national health warnings, and national ingredient-listing measures permitted by FIC Art. 41. Requires verification — absence of a record is not evidence that no national rule exists.",
+   "regulation": "Regulation (EU) No 1308/2013 Art. 119 as amended (wine e-label); Regulation (EU) No 1169/2011; Regulation (EU) 2019/787 — as applicable in Sweden",
+   "authority": "European Commission (EU rules); Sweden national competent authorities (not individually verified in this run)",
+   "authority_type": "EU",
+   "physical_label_impact": "Physical requirements as in the referenced EU records; national-language versions of mandatory particulars are expected where the EU act lets Member States set the language — requires verification.",
+   "digital_label_impact": "Digital eligibility as in the referenced EU records; no national rule widening or restricting digital presentation was verified.",
+   "digital_presentation": "allowed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Assume the EU physical-label requirements apply in full until national rules are verified.",
+   "fields_symbols_languages": "National language for Sweden — not verified in this run",
+   "exceptions": null,
+   "status": "uncertain",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Cell-status record: no national deviation verified, so no national date exists to report; EU dates are in the referenced EU records.",
+    "publication_date": "Cell-status record (source is the applicable EU act; see EU records for publication dates).",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://publications.europa.eu/resource/celex/32021R2117",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "low",
+   "cell_status": "no_national_deviation_verified",
+   "applies_eu_records": [
+    "EU-alcoholic_beverages_spirits-wine-e-label",
+    "EU-alcoholic_beverages_spirits-wine-package-2026-471",
+    "EU-alcoholic_beverages_spirits-spirits-ingredient-exemption"
+   ],
+   "verification": {
+    "method": "EU act verified (see referenced EU records); national sources not researched for this cell in this run",
+    "note": "Explicit per-cell statement that no national deviation was verified"
+   }
+  }
+ ]
+}

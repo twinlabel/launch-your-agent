@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"version\": 1,\n \"written_at\": \"2026-10-14\",\n \"supersedes\": null,\n \"change_summary\": \"Initial baseline (run 2026-10-14): 1 record(s) for CA x food_nonalcoholic_beverages. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.\",\n \"records\": [\n  {\n   \"record_id\": \"CA-food_nonalcoholic_beverages-front-of-package-symbol\",\n   \"market\": \"CA\",\n   \"tier\": 2,\n   \"product_category\": \"food_nonalcoholic_beverages\",\n   \"product_subcategory\": \"prepackaged foods high in saturated fat, sugars and/or sodium\",\n   \"requirement\": \"Prepackaged foods meeting or exceeding thresholds for saturated fat, sugars or sodium must display the bilingual black-and-white 'High in' magnifying-glass nutrition symbol on the principal display panel; transition ended 31 December 2025 and CFIA applies normal enforcement from 1 January 2026 (products made/imported before that date may still be sold).\",\n   \"regulation\": \"Food and Drug Regulations as amended (Nutrition Symbols, Other Labelling Provisions, Vitamin D and Hydrogenated Fats or Oils), SOR/2022-168\",\n   \"authority\": \"Health Canada / Canadian Food Inspection Agency (CFIA)\",\n   \"authority_type\": \"national\",\n   \"physical_label_impact\": \"Physical bilingual FOP symbol on PDP; Canada-specific artwork distinct from any US FOP box.\",\n   \"digital_label_impact\": \"Not satisfiable digitally.\",\n   \"digital_presentation\": \"not_addressed\",\n   \"digital_insufficient\": true,\n   \"physical_change_required_note\": \"Physical symbol required.\",\n   \"fields_symbols_languages\": \"'High in / \u00c9lev\u00e9 en' symbol; English and French\",\n   \"exceptions\": \"Exempt foods (e.g. fresh fruit/veg, some dairy) and prohibited categories.\",\n   \"status\": \"in_force\",\n   \"deadline_class\": \"confirmed\",\n   \"effective_or_deadline_date\": \"2026-01-01\",\n   \"enforcement_date\": null,\n   \"date_not_confirmed\": false,\n   \"null_reasons\": {\n    \"enforcement_date\": \"No separate enforcement date published by the source; enforcement follows the application/effective date.\",\n    \"publication_date\": \"The source page does not display a publication or last-updated date that could be confirmed.\"\n   },\n   \"source_url\": \"https://inspection.canada.ca/en/food-labels/labelling/nutrition-labelling-regulations\",\n   \"source_type\": \"enforcement_notice\",\n   \"source_status\": \"verified\",\n   \"publication_date\": null,\n   \"last_verified_date\": \"2026-10-14\",\n   \"confidence\": \"high\",\n   \"verification\": {\n    \"method\": \"curl HTTP 200 (title: Notice to industry \u2013 Compliance and enforcement approach for FOP nutrition labelling effective January 1, 2026)\",\n    \"note\": \"Health Canada FOP page returned HTTP 503 to curl in this run\"\n   }\n  }\n ]\n}",
+  "content_sha256": "6afcb5584692714f3513bc2ccded80dfd4ccf2b5461d58a4e4122a433e2913d4",
+  "content_size_bytes": 2670,
+  "created_at": "2026-10-14T13:50:52.954203Z",
+  "created_by": {
+    "session_id": "sesn_01HK8FjABfW2afEjpqXnxm6j",
+    "type": "session_actor"
+  },
+  "id": "memver_0174fy27J4mX8JCUgxShTagy",
+  "memory_id": "mem_01EiiqEhpha7ou3S37JYwGip",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/baseline/CA/food_nonalcoholic_beverages/v001.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

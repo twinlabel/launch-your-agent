@@ -1,0 +1,13 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "ES",
+ "product_category": "electronics",
+ "record_id": "ES-electronics-rd-110-2015-weee-marking",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": "v002 records: ES-electronics-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)",
+ "after": "v003: Replaced the placeholder (v002) with two verified records: ES-electronics-rd-110-2015-weee-marking (crossed bin, UNE-EN 50419 date mark, battery-removal instruction) and ES-electronics-rd-1468-1988-spanish-labelling (Spanish mandatory; electrical data; durable goods may use accompanying leaflets). New/revised record_ids: ES-electronics-rd-110-2015-weee-marking, ES-electronics-rd-1468-1988-spanish-labelling.",
+ "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-1762",
+ "confidence": "high",
+ "materiality_note": "Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions)."
+}

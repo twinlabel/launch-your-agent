@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"detected_at\": \"2026-10-14\",\n \"market\": \"DE\",\n \"product_category\": \"clothing_textiles\",\n \"record_id\": \"DE-clothing_textiles-textilkennzg-german\",\n \"change_type\": \"new_evidence\",\n \"material\": false,\n \"before\": \"v002 records: DE-clothing_textiles-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)\",\n \"after\": \"v003: Replaced the placeholder (v002) with verified record DE-clothing_textiles-textilkennzg-german (TextilKennzG \u00a7 4: fibre labelling in German, also for distance/online offers; other languages only in addition) \u2014 sourced from LAVE NRW market-surveillance Merkblatt (2025-04-01) because gesetze-im-internet.de was unreachable. New/revised record_ids: DE-clothing_textiles-textilkennzg-german.\",\n \"source_url\": \"https://www.lave.nrw.de/system/files/media/document/file/2025-04-01_merkblatt-und-hersteller-undhanderpflichten_v04.pdf\",\n \"confidence\": \"high\",\n \"materiality_note\": \"Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions).\"\n}",
+  "content_sha256": "cdd712b23a0c98439627cf250be07e3f87d05471fb7e23af89b80ad0ffa598cf",
+  "content_size_bytes": 1157,
+  "created_at": "2026-10-14T14:52:41.449529Z",
+  "created_by": {
+    "session_id": "sesn_01AGtPpkhqKqdVFXqUHHLFye",
+    "type": "session_actor"
+  },
+  "id": "memver_01Ga9rAZatLZaDuSjZkBjSqq",
+  "memory_id": "mem_01GSzSuPg1ECY6sfMfoyLaCJ",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/changelog/2026-10-14-004-DE-clothing_textiles.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

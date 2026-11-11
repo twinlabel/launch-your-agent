@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "written_at": "2026-10-14",
+  "supersedes": "v001",
+  "change_summary": "Replaced the 'no national deviation verified' placeholder with verified record FR-food_nonalcoholic_beverages-french-language (loi Toubon art. 2 via DGCCRF fiche).",
+  "records": [
+    {
+      "record_id": "FR-food_nonalcoholic_beverages-french-language",
+      "market": "FR",
+      "tier": 1,
+      "product_category": "food_nonalcoholic_beverages",
+      "product_subcategory": "prepacked food and beverages sold in France",
+      "requirement": "Food labelling particulars for food sold in France must be in French (loi Toubon; FIC Art. 15 lets France require its language); menus and wine lists must also be in French. Other languages may be added.",
+      "regulation": "Loi n° 94-665 (loi Toubon) art. 2; Regulation (EU) 1169/2011 Art. 15",
+      "authority": "DGCCRF",
+      "authority_type": "national",
+      "physical_label_impact": "National-language version of all mandatory particulars must be printed on the pack or a firmly attached label/sticker; multilingual packs allowed.",
+      "digital_label_impact": "A national-language QR/landing page does NOT replace on-pack national-language particulars; TwinLabel can serve the same language as a supplementary variant.",
+      "digital_presentation": "not_addressed",
+      "digital_insufficient": true,
+      "physical_change_required_note": "Market-specific language text (or sticker) on pack.",
+      "fields_symbols_languages": "French",
+      "exceptions": null,
+      "status": "in_force",
+      "deadline_class": "unknown",
+      "effective_or_deadline_date": null,
+      "enforcement_date": null,
+      "date_not_confirmed": true,
+      "null_reasons": {
+        "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; original effective date not restated in this run; no upcoming deadline.",
+        "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+        "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+      },
+      "source_url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/lemploi-de-la-langue-francaise",
+      "source_type": "regulator_guidance",
+      "source_status": "verified",
+      "publication_date": null,
+      "last_verified_date": "2026-10-14",
+      "confidence": "high",
+      "verification": {
+        "method": "web_fetch",
+        "note": "DGCCRF fiche lists 'étiquetage' and 'cartes des vins et les menus'"
+      }
+    }
+  ]
+}

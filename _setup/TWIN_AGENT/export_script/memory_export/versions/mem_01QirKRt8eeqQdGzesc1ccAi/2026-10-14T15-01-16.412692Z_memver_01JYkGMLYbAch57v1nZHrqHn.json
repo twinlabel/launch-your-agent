@@ -1,0 +1,17 @@
+{
+  "content": "# Run report \u2014 2026-10-14 \u2014 topup (revision round)\n\nAddendum to runs/2026-10-14-topup.md (kept unmodified).\n\n- Grader finding: DE/healthcare_adjacent v003 cited MPDG \u00a7 8 but its source_url was the EC DG SANTE language table (EU compilation, not national primary source).\n- Fix: baseline/DE/healthcare_adjacent/v004.json \u2014 source_url now the Bundesgesetzblatt Teil I 2020 Nr. 23 (MPEUAnpG, Art. 1 = MPDG) PDF hosted by BMG:\n  https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/Gesetze_und_Verordnungen/GuV/M/Anpassung_des_Medizinprodukterechts.pdf\n  (curl HTTP 200; \u00a7 8 read verbatim; publication 2020-05-22; source_type official_journal; confidence high). Changelog 2026-10-14-019 (new_evidence, material false). monitoring-plan/v005 (+1 source, 72 total).\n- Fetch tip: when gesetze-im-internet.de is down (503 all day 2026-10-14), BMG hosts official BGBl PDFs of its laws under /fileadmin/Dateien/3_Downloads/Gesetze_und_Verordnungen/GuV/<letter>/ \u2014 same likely for BMEL (KosmetikV, NemV) \u2014 try for DE cosmetics/textiles statute upgrades next run.\n- Outputs regenerated: topup-records.json (27), baseline.json (68 cells / 115 records), topup-report.md (revision section).\n",
+  "content_sha256": "53559f88af3e224c57f94f5f45a50c3637da9e128a11cd9d160c69f4bcc79bf2",
+  "content_size_bytes": 1208,
+  "created_at": "2026-10-14T15:01:16.412692Z",
+  "created_by": {
+    "session_id": "sesn_01AGtPpkhqKqdVFXqUHHLFye",
+    "type": "session_actor"
+  },
+  "id": "memver_01JYkGMLYbAch57v1nZHrqHn",
+  "memory_id": "mem_01QirKRt8eeqQdGzesc1ccAi",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/runs/2026-10-14-topup-revision.md",
+  "redacted_by": null,
+  "type": "memory_version"
+}

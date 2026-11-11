@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 1 record(s) for CA x cosmetics_personal_care. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "CA-cosmetics_personal_care-fragrance-allergen-disclosure",
+   "market": "CA",
+   "tier": 2,
+   "product_category": "cosmetics_personal_care",
+   "product_subcategory": "cosmetics sold in Canada",
+   "requirement": "Fragrance allergens (EU Annex III list incorporated by reference) above 0.01% rinse-off / 0.001% leave-on must be disclosed in the ingredient list: 24 allergens for all cosmetics from 12 April 2026; full List 2 for new cosmetics from 1 August 2026 and for existing products from 1 August 2028. For small packages the ingredient list may be on a website (QR permitted) if a bilingual statement with the URL is on the label.",
+   "regulation": "Cosmetic Regulations (C.R.C., c. 869) as amended by SOR/2024-63; Food and Drugs Act; CPLA",
+   "authority": "Health Canada (Consumer Product Safety Program)",
+   "authority_type": "national",
+   "physical_label_impact": "Update INCI lists on outer labels; bilingual identity/net quantity per CPLA.",
+   "digital_label_impact": "Digital ingredient list ALLOWED only for small packages that cannot legibly carry it, with a bilingual on-label statement and URL/QR; no account/personal data gate should be required.",
+   "digital_presentation": "allowed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Except small packages, the ingredient list must be physical.",
+   "fields_symbols_languages": "INCI; fragrance allergens; bilingual statements",
+   "exceptions": "Small packages (website/QR route); tags/tapes/cards affixed.",
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2028-08-01",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://www.canada.ca/en/health-canada/services/consumer-product-safety/reports-publications/industry-professionals/labelling-cosmetics.html",
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": "2026-04-24",
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "web_fetch",
+    "note": "Guide modified 2026-04-24; dates 2026-04-12 / 2026-08-01 / 2028-08-01 and small-package website/QR rule quoted"
+   }
+  }
+ ]
+}

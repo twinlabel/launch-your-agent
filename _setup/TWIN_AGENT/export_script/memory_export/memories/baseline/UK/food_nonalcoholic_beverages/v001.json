@@ -1,0 +1,118 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 3 record(s) for UK x food_nonalcoholic_beverages. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "UK-food_nonalcoholic_beverages-drs-scheme-labelling",
+   "market": "UK",
+   "tier": 1,
+   "product_category": "food_nonalcoholic_beverages",
+   "product_subcategory": "single-use drinks containers in scope of DRS (England and Northern Ireland)",
+   "requirement": "From 1 October 2027 a Deposit Return Scheme applies in England and Northern Ireland: in-scope filled drinks containers may only be supplied if placed on the market by a registered producer and carrying the scheme labelling; low-volume product lines (<5,000 units/year) are exempt from scheme labelling. The deposit management organisation will specify label details.",
+   "regulation": "Deposit Return Scheme regulations for England and Northern Ireland; Defra guidance (updated 2025-01-30)",
+   "authority": "Defra / Deposit Management Organisation",
+   "authority_type": "national",
+   "physical_label_impact": "New DRS mark/barcode on in-scope containers sold in England/NI (separate from Scotland/Wales and EU DRS marks).",
+   "digital_label_impact": "Not addressed; digital likely insufficient for scheme identification at return points.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "UK-specific container artwork needed.",
+   "fields_symbols_languages": "Scheme label (to be specified by DMO)",
+   "exceptions": "Low-volume lines <5,000 units/year.",
+   "status": "upcoming",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2027-10-01",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://www.gov.uk/guidance/deposit-return-scheme-drinks-producer-and-retailer-responsibilities",
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": "2025-01-30",
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "verification": {
+    "method": "GOV.UK content API (HTTP 200)",
+    "note": "Guidance last updated 2025-01-30; DMO label specification and any later timetable change not verified"
+   }
+  },
+  {
+   "record_id": "UK-food_nonalcoholic_beverages-nirms-not-for-eu",
+   "market": "UK",
+   "tier": 1,
+   "product_category": "food_nonalcoholic_beverages",
+   "product_subcategory": "retail food moved GB to Northern Ireland under NIRMS (incl. wine/spirits box-level)",
+   "requirement": "Goods moved from Great Britain to NI retail under the NI Retail Movement Scheme must be labelled 'Not for EU' (individual product labels for meat, dairy and, from 1 July 2025, further phase-3 goods; box/shelf rules for others; wine and spirits smallest container).",
+   "regulation": "Windsor Framework / NIRMS labelling requirements",
+   "authority": "Defra / FSA (NI) / DAERA",
+   "authority_type": "national",
+   "physical_label_impact": "Physical 'Not for EU' marking (print, sticker, emboss).",
+   "digital_label_impact": "Not satisfiable digitally.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Physical marking required.",
+   "fields_symbols_languages": "'Not for EU'",
+   "exceptions": "Exempt product lists by commodity code.",
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2025-07-01",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://www.gov.uk/guidance/labelling-requirements-for-certain-products-moving-from-great-britain-to-retail-premises-in-northern-ireland-under-the-retail-movement-scheme",
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": "2026-07-16",
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "GOV.UK content API (HTTP 200)",
+    "note": "Phase 3 from 1 July 2025 confirmed; a future UK-EU SPS agreement may change this — monitor"
+   }
+  },
+  {
+   "record_id": "UK-food_nonalcoholic_beverages-food-information-regulations",
+   "market": "UK",
+   "tier": 1,
+   "product_category": "food_nonalcoholic_beverages",
+   "product_subcategory": "prepacked food in GB",
+   "requirement": "Prepacked food in Great Britain must carry the retained FIC mandatory particulars in English (name, ingredients with allergen emphasis, nutrition, date mark, FBO name and UK address for GB, etc.). Northern Ireland follows EU FIC under the Windsor Framework.",
+   "regulation": "Retained Regulation (EU) 1169/2011 as it applies in GB; Food Information Regulations 2014",
+   "authority": "Food Standards Agency (FSA) / Food Standards Scotland; local authorities",
+   "authority_type": "national",
+   "physical_label_impact": "Physical label in English; UK business address for GB.",
+   "digital_label_impact": "No general digital substitution.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Physical particulars required.",
+   "fields_symbols_languages": "English; FIC particulars",
+   "exceptions": null,
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://www.food.gov.uk/business-guidance/packaging-and-labelling",
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "verification": {
+    "method": "curl HTTP 200 (title confirmed)",
+    "note": "Page body is script-rendered; detailed requirements not re-read in this run"
+   }
+  }
+ ]
+}

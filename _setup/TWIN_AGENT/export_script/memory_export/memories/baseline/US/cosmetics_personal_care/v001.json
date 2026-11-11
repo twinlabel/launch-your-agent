@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 1 record(s) for US x cosmetics_personal_care. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "US-cosmetics_personal_care-fda-ingredient-labeling",
+   "market": "US",
+   "tier": 1,
+   "product_category": "cosmetics_personal_care",
+   "product_subcategory": "cosmetics (FD&C Act / FPLA)",
+   "requirement": "Cosmetic labels must declare ingredients in descending order of predominance on the package (fragrance/flavor may be listed as such); MoCRA additionally requires a domestic contact for adverse-event reporting and will require fragrance-allergen labeling once FDA issues its rule (MoCRA items not re-verified in this run).",
+   "regulation": "21 CFR 701.3; Fair Packaging and Labeling Act; Modernization of Cosmetics Regulation Act of 2022 (MoCRA)",
+   "authority": "FDA (Office of Cosmetics and Colors)",
+   "authority_type": "FDA",
+   "physical_label_impact": "Ingredient declaration on the outer package label (off-package options for small packages per 21 CFR 701.3).",
+   "digital_label_impact": "No FDA rule allows a QR/website to replace the ingredient declaration.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Physical ingredient list required.",
+   "fields_symbols_languages": "Ingredient names per 21 CFR 701.3; English",
+   "exceptions": "Small package / display panel provisions in 701.3.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://www.ecfr.gov/current/title-21/section-701.3",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "verification": {
+    "method": "eCFR versioner API (HTTP 200) text",
+    "note": "Effective date shown is historical; MoCRA label provisions and fragrance allergen rule status require verification (FDA site blocks automated fetch)"
+   }
+  }
+ ]
+}

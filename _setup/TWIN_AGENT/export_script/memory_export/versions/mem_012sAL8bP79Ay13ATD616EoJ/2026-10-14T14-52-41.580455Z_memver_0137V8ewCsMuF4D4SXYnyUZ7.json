@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"detected_at\": \"2026-10-14\",\n \"market\": \"DE\",\n \"product_category\": \"cosmetics_personal_care\",\n \"record_id\": \"DE-cosmetics_personal_care-kosmetikv-german\",\n \"change_type\": \"new_evidence\",\n \"material\": false,\n \"before\": \"v002 records: DE-cosmetics_personal_care-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)\",\n \"after\": \"v003: Replaced the placeholder (v002) with verified record DE-cosmetics_personal_care-kosmetikv-german (Kosmetik-Verordnung \u00a7 4 German-language particulars; \u00a7 5 non-prepacked products) \u2014 BVL page verified; statute site unreachable. New/revised record_ids: DE-cosmetics_personal_care-kosmetikv-german.\",\n \"source_url\": \"https://www.bvl.bund.de/DE/Arbeitsbereiche/03_Verbraucherprodukte/03_AntragstellerUnternehmen/08_Rechtsvorschriften/01_Kosmetik/bgs_kosmetik_gesetzliche_grundlagen_node.html\",\n \"confidence\": \"high\",\n \"materiality_note\": \"Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions).\"\n}",
+  "content_sha256": "ceb6e370fdc45293640a03a7f55861e51af4b9df7a98cbf404d68ca1da79bfaf",
+  "content_size_bytes": 1134,
+  "created_at": "2026-10-14T14:52:41.580455Z",
+  "created_by": {
+    "session_id": "sesn_01AGtPpkhqKqdVFXqUHHLFye",
+    "type": "session_actor"
+  },
+  "id": "memver_0137V8ewCsMuF4D4SXYnyUZ7",
+  "memory_id": "mem_012sAL8bP79Ay13ATD616EoJ",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/changelog/2026-10-14-005-DE-cosmetics_personal_care.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

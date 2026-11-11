@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"detected_at\": \"2026-10-14\",\n \"market\": \"NL\",\n \"product_category\": \"clothing_textiles\",\n \"record_id\": \"NL-clothing_textiles-warenwetbesluit-textielproducten\",\n \"change_type\": \"new_evidence\",\n \"material\": false,\n \"before\": \"v002 records: NL-clothing_textiles-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)\",\n \"after\": \"v003: Replaced the placeholder (v002) with verified record NL-clothing_textiles-warenwetbesluit-textielproducten (national enforcement decree; no NL language deviation, so Reg. 1007/2011 Art. 16(3) default \u2014 Dutch \u2014 applies). New/revised record_ids: NL-clothing_textiles-warenwetbesluit-textielproducten.\",\n \"source_url\": \"https://wetten.overheid.nl/BWBR0031521/\",\n \"confidence\": \"medium\",\n \"materiality_note\": \"Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions).\"\n}",
+  "content_sha256": "7894ecd696724762f561afe794dac535a869ccf8081665ffef838c2997da441b",
+  "content_size_bytes": 1004,
+  "created_at": "2026-10-14T14:52:42.968181Z",
+  "created_by": {
+    "session_id": "sesn_01AGtPpkhqKqdVFXqUHHLFye",
+    "type": "session_actor"
+  },
+  "id": "memver_016pMAW4ZgE6EsX3PttahKQr",
+  "memory_id": "mem_015TZkdBXz25fcoXe8QKhxBK",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/changelog/2026-10-14-014-NL-clothing_textiles.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

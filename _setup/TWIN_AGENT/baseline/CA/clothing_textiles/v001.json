@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 1 record(s) for CA x clothing_textiles. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "CA-clothing_textiles-textile-labelling-act",
+   "market": "CA",
+   "tier": 2,
+   "product_category": "clothing_textiles",
+   "product_subcategory": "consumer textile articles",
+   "requirement": "Consumer textile articles must carry a label disclosing fibre content (generic names, percentages, bilingual) and dealer identity (name and address or CA identification number).",
+   "regulation": "Textile Labelling Act (R.S.C. 1985, c. T-10) and Textile Labelling and Advertising Regulations",
+   "authority": "Competition Bureau Canada",
+   "authority_type": "national",
+   "physical_label_impact": "Physical bilingual fibre label.",
+   "digital_label_impact": "Not satisfiable digitally.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Physical label required.",
+   "fields_symbols_languages": "English and French fibre names; CA number",
+   "exceptions": null,
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://laws-lois.justice.gc.ca/eng/acts/T-10/",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "verification": {
+    "method": "curl HTTP 200 (title 'Textile Labelling Act')",
+    "note": "Historical in-force date not re-checked"
+   }
+  }
+ ]
+}

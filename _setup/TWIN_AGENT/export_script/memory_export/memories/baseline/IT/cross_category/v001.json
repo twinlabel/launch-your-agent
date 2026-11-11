@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 1 record(s) for IT x cross_category. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "IT-cross_category-etichettatura-ambientale-imballaggi",
+   "market": "IT",
+   "tier": 1,
+   "product_category": "cross_category",
+   "product_subcategory": "all packaging placed on the Italian market (B2C and B2B)",
+   "requirement": "All packaging must carry environmental labelling: material identification per Decision 97/129/EC (all packaging) and, for consumer packaging, information on the correct separate-collection destination. Ministry guidelines (DM 360/2022) state digital channels (app, QR code, website) are always allowed and may fully replace or complement on-pack information, provided instructions to access them are on the packaging or at the (physical or online) point of sale.",
+   "regulation": "D.Lgs. 152/2006 art. 219(5) as amended by D.Lgs. 116/2020; DM n. 360 del 28/09/2022 (Linee guida)",
+   "authority": "Ministero dell'Ambiente e della Sicurezza Energetica (MASE)",
+   "authority_type": "national",
+   "physical_label_impact": "Either on-pack codes and disposal info, or on-pack/point-of-sale instructions to reach the digital information; fines EUR 5,000-25,000 (art. 261(3), per secondary sources).",
+   "digital_label_impact": "Digital-only environmental label is ALLOWED — strong TwinLabel use case (IT variant per SKU/component), but must be easily and directly accessible and specific to the packaging.",
+   "digital_presentation": "allowed",
+   "digital_insufficient": false,
+   "physical_change_required_note": "A physical pointer (QR/URL or point-of-sale instruction) is still needed.",
+   "fields_symbols_languages": "97/129/EC alphanumeric codes; 'Raccolta [material]' disposal wording; Italian",
+   "exceptions": "Decision 97/129/EC repealed from 2028-08-12 by PPWR; national system expected to give way to PPWR harmonised label.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://www.mase.gov.it/portale/documents/d/guest/linee_guida_etichettatura_ambientale_27-09-2022-pdf",
+   "source_type": "regulator_guidance",
+   "source_status": "source_unavailable",
+   "publication_date": "2022-09-27",
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "verification": {
+    "method": "web_fetch failed (url_not_accessible); curl HTTP 403",
+    "note": "Content corroborated only via search-result snippets of this official URL; requires re-fetch"
+   }
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "version": 2,
+ "written_at": "2026-10-14",
+ "supersedes": "v001",
+ "change_summary": "Revision round of run 2026-10-14 (grader feedback): added none; edited existing records to remove claims resting on non-primary sources (sanction amounts, unverified dates/attributions). No regulatory change detected.",
+ "records": [
+  {
+   "record_id": "UK-cross_category-pepr-recyclability-labelling",
+   "market": "UK",
+   "tier": 1,
+   "product_category": "cross_category",
+   "product_subcategory": "household packaging",
+   "requirement": "UK packaging EPR (Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024) is in force for fees and data reporting, but a mandatory binary 'Recycle / Do not recycle' labelling duty is NOT in the 2024 Regulations; any future mandatory labelling duty (timing, design) was not confirmed from an official source in this run — requires verification. Voluntary OPRL labels remain common.",
+   "regulation": "SI 2024/1332 Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024",
+   "authority": "Defra / Environment Agency and devolved regulators",
+   "authority_type": "national",
+   "physical_label_impact": "No current statutory UK recyclability label; future mandatory label (design/date unknown).",
+   "digital_label_impact": "Not addressed.",
+   "digital_presentation": "to_verify",
+   "digital_insufficient": true,
+   "physical_change_required_note": null,
+   "fields_symbols_languages": "(future) Recycle / Do not recycle",
+   "exceptions": null,
+   "status": "uncertain",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "No statutory labelling date: earlier proposals (31 Mar 2026 / 1 Apr 2027) are not in the 2024 Regulations and no new instrument was found.",
+    "enforcement_date": "Not applicable."
+   },
+   "source_url": "https://www.legislation.gov.uk/uksi/2024/1332/contents",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": "2024-12-02",
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "verification": {
+    "method": "curl HTTP 200",
+    "note": "Official Defra statement on removing labelling not located in this run — requires verification"
+   }
+  },
+  {
+   "record_id": "UK-cross_category-pram-digital-labelling",
+   "market": "UK",
+   "tier": 1,
+   "product_category": "cross_category",
+   "product_subcategory": "manufactured consumer products (UKCA/CE-marked and general product safety)",
+   "requirement": "Under the Product Regulation and Metrology Act 2025 the government consulted (31 March - 23 June 2026) on a new product safety framework with 'digital by default' product information: identifiers (serial/batch) stay physical, while safety information, warnings and producer contact details could be given digitally (e.g. QR/NFC) where no sector rule requires physical, with a physical copy on request; it also intends to legislate digital labelling for certain UKCA/CE products. Not yet law; NI products remain under EU GPSR (physical).",
+   "regulation": "Product Regulation and Metrology Act 2025; DBT/OPSS consultations (2026)",
+   "authority": "Department for Business and Trade / OPSS",
+   "authority_type": "national",
+   "physical_label_impact": "Potential reduction of on-pack text for GB-only products; NI/EU still physical.",
+   "digital_label_impact": "Would create a legal basis for digital-only safety/contact information in GB — major TwinLabel opportunity; QR must be on product/packaging and flag safety info.",
+   "digital_presentation": "to_verify",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Until secondary legislation is made, current physical rules apply.",
+   "fields_symbols_languages": null,
+   "exceptions": null,
+   "status": "under_consultation",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Consultation closed 2026-06-23; government response and secondary legislation dates not published.",
+    "enforcement_date": "Not applicable."
+   },
+   "source_url": "https://www.legislation.gov.uk/ukpga/2025/20",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": "2025-07-21",
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "verification": {
+    "method": "curl HTTP 200 (Act); consultation content via search snippets incl. UK Parliament written statement HLWS1501 (2026-04-13; curl blocked by bot check)",
+    "note": "Consultation details require verification against the GOV.UK consultation page"
+   }
+  }
+ ]
+}

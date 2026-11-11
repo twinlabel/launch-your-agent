@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 1 record(s) for CA x food_nonalcoholic_beverages. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "CA-food_nonalcoholic_beverages-front-of-package-symbol",
+   "market": "CA",
+   "tier": 2,
+   "product_category": "food_nonalcoholic_beverages",
+   "product_subcategory": "prepackaged foods high in saturated fat, sugars and/or sodium",
+   "requirement": "Prepackaged foods meeting or exceeding thresholds for saturated fat, sugars or sodium must display the bilingual black-and-white 'High in' magnifying-glass nutrition symbol on the principal display panel; transition ended 31 December 2025 and CFIA applies normal enforcement from 1 January 2026 (products made/imported before that date may still be sold).",
+   "regulation": "Food and Drug Regulations as amended (Nutrition Symbols, Other Labelling Provisions, Vitamin D and Hydrogenated Fats or Oils), SOR/2022-168",
+   "authority": "Health Canada / Canadian Food Inspection Agency (CFIA)",
+   "authority_type": "national",
+   "physical_label_impact": "Physical bilingual FOP symbol on PDP; Canada-specific artwork distinct from any US FOP box.",
+   "digital_label_impact": "Not satisfiable digitally.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Physical symbol required.",
+   "fields_symbols_languages": "'High in / Élevé en' symbol; English and French",
+   "exceptions": "Exempt foods (e.g. fresh fruit/veg, some dairy) and prohibited categories.",
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2026-01-01",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://inspection.canada.ca/en/food-labels/labelling/nutrition-labelling-regulations",
+   "source_type": "enforcement_notice",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 (title: Notice to industry – Compliance and enforcement approach for FOP nutrition labelling effective January 1, 2026)",
+    "note": "Health Canada FOP page returned HTTP 503 to curl in this run"
+   }
+  }
+ ]
+}

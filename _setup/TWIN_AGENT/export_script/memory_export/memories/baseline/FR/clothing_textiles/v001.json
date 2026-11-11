@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 1 record(s) for FR x clothing_textiles. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "FR-clothing_textiles-cout-environnemental",
+   "market": "FR",
+   "tier": 1,
+   "product_category": "clothing_textiles",
+   "product_subcategory": "clothing (>=80% textile)",
+   "requirement": "Since 1 October 2025 brands MAY display the textile 'coût environnemental' (environmental cost score) calculated with the official Ecobalyse methodology; if displayed, the official signage and size rules apply, and if communicated voluntarily on a physical medium it must also be on a physical medium. Decree text: until 1 October 2026 the obligation applies only to operators that have calculated and communicated the cost — later phase requires verification.",
+   "regulation": "Décret n° 2025-957 du 6 septembre 2025; Arrêté du 6 septembre 2025 (signalétique et méthodologie)",
+   "authority": "Ministère de la Transition écologique / ADEME / DGCCRF",
+   "authority_type": "national",
+   "physical_label_impact": "Optional label/hang-tag score; if used, graphic charter and minimum size rules apply.",
+   "digital_label_impact": "Score can be shown online/QR; size at least equal to price font online; data declared on Ecobalyse portal.",
+   "digital_presentation": "optional",
+   "digital_insufficient": false,
+   "physical_change_required_note": null,
+   "fields_symbols_languages": "'Coût environnemental' signage; impact points per product and per 100 g",
+   "exceptions": "Footwear/accessories excluded.",
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2025-10-01",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://www.ecologie.gouv.fr/politiques-publiques/affichage-environnemental-vetements",
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "legal_text_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052212871",
+   "verification": {
+    "method": "ministry page curl HTTP 200 (title confirmed; later retries timed out) + search snippets of the official page and of Légifrance decree text (Légifrance not accessible to web_fetch)",
+    "note": "Meaning of the 2026-10-01 milestone (third-party display) requires verification"
+   }
+  }
+ ]
+}

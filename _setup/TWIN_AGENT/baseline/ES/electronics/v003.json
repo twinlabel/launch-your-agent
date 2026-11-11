@@ -1,0 +1,82 @@
+{
+ "version": 3,
+ "written_at": "2026-10-14",
+ "supersedes": "v002",
+ "change_summary": "Replaced the placeholder (v002) with two verified records: ES-electronics-rd-110-2015-weee-marking (crossed bin, UNE-EN 50419 date mark, battery-removal instruction) and ES-electronics-rd-1468-1988-spanish-labelling (Spanish mandatory; electrical data; durable goods may use accompanying leaflets).",
+ "records": [
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "On-appliance marking.",
+   "fields_symbols_languages": "Crossed-out wheeled bin (Annex V); UNE-EN 50419 date mark",
+   "exceptions": "Size/function fallback to packaging, instructions, warranty.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": "2015-02-21",
+   "last_verified_date": "2026-10-14",
+   "record_id": "ES-electronics-rd-110-2015-weee-marking",
+   "market": "ES",
+   "product_category": "electronics",
+   "product_subcategory": "EEE placed on the Spanish market (RAEE)",
+   "requirement": "Producers must mark EEE with the crossed-out wheeled bin (Annex V) visibly, indelibly and legibly on each appliance (exceptionally on the packaging, instructions and warranty where size/function require), and with a mark per UNE-EN 50419 showing placement after 2005-08-13. Instructions must tell users to remove batteries before handing in the WEEE. Producers may inform buyers of WEEE management costs (not on the invoice/ticket; via website, in-store posters, leaflets). Producers register in the Registro Integrado Industrial and show their RII-AEE number on B2B commercial documents.",
+   "regulation": "Real Decreto 110/2015, de 20 de febrero, sobre residuos de aparatos eléctricos y electrónicos, arts. 7-9",
+   "authority": "Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO); Ministerio de Industria (Registro Integrado Industrial)",
+   "physical_label_impact": "Crossed bin + date mark on the appliance; battery-removal statement in instructions.",
+   "digital_label_impact": "Optional WEEE-cost information may be given on the producer website; the symbol and date mark cannot be digital-only.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-1762",
+   "null_reasons": {
+    "effective_or_deadline_date": "In force since 2015-02-22 (original text); no upcoming deadline.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + text grep (BOE consolidated text)",
+    "note": "Interaction with Reg. (EU) 2023/1542 batteries labelling not assessed here (see EU records)."
+   }
+  },
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "Spanish text on product/pack or printed accompanying leaflet.",
+   "fields_symbols_languages": "Spanish (castellano) at minimum; regional co-official languages optional",
+   "exceptions": "Art. 2: products lawfully marketed in another EU State are presumed compliant if labelling gives sufficient information in Spanish and is not misleading; art. 3 exclusions.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": "1988-12-08",
+   "last_verified_date": "2026-10-14",
+   "record_id": "ES-electronics-rd-1468-1988-spanish-labelling",
+   "market": "ES",
+   "product_category": "electronics",
+   "product_subcategory": "industrial (non-food) products sold directly to consumers in Spain",
+   "requirement": "Labels of industrial products sold to consumers must show at least: name; composition where relevant; net content where relevant; essential characteristics, instructions, warnings on installation/use/safety where needed; lot where applicable; company name and address (EU); origin where omission would mislead (and for certain non-EU imports); and for electrically powered products the maximum power, supply voltage and energy consumption. All mandatory particulars must appear at least in Spanish (castellano), clearly, indelibly and without abbreviations, on the product or its packaging; for durable goods of repeated use, or for justified space reasons, they may appear in leaflets or documents accompanying the product.",
+   "regulation": "Real Decreto 1468/1988 (Reglamento de etiquetado, presentación y publicidad de los productos industriales), arts. 7-8",
+   "authority": "Ministerio de Derechos Sociales, Consumo y Agenda 2030 / autonomous-community consumer authorities",
+   "physical_label_impact": "Spanish particulars on product/pack; electrical data (power, voltage, consumption) on the label.",
+   "digital_label_impact": "Art. 8.3 allows accompanying leaflets/documents for durable goods — it does not mention digital documents; treat a QR-only manual as insufficient unless EU sector law allows e-instructions.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1988-28089",
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + text grep (BOE consolidated text arts. 7-8)",
+    "note": "Horizontal rule; sector EU rules (LVD, energy label) apply in parallel."
+   }
+  }
+ ]
+}

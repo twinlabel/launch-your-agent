@@ -1,0 +1,13 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "NL",
+ "product_category": "cosmetics_personal_care",
+ "record_id": "NL-cosmetics_personal_care-warenwetbesluit-2011-dutch",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": "v002 records: NL-cosmetics_personal_care-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)",
+ "after": "v003: Replaced the placeholder (v002) with verified record NL-cosmetics_personal_care-warenwetbesluit-2011-dutch (art. 3(2): Dutch for Art. 19(1)(b),(c),(d),(f) and 19(2)-(4); art. 3(3) non-prepacked products). New/revised record_ids: NL-cosmetics_personal_care-warenwetbesluit-2011-dutch.",
+ "source_url": "https://wetten.overheid.nl/BWBR0029746/",
+ "confidence": "high",
+ "materiality_note": "Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions)."
+}

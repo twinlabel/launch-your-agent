@@ -1,0 +1,46 @@
+{
+ "version": 3,
+ "written_at": "2026-10-14",
+ "supersedes": "v002",
+ "change_summary": "Replaced the placeholder (v002) with record DE-healthcare_adjacent-mpdg-german-language (MPDG § 8(2): device information for users/patients in German) sourced from the European Commission MDR language-requirements table Rev. 3 (August 2025). German food-supplement rules (NemV) not verified — see GAPS.",
+ "records": [
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "German label/IFU for DE-bound devices.",
+   "fields_symbols_languages": "German (lay); German or English (professional, justified cases)",
+   "exceptions": "Professional-use derogation in § 8(2) sentence 2.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "record_id": "DE-healthcare_adjacent-mpdg-german-language",
+   "market": "DE",
+   "product_category": "healthcare_adjacent",
+   "product_subcategory": "medical devices (MDR) supplied to users/patients in Germany",
+   "requirement": "Medical devices may only be supplied to users and patients in Germany if the information intended for them (label and instructions for use, MDR Art. 10(11), Annex I §23) is provided in German; for professional users only, English or another readily understood language is allowed in justified cases provided safety-related information is also in German or the user's language. Implant-card information must be in German (§ 8(3)).",
+   "regulation": "Medizinprodukterecht-Durchführungsgesetz (MPDG) § 8(2)-(3), implementing Reg. (EU) 2017/745 Art. 10(11)",
+   "authority": "BfArM / Länder competent authorities (summary published by European Commission DG SANTE)",
+   "physical_label_impact": "German label and IFU for lay users; professional-only devices may use English with German safety information.",
+   "digital_label_impact": "MDR permits electronic IFU only for limited professional-use devices (Reg. (EU) 2021/2226); lay-user devices need German label/IFU on paper. The EC table marks GUI requirements for DE as 'N/A'.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://health.ec.europa.eu/document/download/aa9760e3-c864-4173-8b16-d790dac66d74_en?filename=md_sector_lang-req-table-mdr.pdf",
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "Document dated only 'Rev. 3 (August 2025)'; no day given."
+   },
+   "confidence": "medium",
+   "verification": {
+    "method": "curl HTTP 200 + pdftotext (EC 'MDR - Language requirements for manufacturers - Rev. 3 (August 2025)')",
+    "note": "The Commission states it does not take responsibility for the correctness of the table and national law prevails; MPDG text on gesetze-im-internet.de unreachable this run (search-indexed § 8(2) wording consistent). German food supplements (NemV) and OTC medicines (AMG §§ 10-11) not researched."
+   }
+  }
+ ]
+}

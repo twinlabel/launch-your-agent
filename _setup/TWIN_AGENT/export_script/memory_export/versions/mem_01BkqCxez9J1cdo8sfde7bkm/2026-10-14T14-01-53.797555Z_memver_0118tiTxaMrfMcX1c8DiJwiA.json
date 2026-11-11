@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"version\": 1,\n \"written_at\": \"2026-10-14\",\n \"supersedes\": null,\n \"change_summary\": \"Initial baseline for FR x electronics (revision round of run 2026-10-14): 1 verified record(s).\",\n \"records\": [\n  {\n   \"record_id\": \"FR-electronics-durability-repairability-index\",\n   \"market\": \"FR\",\n   \"tier\": 1,\n   \"product_category\": \"electronics\",\n   \"product_subcategory\": \"TVs and washing machines (durability index); laptops, dishwashers, vacuum cleaners, lawnmowers, pressure washers (repairability index)\",\n   \"requirement\": \"Sellers must display a durability index score (out of 10) for televisions (since 8 January 2025) and washing machines (since 8 April 2025), and the repairability index for other listed categories, close to the price at the point of sale and on the online product page; producers calculate and provide the score. The smartphone repairability index was withdrawn in 2025 as the EU energy label repairability class applies.\",\n   \"regulation\": \"Code de l'environnement L.541-9-2 (loi AGEC art. 16); arr\u00eat\u00e9s du 5 avril 2024 (indice de durabilit\u00e9)\",\n   \"authority\": \"Minist\u00e8re de la Transition \u00e9cologique / DGCCRF\",\n   \"authority_type\": \"national\",\n   \"physical_label_impact\": \"Index pictogram at shelf (near price); may also be on product/packaging (optional).\",\n   \"digital_label_impact\": \"Must be visible on the online product page; QR/landing pages may repeat it but do not replace shelf display.\",\n   \"digital_presentation\": \"required\",\n   \"digital_insufficient\": true,\n   \"physical_change_required_note\": \"In-store display near the price is required.\",\n   \"fields_symbols_languages\": \"Durability/repairability index pictogram, score /10, French\",\n   \"exceptions\": null,\n   \"status\": \"in_force\",\n   \"deadline_class\": \"confirmed\",\n   \"effective_or_deadline_date\": \"2025-04-08\",\n   \"enforcement_date\": null,\n   \"date_not_confirmed\": false,\n   \"null_reasons\": {\n    \"enforcement_date\": \"No separate enforcement date published by the source; enforcement follows the application/effective date.\",\n    \"publication_date\": \"The source page does not display a publication or last-updated date that could be confirmed.\"\n   },\n   \"source_url\": \"https://www.ecologie.gouv.fr/politiques-publiques/indice-durabilite\",\n   \"source_type\": \"regulator_guidance\",\n   \"source_status\": \"source_unavailable\",\n   \"publication_date\": null,\n   \"last_verified_date\": \"2026-10-14\",\n   \"confidence\": \"medium\",\n   \"verification\": {\n    \"method\": \"web_fetch refused (url_not_allowed); curl HTTP 503 on 2026-10-14 (repeated)\",\n    \"note\": \"Dates and display duty taken from search-result snippets of this official ministry page and of info.gouv.fr; smartphone index withdrawal (arr\u00eat\u00e9 du 26 juin 2025) from the ministry repairability page snippet \u2014 requires re-fetch\"\n   }\n  }\n ]\n}",
+  "content_sha256": "6e2380cb019cdaf7b292649d8abbc5f86ea87287e8fb8058658b0f4554b06f9e",
+  "content_size_bytes": 2780,
+  "created_at": "2026-10-14T14:01:53.797555Z",
+  "created_by": {
+    "session_id": "sesn_01HK8FjABfW2afEjpqXnxm6j",
+    "type": "session_actor"
+  },
+  "id": "memver_0118tiTxaMrfMcX1c8DiJwiA",
+  "memory_id": "mem_01BkqCxez9J1cdo8sfde7bkm",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/baseline/FR/electronics/v001.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

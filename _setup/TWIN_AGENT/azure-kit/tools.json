@@ -1,0 +1,266 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "memory_list",
+      "description": "List files in the persistent memory store (the baseline). Returns paths. Use a prefix such as 'baseline/SE/' or 'changelog/' to narrow the list.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "prefix": {
+            "type": "string",
+            "description": "Path prefix. Empty string lists everything."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "memory_read",
+      "description": "Read one file from the memory store. Long files are returned in chunks: pass the offset from next_offset to read on.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path inside the memory store, for example 'README.md' or 'baseline/SE/cosmetics_personal_care/v003.json'."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Character offset to start at. Default 0."
+          },
+          "max_chars": {
+            "type": "integer",
+            "description": "Maximum characters to return. Default 30000."
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "memory_write",
+      "description": "Create a new file in the memory store. The store is append-only: the call fails if the file already exists (except run reports under 'runs/'), if the path is outside the layout, if a version number is not the next consecutive one, or if JSON does not parse. Layout: baseline/<MARKET>/<category>/v<NNN>.json, monitoring-plan/v<NNN>.json, changelog/<date>-<NNN>-<MARKET>-<category>.json, runs/<date>-<kind>.md.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path to create."
+          },
+          "content": {
+            "type": "string",
+            "description": "Full file content. JSON files must be valid JSON text."
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "baseline_index",
+      "description": "Overview of the baseline: for every market x category cell, the latest version, its path, record count, record IDs and the oldest last_verified_date, plus the latest monitoring-plan file. Use this instead of reading every cell.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "write_output",
+      "description": "Write a deliverable or a note to the outputs area. Overwriting is allowed. Examples: 'report.md', 'baseline.json', 'outbox/001-email.json', 'notes/progress.md'.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path inside the outputs area."
+          },
+          "content": {
+            "type": "string",
+            "description": "Full file content."
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "read_output",
+      "description": "Read a file from the outputs area. Long files are returned in chunks.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path inside the outputs area."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Character offset. Default 0."
+          },
+          "max_chars": {
+            "type": "integer",
+            "description": "Default 30000."
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_outputs",
+      "description": "List files in the outputs area.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "prefix": {
+            "type": "string",
+            "description": "Path prefix. Empty string lists everything."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "validate_json",
+      "description": "Validate a JSON file against the schemas in the memory store (schema/record, schema/alert-event, schema/monitoring-source). Baseline files: wrapper keys and every record. Monitoring plans: every source. Event files: the alert-event schema. Email files: required keys, subject format and body sections. Returns valid true/false and a list of errors. Fix every error.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Where the file is.",
+            "enum": [
+              "memory",
+              "outputs"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "description": "Path of the JSON file."
+          }
+        },
+        "required": [
+          "location",
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "run_shell",
+      "description": "Run a bash command in a scratch directory with outbound network access. Available: curl, python3 (with jsonschema), pdftotext, file, jq. Use it for official APIs (CELLAR SPARQL, Federal Register, GOV.UK Content API, eCFR) and for documents that fetch_url cannot read. Secrets are not available in the environment. Output is truncated at about 20000 characters.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "The bash command."
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "description": "Timeout, default 120, maximum 300."
+          }
+        },
+        "required": [
+          "command"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "web_search",
+      "description": "Search the official Federal Register and GOV.UK APIs and find matching entries in the configured official monitoring plan. This is not general web search. API results and planned-source entries are leads only: verify claims and publication dates on the official source with fetch_url or run_shell before citing them. Use since to specify the earliest publication/update date to include.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "Maximum combined API results and planned-source matches. Default 8."
+          },
+          "since": {
+            "type": "string",
+            "description": "Earliest date to search, in YYYY-MM-DD. Defaults to the previous 7 days."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "fetch_url",
+      "description": "Fetch a URL and return its text (HTML is converted to text, PDFs through pdftotext). Returns the HTTP status; status 202, 403, 429 or 503, or an empty body, usually means a bot wall: try run_shell with curl or the official API instead. Long pages are returned in chunks.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Absolute http(s) URL."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Character offset. Default 0."
+          },
+          "max_chars": {
+            "type": "integer",
+            "description": "Default 20000."
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]

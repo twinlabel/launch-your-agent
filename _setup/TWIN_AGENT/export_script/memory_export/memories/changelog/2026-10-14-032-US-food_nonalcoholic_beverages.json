@@ -1,0 +1,29 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "US",
+ "product_category": "food_nonalcoholic_beverages",
+ "record_id": "US-food_nonalcoholic_beverages-fda-salt-substitutes-standardized-foods",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": {
+  "baseline_version": "v001",
+  "note": "Record did not exist in the baseline."
+ },
+ "after": {
+  "baseline_version": "v002",
+  "requirement": "FDA final rule (91 FR 65040, 2026-10-13; Docket FDA-2022-N-2226; RIN 0910-AI72) amends standards of identity to permit safe and suitable salt substitutes to replace some or all added salt in standardized foods (new 21 CFR part 130 subpart C). FDA states the rule 'does not create new labeling requirements or change existing labeling requirements': salt substitutes must be declared in the ingredient statement by common or usual name under existing rules (21 CFR 101.4) and sodium/potassium per Nutrition Facts rules. Effective 2026-12-14; objections on dairy standards (parts 131, 133) due 2026-11-12.",
+  "physical_label_impact": "No new label element. If a standardized food is reformulated with salt substitutes, update the ingredient list and Nutrition Facts (sodium; potassium where declared) on pack.",
+  "digital_label_impact": "None; FDA ingredient and Nutrition Facts declarations remain on-pack (no FDA basis for digital substitution).",
+  "digital_presentation": "not_addressed",
+  "digital_insufficient": true,
+  "status": "upcoming",
+  "effective_or_deadline_date": "2026-12-14",
+  "deadline_class": "confirmed",
+  "exceptions": "Voluntary flexibility; no obligation to reformulate.",
+  "confidence": "high"
+ },
+ "source_url": "https://www.federalregister.gov/documents/2026/10/13/2026-20848/use-of-salt-substitutes-to-reduce-the-sodium-content-in-standardized-foods",
+ "confidence": "high",
+ "summary": "FDA final rule permits salt substitutes in standardized foods (eff. 2026-12-14); FDA: no new labeling requirements.",
+ "alert_id": null
+}

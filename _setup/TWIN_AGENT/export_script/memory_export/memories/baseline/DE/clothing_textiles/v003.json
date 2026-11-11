@@ -1,0 +1,45 @@
+{
+ "version": 3,
+ "written_at": "2026-10-14",
+ "supersedes": "v002",
+ "change_summary": "Replaced the placeholder (v002) with verified record DE-clothing_textiles-textilkennzg-german (TextilKennzG § 4: fibre labelling in German, also for distance/online offers; other languages only in addition) — sourced from LAVE NRW market-surveillance Merkblatt (2025-04-01) because gesetze-im-internet.de was unreachable.",
+ "records": [
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "German fibre text on the attached label for every SKU sold in DE.",
+   "fields_symbols_languages": "German Annex I fibre names; 'Enthält nichttextile Teile tierischen Ursprungs' where applicable",
+   "exceptions": "Reg. 1007/2011 Art. 17 exceptions apply; § 4(2) commercial documents may replace labels only in B2B supply chain / public procurement.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": "2025-04-01",
+   "last_verified_date": "2026-10-14",
+   "record_id": "DE-clothing_textiles-textilkennzg-german",
+   "market": "DE",
+   "product_category": "clothing_textiles",
+   "product_subcategory": "textile products made available on the German market",
+   "requirement": "Textile products may only be made available in Germany if labelled/marked with their fibre composition in German in accordance with Reg. 1007/2011 Arts. 5, 7, 8(1),(3), 9(1), 11(1), 12, 13 and 14(1); the same applies to textiles offered for sale electronically (online); labelling in other languages is permitted only in addition. Breach of § 4(1) is an administrative offence (§ 12 TextilKennzG).",
+   "regulation": "Textilkennzeichnungsgesetz (TextilKennzG) of 2016-02-15, § 4 and § 12 — implementing Reg. (EU) 1007/2011",
+   "authority": "Landes-Marktüberwachungsbehörden (e.g. LAVE NRW); customs for external borders",
+   "physical_label_impact": "German fibre-composition label permanently attached to the product; German must be present even on multilingual labels.",
+   "digital_label_impact": "§ 4(5) extends the German-language rule to online offers — the web shop/product page must show the German fibre composition; this does not allow the physical label to be replaced by a QR code.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://www.lave.nrw.de/system/files/media/document/file/2025-04-01_merkblatt-und-hersteller-undhanderpflichten_v04.pdf",
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + pdftotext; Merkblatt quotes TextilKennzG § 4(1),(5),(7) and § 12 verbatim",
+    "note": "Statute page https://www.gesetze-im-internet.de/textilkennzg_2016/__4.html: curl 503/connection timeout and web_fetch url_not_allowed in this run (source_unavailable); wording matches search-indexed official text. No German national textile EPR/sorting-label obligation verified."
+   }
+  }
+ ]
+}

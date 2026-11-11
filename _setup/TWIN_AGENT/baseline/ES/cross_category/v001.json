@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 1 record(s) for ES x cross_category. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "ES-cross_category-rd-1055-2022-packaging-marking",
+   "market": "ES",
+   "tier": 1,
+   "product_category": "cross_category",
+   "product_subcategory": "household packaging placed on the Spanish market",
+   "requirement": "Since 1 January 2025 household packaging must indicate the fraction/container where it is to be deposited (per separable component, or predominant material), reusable packaging must say so and carry the DRS symbol where applicable, and claims like 'respetuoso con el medio ambiente' are banned. MITECO's consolidated interpretative note (10 March 2026) says the container information must primarily be on the physical label; a QR code (or other open data carrier) may be used as an alternative only for (a) packaging that already carried a QR code before 1 January 2025 or (b) multilingual packaging marketed in several Member States, with recycling info on the first screen and no marketing content.",
+   "regulation": "Real Decreto 1055/2022, art. 13; MITECO nota interpretativa refundida sobre marcado de envases (2026-03-10)",
+   "authority": "Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO)",
+   "authority_type": "national",
+   "physical_label_impact": "Spanish container/fraction indication on pack by default; stock produced before 2025-01-01 sellable for limited period.",
+   "digital_label_impact": "Digital alternative ALLOWED only in the two justified cases; recycling info must be on the first screen after scanning and separated from marketing — precise TwinLabel template requirement.",
+   "digital_presentation": "allowed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Outside the two MITECO cases, physical marking is required.",
+   "fields_symbols_languages": "Fraction/container (e.g. contenedor amarillo/azul); reusable + DRS symbol; Spanish",
+   "exceptions": "Material identification codes voluntary; new Real Decreto de envases in preparation to align with PPWR.",
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2025-01-01",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://www.miteco.gob.es/content/dam/miteco/es/calidad-y-evaluacion-ambiental/sgresiduos/envases/Versi%C3%B3n%20refundida%20nota%20interpretativa%20marcado%20de%20envases.pdf",
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": "2026-03-10",
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + pdftotext",
+    "note": "Publication date 10/03/2026 and QR alternative cases quoted from document; RD 1055/2022 at https://www.boe.es/buscar/act.php?id=BOE-A-2022-22690 (search-verified)"
+   }
+  }
+ ]
+}

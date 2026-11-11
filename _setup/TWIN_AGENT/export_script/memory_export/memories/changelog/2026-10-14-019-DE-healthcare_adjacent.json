@@ -1,0 +1,13 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "DE",
+ "product_category": "healthcare_adjacent",
+ "record_id": "DE-healthcare_adjacent-mpdg-german-language",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": "v003: source_url = EC DG SANTE MDR language-requirements table Rev. 3 (EU compilation), source_type regulator_guidance, confidence medium; MPDG text not fetched.",
+ "after": "v004: source_url = BGBl. I 2020 Nr. 23 (MPEUAnpG Art. 1 = MPDG) PDF on bundesgesundheitsministerium.de, § 8 read verbatim; source_type official_journal; publication_date 2020-05-22; confidence high. Same obligation (German for user/patient information; professional-use English derogation; implant card German).",
+ "source_url": "https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/Gesetze_und_Verordnungen/GuV/M/Anpassung_des_Medizinprodukterechts.pdf",
+ "confidence": "high",
+ "materiality_note": "Source upgrade only (revision round of the 2026-10-14 top-up); no change in the law."
+}

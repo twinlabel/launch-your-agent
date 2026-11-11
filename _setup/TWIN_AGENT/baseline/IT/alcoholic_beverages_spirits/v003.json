@@ -1,0 +1,83 @@
+{
+ "version": 3,
+ "written_at": "2026-10-14",
+ "supersedes": "v002",
+ "change_summary": "Replaced the placeholder (v002) with two verified Italian national records: lot indication preceded by 'L' (D.Lgs. 231/2017 art. 17, Dir. 2011/91/EU transposition) and Italian-language consumer information (Codice del consumo art. 9; scope caveat art. 8). Wine e-label rules remain EU-level (EU records apply).",
+ "records": [
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "Printed lot indication on each unit.",
+   "fields_symbols_languages": "'L' + lot code",
+   "exceptions": "Art. 17(7): date with day+month present; single-portion ice cream; certain agricultural products; non-prepacked foods under FIC Art. 44; largest side < 10 cm².",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": "2018-02-08",
+   "last_verified_date": "2026-10-14",
+   "record_id": "IT-alcoholic_beverages_spirits-lotto-dlgs-231-2017",
+   "market": "IT",
+   "product_category": "alcoholic_beverages_spirits",
+   "product_subcategory": "prepacked beverages incl. wine, beer, spirits sold in Italy (applies to all prepacked foods)",
+   "requirement": "Foods (including alcoholic beverages) may not be sold in Italy without a lot indication; for prepacked products the lot appears on the prepackage or an attached label, easily visible, clearly legible and indelible, preceded by the letter 'L' unless clearly distinguishable from other label indications. Exemptions include where a minimum-durability/use-by date shows at least day and month, and packages whose largest side is under 10 cm².",
+   "regulation": "D.Lgs. 15 dicembre 2017, n. 231, art. 17 (transposing Directive 2011/91/EU)",
+   "authority": "Ministero dell'agricoltura (MASAF) – ICQRF (sanctions); competent control bodies",
+   "physical_label_impact": "Lot code (normally with 'L') printed on bottle/label/closure; most alcoholic beverages ≥10% vol carry no durability date, so the lot exemption rarely applies.",
+   "digital_label_impact": "Lot must be on the prepackage; a GS1 Digital Link QR can encode the lot (AI 10) for traceability/recall pages, but does not replace the printed lot.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2017-12-15;231~art17",
+   "null_reasons": {
+    "effective_or_deadline_date": "Decree in force since 2018-05-09 (Gazzetta Ufficiale entry); no upcoming deadline — field left null because it records the next deadline.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + text grep (Normattiva art. 17)",
+    "note": "GU Serie Generale n.32 of 2018-02-08; entry into force 2018-05-09 per Gazzetta Ufficiale listing."
+   }
+  },
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "Italian-language label or over-sticker.",
+   "fields_symbols_languages": "Italian; equal visibility with other languages",
+   "exceptions": "Codice del consumo art. 8(1) excludes products governed by specific EU rules from the Capo II product-information articles — applicability of art. 9 to FIC-regulated foods is an interpretation question; ICQRF practice reportedly sanctions non-Italian labels (secondary sources only).",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "record_id": "IT-alcoholic_beverages_spirits-italian-language",
+   "market": "IT",
+   "product_category": "alcoholic_beverages_spirits",
+   "product_subcategory": "consumer information on beverages sold in Italy",
+   "requirement": "All information intended for consumers must be given at least in Italian; where given in several languages, the Italian text must be at least as visible and legible as the others; foreign expressions in common use are allowed. For non-prepacked foods D.Lgs. 231/2017 art. 19(10) expressly requires Italian. Conservative reading: mandatory FIC/wine particulars on beverages sold in Italy must appear in Italian (FIC Art. 15(2) lets the Member State set the language).",
+   "regulation": "D.Lgs. 6 settembre 2005, n. 206 (Codice del consumo) art. 9; D.Lgs. 231/2017 art. 19(10); Reg. (EU) 1169/2011 Art. 15",
+   "authority": "AGCM / Camere di commercio (Codice del consumo); MASAF-ICQRF (food labelling)",
+   "physical_label_impact": "Italian text for all mandatory particulars on the label (multilingual allowed with equal legibility).",
+   "digital_label_impact": "Wine/aromatised-wine e-labels (ingredients/nutrition) remain permitted under EU law; Italian-market e-label pages should be in Italian. No Italian rule allows other mandatory particulars to be digital-only.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art9",
+   "confidence": "medium",
+   "verification": {
+    "method": "curl HTTP 200 + text grep (Normattiva arts. 8, 9; D.Lgs. 231/2017 art. 19)",
+    "note": "Scope interaction between Codice del consumo art. 8 and FIC Art. 15 not resolved by an official source in this run."
+   },
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   }
+  }
+ ]
+}

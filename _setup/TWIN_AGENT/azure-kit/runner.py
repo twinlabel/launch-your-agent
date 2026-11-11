@@ -1,0 +1,583 @@
+#!/usr/bin/env python3
+"""Reference runner for the TwinLabel regulatory watch agent on Azure OpenAI / Microsoft Foundry.
+
+STATUS: the tool implementations were tested locally with a file-system store. The Azure OpenAI
+calls, the Blob store and the search provider were NOT tested against live services. Read it, run
+one cell first, and fix what your environment needs.
+
+Usage:
+    python runner.py weekly   --run-date 2026-11-16
+    python runner.py baseline --run-date 2026-11-16
+    python runner.py topup    --run-date 2026-11-16
+
+Environment (see README.md):
+    AZURE_OPENAI_ENDPOINT, AZURE_OPENAI_DEPLOYMENT, AZURE_OPENAI_API_VERSION
+    AZURE_OPENAI_API_KEY            (or leave unset to use Microsoft Entra ID via azure-identity)
+    REASONING_EFFORT                optional: low | medium | high (reasoning models only)
+    STORE_BACKEND                   local (default) | blob
+    STORE_ROOT                      local backend: directory holding memory/ and outputs/
+    AZURE_STORAGE_CONNECTION_STRING or AZURE_STORAGE_ACCOUNT_URL (+ managed identity)
+    MEMORY_CONTAINER, OUTPUT_CONTAINER, RUNS_CONTAINER   blob backend container names
+"""
+import argparse
+import datetime
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+KIT = Path(__file__).resolve().parent
+MAX_TOOL_CHARS = 20000
+MAX_MEMORY_BYTES = 100_000  # the original platform limit; relax if you like
+EMAIL_HEADINGS = ["Headline", "Affected markets and product types", "What changed", "Physical-label impact",
+                  "Digital-label impact", "Key dates", "Required action", "TwinLabel recommendation",
+                  "Sources", "Confidence and gaps"]
+MEMORY_PATH = re.compile(
+    r"^(README\.md"
+    r"|schema/[\w.-]+\.json"
+    r"|baseline/[A-Z]{2,3}/[a-z_]+/v\d{3}\.json"
+    r"|monitoring-plan/v\d{3}\.json"
+    r"|changelog/\d{4}-\d{2}-\d{2}-\d{3}-[A-Z]{2,3}-[a-z_]+\.json"
+    r"|runs/\d{4}-\d{2}-\d{2}-[\w-]+\.md)$")
+
+
+# ----------------------------------------------------------------------------- stores
+def clean(path: str) -> str:
+    p = (path or "").strip().replace("\\", "/").lstrip("/")
+    if not p or ".." in p.split("/"):
+        raise ValueError("invalid path")
+    return p
+
+
+class LocalStore:
+    def __init__(self, root):
+        self.root = Path(root)
+        self.root.mkdir(parents=True, exist_ok=True)
+
+    def list(self, prefix=""):
+        names = (str(p.relative_to(self.root)).replace(os.sep, "/") for p in self.root.rglob("*") if p.is_file())
+        return sorted(n for n in names if n.startswith(prefix))
+
+    def exists(self, p):
+        return (self.root / p).is_file()
+
+    def read(self, p):
+        return (self.root / p).read_text(encoding="utf-8")
+
+    def write(self, p, content, overwrite=True):
+        f = self.root / p
+        f.parent.mkdir(parents=True, exist_ok=True)
+        if overwrite:
+            f.write_text(content, encoding="utf-8")
+        else:
+            with f.open("x", encoding="utf-8") as stream:
+                stream.write(content)
+
+
+class BlobStore:
+    """Azure Blob Storage. Memory is append-only; run reports use a separate mutable container."""
+
+    def __init__(self, container, append_only=False):
+        from azure.storage.blob import BlobServiceClient
+        conn = os.environ.get("AZURE_STORAGE_CONNECTION_STRING")
+        if conn:
+            svc = BlobServiceClient.from_connection_string(conn)
+        else:
+            from azure.identity import DefaultAzureCredential
+            svc = BlobServiceClient(os.environ["AZURE_STORAGE_ACCOUNT_URL"], credential=DefaultAzureCredential())
+        self.c = svc.get_container_client(container)
+        self.append_only = append_only
+
+    def list(self, prefix=""):
+        return sorted(b.name for b in self.c.list_blobs(name_starts_with=prefix))
+
+    def exists(self, p):
+        return self.c.get_blob_client(p).exists()
+
+    def read(self, p):
+        return self.c.download_blob(p).readall().decode("utf-8")
+
+    def write(self, p, content, overwrite=True):
+        if self.append_only and overwrite:
+            raise PermissionError("this blob container is append-only")
+        self.c.upload_blob(p, content.encode("utf-8"), overwrite=overwrite)
+
+
+def make_stores():
+    if os.environ.get("STORE_BACKEND", "local") == "blob":
+        return (
+            BlobStore(os.environ.get("MEMORY_CONTAINER", "memory"), append_only=True),
+            BlobStore(os.environ.get("OUTPUT_CONTAINER", "outputs")),
+            BlobStore(os.environ.get("RUNS_CONTAINER", "runs")),
+        )
+    root = Path(os.environ.get("STORE_ROOT", "./store"))
+    return LocalStore(root / "memory"), LocalStore(root / "outputs"), None
+
+
+# ----------------------------------------------------------------------------- tools
+def chunk(text, offset, max_chars):
+    offset = max(int(offset or 0), 0)
+    max_chars = min(int(max_chars or 30000), 60000)
+    piece = text[offset:offset + max_chars]
+    nxt = offset + len(piece)
+    return {"content": piece, "offset": offset, "next_offset": nxt if nxt < len(text) else None, "total_chars": len(text)}
+
+
+class Tools:
+    READ_ONLY = {"memory_list", "memory_read", "baseline_index", "list_outputs", "read_output", "validate_json", "fetch_url"}
+
+    def __init__(self, memory, outputs, workdir, read_only=False, run_reports=None):
+        self.memory, self.outputs, self.workdir, self.read_only = memory, outputs, Path(workdir), read_only
+        self.run_reports = run_reports
+
+    def _memory_store(self, path):
+        if path.startswith("runs/") and self.run_reports is not None:
+            return self.run_reports
+        return self.memory
+
+    def call(self, name, args):
+        try:
+            if self.read_only and name not in self.READ_ONLY:
+                raise PermissionError(f"{name} is not available to the grader")
+            if name not in {"memory_list", "memory_read", "memory_write", "baseline_index", "write_output", "read_output",
+                            "list_outputs", "validate_json", "run_shell", "web_search", "fetch_url"}:
+                raise ValueError(f"unknown tool {name}")
+            result = getattr(self, name)(**args)
+        except Exception as e:  # tool errors go back to the model so it can correct itself
+            result = {"error": f"{type(e).__name__}: {e}"}
+        text = json.dumps(result, ensure_ascii=False)
+        if len(text) > 70000:
+            text = json.dumps({"error": "result too large; use offset/max_chars or a narrower request"})
+        return text
+
+    # -- memory
+    def memory_list(self, prefix=""):
+        prefix = (prefix or "").replace("\\", "/").lstrip("/")
+        paths = self.memory.list(prefix)
+        if self.run_reports is not None:
+            if not prefix or "runs/".startswith(prefix):
+                paths.extend(self.run_reports.list("runs/"))
+            elif prefix.startswith("runs/"):
+                paths = self.run_reports.list(prefix)
+        return {"paths": sorted(paths)}
+
+    def memory_read(self, path, offset=0, max_chars=30000):
+        p = clean(path)
+        return chunk(self._memory_store(p).read(p), offset, max_chars)
+
+    def memory_write(self, path, content):
+        p = clean(path)
+        if not MEMORY_PATH.match(p):
+            raise ValueError("path does not match the memory layout (see the tool description)")
+        if p == "README.md" or p.startswith("schema/"):
+            raise PermissionError("README.md and schema/ are read-only")
+        store = self._memory_store(p)
+        if store.exists(p) and not p.startswith("runs/"):
+            raise FileExistsError("file exists. The store is append-only: write the next version file instead")
+        if len(content.encode("utf-8")) > MAX_MEMORY_BYTES:
+            raise ValueError(f"file is larger than {MAX_MEMORY_BYTES} bytes; split it")
+        if p.endswith(".json"):
+            json.loads(content)
+        m = re.match(r"^(baseline/[^/]+/[^/]+|monitoring-plan)/v(\d{3})\.json$", p)
+        if m:
+            existing = [int(re.search(r"/v(\d{3})\.json$", n).group(1)) for n in self.memory.list(m.group(1) + "/")
+                        if re.search(r"/v\d{3}\.json$", n) and n.count("/") == p.count("/")]
+            expected = (max(existing) + 1) if existing else 1
+            if int(m.group(2)) != expected:
+                raise ValueError(f"version must be v{expected:03d} (the next consecutive version)")
+        store.write(p, content, overwrite=p.startswith("runs/"))
+        return {"written": p, "bytes": len(content.encode("utf-8"))}
+
+    def baseline_index(self):
+        cells = {}
+        for name in self.memory.list("baseline/"):
+            m = re.match(r"baseline/([^/]+)/([^/]+)/v(\d{3})\.json$", name)
+            if m:
+                key, n = (m.group(1), m.group(2)), int(m.group(3))
+                if key not in cells or n > cells[key][0]:
+                    cells[key] = (n, name)
+        out = []
+        for (market, cat), (n, name) in sorted(cells.items()):
+            recs = json.loads(self.memory.read(name)).get("records", [])
+            out.append({"cell": f"{market}/{cat}", "latest_version": f"v{n:03d}", "path": name, "record_count": len(recs),
+                        "record_ids": [r.get("record_id") for r in recs],
+                        "oldest_last_verified_date": min((r.get("last_verified_date") or "" for r in recs), default="")})
+        plans = [n for n in self.memory.list("monitoring-plan/") if n.endswith(".json")]
+        return {"cell_count": len(out), "cells": out, "latest_monitoring_plan": plans[-1] if plans else None}
+
+    # -- outputs
+    def write_output(self, path, content):
+        self.outputs.write(clean(path), content)
+        return {"written": clean(path), "bytes": len(content.encode("utf-8"))}
+
+    def read_output(self, path, offset=0, max_chars=30000):
+        return chunk(self.outputs.read(clean(path)), offset, max_chars)
+
+    def list_outputs(self, prefix=""):
+        return {"paths": self.outputs.list((prefix or "").lstrip("/"))}
+
+    # -- validation
+    def validate_json(self, location, path):
+        from jsonschema import Draft202012Validator
+        store = self.memory if location == "memory" else self.outputs
+        p = clean(path)
+        doc = json.loads(store.read(p))
+        errors = []
+
+        def check(instance, schema_name, where):
+            schema = json.loads(self.memory.read(f"schema/{schema_name}.schema.json"))
+            for e in Draft202012Validator(schema).iter_errors(instance):
+                errors.append(f"{where}: {'/'.join(str(x) for x in e.absolute_path)}: {e.message}")
+
+        name = p.split("/")[-1]
+        if p.startswith("baseline/"):
+            for k in ("version", "written_at", "supersedes", "change_summary", "records"):
+                if k not in doc:
+                    errors.append(f"wrapper: missing key {k}")
+            for i, r in enumerate(doc.get("records", [])):
+                check(r, "record", f"records[{i}]")
+        elif name in ("baseline.json", "radar.json", "top10.json", "topup-records.json"):
+            for i, r in enumerate(doc.get("records", [])):
+                check(r, "record", f"records[{i}]")
+            if name == "top10.json" and len(doc.get("records", [])) != 10:
+                errors.append("top10.json must contain exactly 10 records")
+        elif p.startswith("monitoring-plan") or name == "monitoring-plan.json":
+            for i, s in enumerate(doc.get("sources", [])):
+                check(s, "monitoring-source", f"sources[{i}]")
+        elif name.endswith("-event.json"):
+            check(doc, "alert-event", "event")
+        elif name.endswith("-email.json"):
+            for k in ("to", "subject", "body_markdown"):
+                if k not in doc:
+                    errors.append(f"missing key {k}")
+            if not re.match(r"^\[(CRITICAL|HIGH|MEDIUM|LOW)\] ", doc.get("subject", "")):
+                errors.append("subject must start with [CRITICAL|HIGH|MEDIUM|LOW]")
+            for h in EMAIL_HEADINGS:
+                if f"## {h}" not in doc.get("body_markdown", ""):
+                    errors.append(f"body is missing section '## {h}'")
+        return {"valid": not errors, "errors": errors[:50]}
+
+    # -- shell, search, fetch
+    def run_shell(self, command, timeout_seconds=120):
+        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": str(self.workdir), "LANG": "C.UTF-8"}
+        try:
+            r = subprocess.run(["bash", "-c", command], cwd=self.workdir, env=env, capture_output=True, text=True,
+                               timeout=min(int(timeout_seconds or 120), 300))
+        except subprocess.TimeoutExpired:
+            return {"error": "timeout"}
+        out = r.stdout + r.stderr
+        return {"exit_code": r.returncode, "output": out[:MAX_TOOL_CHARS] + ("...[truncated]" if len(out) > MAX_TOOL_CHARS else "")}
+
+    def web_search(self, query, max_results=8, since=None):
+        query = (query or "").strip()
+        if not query:
+            raise ValueError("query must not be empty")
+
+        since = since or (datetime.date.today() - datetime.timedelta(days=7)).isoformat()
+        try:
+            since = datetime.date.fromisoformat(since).isoformat()
+        except (TypeError, ValueError) as exc:
+            raise ValueError("since must be an ISO 8601 date (YYYY-MM-DD)") from exc
+        limit = min(max(int(max_results or 8), 1), 20)
+        results_by_source = {
+            "Federal Register API": [],
+            "GOV.UK Search API": [],
+        }
+        unavailable_apis = []
+        query_terms = self._search_terms(query)
+
+        federal_params = {
+            "per_page": limit,
+            "order": "newest",
+            "conditions[publication_date][gte]": since,
+            "conditions[term]": query,
+            "fields[]": ["document_number", "title", "publication_date", "html_url", "abstract", "agencies"],
+        }
+        sources = (
+            ("Federal Register API", "https://www.federalregister.gov/api/v1/documents.json",
+             urllib.parse.urlencode(federal_params, doseq=True)),
+            ("GOV.UK Search API", "https://www.gov.uk/api/search.json",
+             urllib.parse.urlencode({"q": query, "count": limit})),
+        )
+        for source_name, endpoint, params in sources:
+            req = urllib.request.Request(
+                f"{endpoint}?{params}",
+                headers={"Accept": "application/json", "User-Agent": "TwinLabelRegulatoryWatch/1.0"},
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    data = json.load(resp)
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+                unavailable_apis.append({"source": source_name, "error": f"{type(exc).__name__}: {exc}"})
+                continue
+
+            if source_name == "Federal Register API":
+                for item in data.get("results", []):
+                    result = {
+                        "source": source_name,
+                        "title": item.get("title"),
+                        "url": item.get("html_url"),
+                        "published_at": item.get("publication_date"),
+                        "snippet": item.get("abstract") or "",
+                        "agencies": [agency.get("name") for agency in item.get("agencies", [])],
+                    }
+                    if self._matches_search(result, query_terms):
+                        results_by_source[source_name].append(result)
+            else:
+                for item in data.get("results", []):
+                    published_at = item.get("public_timestamp")
+                    if published_at and published_at[:10] < since:
+                        continue
+                    url = urllib.parse.urljoin("https://www.gov.uk", item.get("link", ""))
+                    if urllib.parse.urlparse(url).hostname not in {"www.gov.uk", "gov.uk"}:
+                        continue
+                    result = {
+                        "source": source_name,
+                        "title": item.get("title"),
+                        "url": url,
+                        "published_at": published_at,
+                        "snippet": item.get("description") or "",
+                        "organisations": [org.get("title") for org in item.get("organisations", [])],
+                    }
+                    if self._matches_search(result, query_terms):
+                        results_by_source[source_name].append(result)
+
+        results = []
+        while any(results_by_source.values()) and len(results) < limit:
+            for source_name in results_by_source:
+                if results_by_source[source_name] and len(results) < limit:
+                    results.append(results_by_source[source_name].pop(0))
+        planned_sources = self._planned_source_matches(query, limit)
+        return {
+            "since": since,
+            "results": results,
+            "planned_sources": planned_sources,
+            "unavailable_apis": unavailable_apis,
+            "coverage_note": (
+                "This searches the official Federal Register and GOV.UK APIs and returns matching "
+                "entries from the configured monitoring plan. It is not a general web search; "
+                "check other jurisdictions through the official APIs, feeds, or pages listed in the plan."
+            ),
+        }
+
+    @staticmethod
+    def _search_terms(text):
+        stop_words = {
+            "about", "after", "before", "change", "changes", "for", "from", "new", "since",
+            "the", "with", "and", "any", "law", "rule", "rules", "regulation", "regulations",
+        }
+        terms = set()
+        for term in re.findall(r"[a-z0-9]+", text.lower()):
+            if len(term) <= 2 or term in stop_words:
+                continue
+            if term.endswith("ing") and len(term) > 5:
+                term = term[:-3]
+            elif term.endswith("ed") and len(term) > 4:
+                term = term[:-2]
+            elif term.endswith("s") and len(term) > 4:
+                term = term[:-1]
+            terms.add(term)
+        return terms
+
+    @staticmethod
+    def _matches_search(result, query_terms):
+        if not query_terms:
+            return True
+        text = " ".join((result.get("title") or "", result.get("snippet") or "")).lower()
+        text_terms = Tools._search_terms(text)
+        return len(query_terms & text_terms) >= min(2, len(query_terms))
+
+    def _planned_source_matches(self, query, limit):
+        plan_paths = [p for p in self.memory.list("monitoring-plan/") if p.endswith(".json")]
+        if not plan_paths:
+            return []
+        plan = json.loads(self.memory.read(sorted(plan_paths)[-1]))
+        terms = self._search_terms(query)
+        if not terms:
+            return []
+
+        matches = []
+        for source in plan.get("sources", []):
+            searchable = " ".join(str(source.get(field, "")) for field in (
+                "market", "product_category", "topic", "source_name", "source_type", "what_to_watch"
+            )).lower()
+            score = sum(1 for term in terms if term in searchable)
+            if score:
+                matches.append((score, source))
+        matches.sort(key=lambda item: (-item[0], item[1].get("source_name", "")))
+        return [{
+            "source_name": source.get("source_name"),
+            "url": source.get("source_url"),
+            "market": source.get("market"),
+            "topic": source.get("topic"),
+            "source_type": source.get("source_type"),
+            "last_verified_date": source.get("last_verified_date"),
+            "what_to_watch": source.get("what_to_watch"),
+        } for _, source in matches[:limit]]
+
+    def fetch_url(self, url, offset=0, max_chars=20000):
+        if not re.match(r"^https?://", url or ""):
+            raise ValueError("url must start with http:// or https://")
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; TwinLabelRegWatch/1.0)", "Accept": "*/*"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                status, ctype, data = resp.status, resp.headers.get("Content-Type", ""), resp.read(15_000_000)
+        except urllib.error.HTTPError as e:
+            return {"url": url, "status": e.code, "error": f"HTTP {e.code}"}
+        except Exception as e:
+            return {"url": url, "error": f"{type(e).__name__}: {e}"}
+        if "pdf" in ctype.lower() or data[:4] == b"%PDF":
+            with tempfile.NamedTemporaryFile(suffix=".pdf", dir=self.workdir, delete=False) as f:
+                f.write(data)
+            r = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, text=True, timeout=120)
+            text = r.stdout
+        else:
+            m = re.search(r"charset=([\w-]+)", ctype)
+            text = data.decode(m.group(1) if m else "utf-8", errors="replace")
+            if "html" in ctype.lower() or text.lstrip()[:15].lower().startswith(("<!doctype", "<html")):
+                text = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", text)
+                text = html.unescape(re.sub(r"(?s)<[^>]+>", " ", text))
+            text = re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n\n", text)).strip()
+        out = chunk(text, offset, max_chars)
+        out.update({"url": url, "status": status, "content_type": ctype})
+        if not text:
+            out["note"] = "empty body: possible bot wall"
+        return out
+
+
+# ----------------------------------------------------------------------------- model loop
+def build_client():
+    from openai import AzureOpenAI
+    kwargs = dict(azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+                  api_version=os.environ.get("AZURE_OPENAI_API_VERSION", "2025-04-01-preview"),
+                  max_retries=0)
+    if os.environ.get("AZURE_OPENAI_API_KEY"):
+        kwargs["api_key"] = os.environ["AZURE_OPENAI_API_KEY"]
+    else:
+        from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+        kwargs["azure_ad_token_provider"] = get_bearer_token_provider(
+            DefaultAzureCredential(), "https://cognitiveservices.azure.com/.default")
+    return AzureOpenAI(**kwargs)
+
+
+def compact(messages, keep_last=20, limit=1500):
+    """Trim old tool results so a long run stays inside the context window. State lives in files."""
+    for m in messages[:-keep_last]:
+        if m.get("role") == "tool" and len(m["content"]) > limit:
+            m["content"] = m["content"][:800] + "...[older tool output trimmed]"
+
+
+def rate_limit_retry_delay(headers, attempt):
+    retry_after_ms = headers.get("retry-after-ms")
+    retry_after = headers.get("retry-after")
+    try:
+        server_delay = float(retry_after_ms) / 1000 if retry_after_ms else float(retry_after)
+    except (TypeError, ValueError):
+        server_delay = 0.0
+    return max(server_delay, min(60.0 * 2 ** attempt, 300.0))
+
+
+def run_agent(client, deployment, messages, tools, schemas, max_steps):
+    from openai import APIConnectionError, APIStatusError, RateLimitError
+
+    for _ in range(max_steps):
+        compact(messages)
+        kwargs = dict(model=deployment, messages=messages, tools=schemas, tool_choice="auto")
+        if os.environ.get("REASONING_EFFORT"):
+            kwargs["reasoning_effort"] = os.environ["REASONING_EFFORT"]
+        for attempt in range(6):
+            try:
+                resp = client.chat.completions.create(**kwargs)
+                break
+            except RateLimitError as e:
+                if attempt == 5:
+                    raise
+                delay = rate_limit_retry_delay(e.response.headers, attempt)
+                print(f"model rate limited; retrying in {delay:g}s", file=sys.stderr)
+                time.sleep(delay)
+            except (APIConnectionError, APIStatusError) as e:
+                if (isinstance(e, APIStatusError) and e.status_code < 500) or attempt == 5:
+                    raise
+                delay = 2 ** attempt * 3
+                print(f"model request failed ({type(e).__name__}); retrying in {delay}s", file=sys.stderr)
+                time.sleep(delay)
+        msg = resp.choices[0].message
+        entry = {"role": "assistant", "content": msg.content or ""}
+        if msg.tool_calls:
+            entry["tool_calls"] = [{"id": t.id, "type": "function",
+                                    "function": {"name": t.function.name, "arguments": t.function.arguments}}
+                                   for t in msg.tool_calls]
+        messages.append(entry)
+        if not msg.tool_calls:
+            return msg.content or ""
+        for t in msg.tool_calls:
+            try:
+                args = json.loads(t.function.arguments or "{}")
+                result = tools.call(t.function.name, args)
+            except json.JSONDecodeError as e:
+                result = json.dumps({"error": f"invalid JSON arguments: {e}"})
+            print(f"  tool {t.function.name} -> {result[:100]}", file=sys.stderr)
+            messages.append({"role": "tool", "tool_call_id": t.id, "content": result})
+    raise RuntimeError("max_steps reached without a final answer")
+
+
+def grade(client, deployment, kind, run_date, memory, outputs, run_reports, schemas, workdir, max_steps):
+    tools = Tools(memory, outputs, workdir, read_only=True, run_reports=run_reports)
+    ro = [s for s in schemas if s["function"]["name"] in Tools.READ_ONLY]
+    rubric = (KIT / "prompts" / f"rubric_{kind}.md").read_text(encoding="utf-8")
+    messages = [{"role": "system", "content": (KIT / "prompts" / "grader_system.md").read_text(encoding="utf-8")},
+                {"role": "user", "content": f"Run kind: {kind}\nRun date: {run_date}\n\nRUBRIC:\n{rubric}\n\nInspect the deliverables with the tools and grade them."}]
+    text = run_agent(client, deployment, messages, tools, ro, max_steps)
+    try:
+        return json.loads(text[text.index("{"): text.rindex("}") + 1])
+    except ValueError:
+        return {"satisfied": False, "failed_criteria": [{"id": "grader", "problem": "grader did not return JSON", "how_to_fix": ""}], "raw": text}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("kind", choices=["baseline", "topup", "weekly"])
+    ap.add_argument("--run-date", default=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"))
+    ap.add_argument("--max-rounds", type=int)
+    ap.add_argument("--max-steps", type=int, default=400)
+    args = ap.parse_args()
+    rounds = args.max_rounds or {"baseline": 3, "topup": 2, "weekly": 2}[args.kind]
+
+    client, deployment = build_client(), os.environ["AZURE_OPENAI_DEPLOYMENT"]
+    memory, outputs, run_reports = make_stores()
+    schemas = json.loads((KIT / "tools.json").read_text(encoding="utf-8"))
+    workdir = tempfile.mkdtemp(prefix="regwatch-")
+    try:
+        tools = Tools(memory, outputs, workdir, run_reports=run_reports)
+        system = (KIT / "prompts" / "system_prompt.md").read_text(encoding="utf-8")
+        task = (KIT / "prompts" / f"task_{args.kind}.md").read_text(encoding="utf-8").replace("{RUN_DATE}", args.run_date)
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
+        for rnd in range(1, rounds + 1):
+            print(f"== round {rnd}: generator", file=sys.stderr)
+            final = run_agent(client, deployment, messages, tools, schemas, args.max_steps)
+            print(f"== round {rnd}: grader", file=sys.stderr)
+            verdict = grade(client, deployment, args.kind, args.run_date, memory, outputs, run_reports, schemas, workdir, 120)
+            outputs.write(f"grader/round-{rnd}.json", json.dumps(verdict, indent=2, ensure_ascii=False))
+            if verdict.get("satisfied"):
+                print("satisfied")
+                break
+            messages.append({"role": "user", "content": "An independent grader found problems. Fix every one. Never modify existing memory files: "
+                             "write the next version files instead. Then validate again.\n" +
+                             json.dumps(verdict.get("failed_criteria", []), ensure_ascii=False)})
+        else:
+            print("stopped after the last round without a satisfied verdict; the last round's files are still publishable by design")
+    finally:
+        shutil.rmtree(workdir, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    main()

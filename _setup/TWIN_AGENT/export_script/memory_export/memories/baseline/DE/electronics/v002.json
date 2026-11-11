@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "written_at": "2026-10-14",
+  "supersedes": "v001",
+  "change_summary": "Replaced the 'no national deviation verified' placeholder with verified record DE-electronics-elektrog-marking (stiftung ear guidance on ElektroG marking/registration; ElektroG text itself not fetchable (HTTP 503)).",
+  "records": [
+    {
+      "record_id": "DE-electronics-elektrog-marking",
+      "market": "DE",
+      "tier": 1,
+      "product_category": "electronics",
+      "product_subcategory": "electrical and electronic equipment placed on the German market",
+      "requirement": "Before placing EEE on the market, producers must mark devices so the producer is clearly identifiable and permanently affix the crossed-out wheeled-bin symbol, with a date mark below it (or a filled bar) showing placement after the scheme start; producers must register with stiftung ear before selling in Germany and inform users about separate collection and the meaning of the symbol.",
+      "regulation": "Elektro- und Elektronikgerätegesetz (ElektroG), incl. § 9 (marking) — transposing Directive 2012/19/EU",
+      "authority": "stiftung elektro-altgeräte register (stiftung ear, as competent body); Umweltbundesamt",
+      "authority_type": "national",
+      "physical_label_impact": "Producer identification + crossed-bin symbol with date mark/bar permanently on the device.",
+      "digital_label_impact": "Marking cannot be digital; user information on collection may be provided via packaging/inserts/online.",
+      "digital_presentation": "not_addressed",
+      "digital_insufficient": true,
+      "physical_change_required_note": "Physical marking on the product.",
+      "fields_symbols_languages": "Crossed-out wheeled bin (EN 50419) with bar/date; producer ID (brand)",
+      "exceptions": "Exceptions for size/function per WEEE Art. 14(4).",
+      "status": "in_force",
+      "deadline_class": "unknown",
+      "effective_or_deadline_date": null,
+      "enforcement_date": null,
+      "date_not_confirmed": true,
+      "null_reasons": {
+        "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; original effective date not restated in this run; no upcoming deadline.",
+        "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+        "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+      },
+      "source_url": "https://www.stiftung-ear.de/themenwelten/pflichten-hersteller/welche-pflichten-haben-hersteller-von-elektrogeraeten/",
+      "source_type": "regulator_guidance",
+      "source_status": "verified",
+      "publication_date": null,
+      "last_verified_date": "2026-10-14",
+      "confidence": "high",
+      "verification": {
+        "method": "curl HTTP 200 + text grep",
+        "note": "stiftung ear page text on marking and registration quoted; ElektroG text itself not fetchable (gesetze-im-internet 503)"
+      }
+    }
+  ]
+}

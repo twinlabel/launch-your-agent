@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"detected_at\": \"2026-10-14\",\n \"market\": \"IT\",\n \"product_category\": \"clothing_textiles\",\n \"record_id\": \"IT-clothing_textiles-dlgs-190-2017-italian-fibre-names\",\n \"change_type\": \"new_evidence\",\n \"material\": false,\n \"before\": \"v002 records: IT-clothing_textiles-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)\",\n \"after\": \"v003: Replaced the placeholder (v002) with verified record IT-clothing_textiles-dlgs-190-2017-italian-fibre-names (sanctions for fibre names not in Italian, missing online/catalogue fibre information, footwear labels not in Italian). New/revised record_ids: IT-clothing_textiles-dlgs-190-2017-italian-fibre-names.\",\n \"source_url\": \"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2017-11-15;190~art4\",\n \"confidence\": \"high\",\n \"materiality_note\": \"Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions).\"\n}",
+  "content_sha256": "b1b3ecea1aacf684280585395c81dfd45f0cb017da2ce8ef2b10026580243d13",
+  "content_size_bytes": 1061,
+  "created_at": "2026-10-14T14:52:42.065191Z",
+  "created_by": {
+    "session_id": "sesn_01AGtPpkhqKqdVFXqUHHLFye",
+    "type": "session_actor"
+  },
+  "id": "memver_015DEx6qhyfaKrQBfquakqx3",
+  "memory_id": "mem_01KnNGy1Hxcac8BzSDLabo4a",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/changelog/2026-10-14-008-IT-clothing_textiles.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"detected_at\": \"2026-10-14\",\n \"market\": \"IT\",\n \"product_category\": \"electronics\",\n \"record_id\": \"IT-electronics-dlgs-49-2014-weee-marking\",\n \"change_type\": \"new_evidence\",\n \"material\": false,\n \"before\": \"v002 records: IT-electronics-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)\",\n \"after\": \"v003: Replaced the placeholder (v002) with two verified records: IT-electronics-dlgs-49-2014-weee-marking (producer mark + crossed bin; size fallback to packaging/instructions/warranty 'anche se in formato digitale') and IT-electronics-codice-consumo-italian-digital-instructions (Italian; art. 7 lets instructions/precautions be given in accompanying documentation 'anche in formato digitale'). New/revised record_ids: IT-electronics-dlgs-49-2014-weee-marking, IT-electronics-codice-consumo-italian-digital-instructions.\",\n \"source_url\": \"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2014-03-14;49~art28\",\n \"confidence\": \"medium\",\n \"materiality_note\": \"Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions).\"\n}",
+  "content_sha256": "3b809e10a5cc66e468694540825229d8a3dae53dd5f682b67eab473b310d8cbd",
+  "content_size_bytes": 1245,
+  "created_at": "2026-10-14T14:52:42.389440Z",
+  "created_by": {
+    "session_id": "sesn_01AGtPpkhqKqdVFXqUHHLFye",
+    "type": "session_actor"
+  },
+  "id": "memver_01AQ3o6214zAN8HnPrHwsoZs",
+  "memory_id": "mem_01HBxrUR9Y2CmpNc1VT5JJdx",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/changelog/2026-10-14-010-IT-electronics.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

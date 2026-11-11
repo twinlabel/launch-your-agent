@@ -1,0 +1,45 @@
+{
+ "version": 3,
+ "written_at": "2026-10-14",
+ "supersedes": "v002",
+ "change_summary": "Replaced the 'no national deviation verified' placeholder (v002) with verified record SE-clothing_textiles-swedish-fibre-label (Konsumentverket business guidance: fibre label/marking must be in Swedish). No new national deviation from Reg. 1007/2011 found; Sweden applies the Art. 16(3) official-language default.",
+ "records": [
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "Swedish fibre-composition text on the sewn-in/attached label.",
+   "fields_symbols_languages": "Swedish; Annex I fibre names (e.g. 'viskos' not 'bambu'); 'Innehåller icke-textila delar av animaliskt ursprung'",
+   "exceptions": "Reg. 1007/2011 Annex V (no labelling) and Annex VI (global labelling) products; bespoke tailor-made items.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": "2024-05-23",
+   "last_verified_date": "2026-10-14",
+   "record_id": "SE-clothing_textiles-swedish-fibre-label",
+   "market": "SE",
+   "product_category": "clothing_textiles",
+   "product_subcategory": "textile products made available to consumers in Sweden (Reg. 1007/2011 scope)",
+   "requirement": "Fibre-composition labels/markings of textile products made available on the Swedish market must be in Swedish (Konsumentverket guidance applying Reg. (EU) 1007/2011 Art. 16(3)); fibre names only from Annex I, all fibres by weight % in descending order, the phrase on non-textile parts of animal origin where relevant, and the composition must be visible to the consumer before purchase including online. Market surveillance: Konsumentverket.",
+   "regulation": "Regulation (EU) No 1007/2011 Arts. 5, 9, 12, 14, 16 — supervised in Sweden by Konsumentverket under the Swedish act supplementing the EU textile labelling regulation",
+   "authority": "Konsumentverket (Swedish Consumer Agency)",
+   "physical_label_impact": "Durable, legible, visible, firmly attached fibre label in Swedish on the product (and on the packaging where the product is packed); multilingual labels acceptable if Swedish is included.",
+   "digital_label_impact": "A QR/digital page cannot replace the attached fibre label. Online shops must show the same composition before purchase; TwinLabel can host the Swedish fibre text for e-commerce feeds and DPP preparation, but only as a supplement.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://konsumentverket-se-prod.azurewebsites.net/for-foretag/regler-per-omradebransch/markning-av-textila-produkter/",
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "confidence": "medium",
+   "verification": {
+    "method": "curl HTTP 200 + text grep; page shows 'Senast granskad 23 maj 2024' (used as publication_date = last reviewed)",
+    "note": "Served from Konsumentverket's production host (og:url konsumentverket-se-prod.azurewebsites.net); the equivalent www.konsumentverket.se path returned 404 in this run. Swedish statute text (lag med kompletterande bestämmelser till EU:s textilmärkningsförordning) not fetched — the Swedish-language rule rests on the EU Art. 16(3) default as stated by the regulator. Sweden has no national textile EPR/sorting-label obligation verified in this run."
+   }
+  }
+ ]
+}

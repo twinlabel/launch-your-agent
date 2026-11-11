@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"detected_at\": \"2026-10-14\",\n \"market\": \"DE\",\n \"product_category\": \"healthcare_adjacent\",\n \"record_id\": \"DE-healthcare_adjacent-mpdg-german-language\",\n \"change_type\": \"new_evidence\",\n \"material\": false,\n \"before\": \"v003: source_url = EC DG SANTE MDR language-requirements table Rev. 3 (EU compilation), source_type regulator_guidance, confidence medium; MPDG text not fetched.\",\n \"after\": \"v004: source_url = BGBl. I 2020 Nr. 23 (MPEUAnpG Art. 1 = MPDG) PDF on bundesgesundheitsministerium.de, \u00a7 8 read verbatim; source_type official_journal; publication_date 2020-05-22; confidence high. Same obligation (German for user/patient information; professional-use English derogation; implant card German).\",\n \"source_url\": \"https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/Gesetze_und_Verordnungen/GuV/M/Anpassung_des_Medizinprodukterechts.pdf\",\n \"confidence\": \"high\",\n \"materiality_note\": \"Source upgrade only (revision round of the 2026-10-14 top-up); no change in the law.\"\n}",
+  "content_sha256": "e7f64200b332ab2307b63773f55421660b8e861a63e0f9d1640dfadd93c42eb7",
+  "content_size_bytes": 1003,
+  "created_at": "2026-10-14T15:00:45.107358Z",
+  "created_by": {
+    "session_id": "sesn_01AGtPpkhqKqdVFXqUHHLFye",
+    "type": "session_actor"
+  },
+  "id": "memver_019Qkazgw1ky8EcGLuTkjK5t",
+  "memory_id": "mem_01PysurrWzhyZNEKVvemb2zG",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/changelog/2026-10-14-019-DE-healthcare_adjacent.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

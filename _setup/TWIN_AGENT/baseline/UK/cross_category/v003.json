@@ -1,0 +1,83 @@
+{
+  "version": 3,
+  "written_at": "2026-10-14",
+  "supersedes": "v002",
+  "change_summary": "Correction: UK-cross_category-pram-digital-labelling re-sourced to the UK Parliament written statement HLWS1501 (2026-04-13, web_fetched): consultations closed 2026-06-23; 'digital by default' approach to product information; government intends legislation on physical/digital labelling for certain UKCA/CE products. Removed details that rested only on non-official summaries (consultation start date, which identifiers stay physical, physical copy on request). source_type legislative_tracker, publication_date 2026-04-13; status under_consultation, date null.",
+  "records": [
+    {
+      "record_id": "UK-cross_category-pepr-recyclability-labelling",
+      "market": "UK",
+      "tier": 1,
+      "product_category": "cross_category",
+      "product_subcategory": "household packaging",
+      "requirement": "UK packaging EPR (Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024) is in force for fees and data reporting, but a mandatory binary 'Recycle / Do not recycle' labelling duty is NOT in the 2024 Regulations; any future mandatory labelling duty (timing, design) was not confirmed from an official source in this run — requires verification. Voluntary OPRL labels remain common.",
+      "regulation": "SI 2024/1332 Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024",
+      "authority": "Defra / Environment Agency and devolved regulators",
+      "authority_type": "national",
+      "physical_label_impact": "No current statutory UK recyclability label; future mandatory label (design/date unknown).",
+      "digital_label_impact": "Not addressed.",
+      "digital_presentation": "to_verify",
+      "digital_insufficient": true,
+      "physical_change_required_note": null,
+      "fields_symbols_languages": "(future) Recycle / Do not recycle",
+      "exceptions": null,
+      "status": "uncertain",
+      "deadline_class": "unknown",
+      "effective_or_deadline_date": null,
+      "enforcement_date": null,
+      "date_not_confirmed": true,
+      "null_reasons": {
+        "effective_or_deadline_date": "No statutory labelling date: earlier proposals (31 Mar 2026 / 1 Apr 2027) are not in the 2024 Regulations and no new instrument was found.",
+        "enforcement_date": "Not applicable."
+      },
+      "source_url": "https://www.legislation.gov.uk/uksi/2024/1332/contents",
+      "source_type": "legislation",
+      "source_status": "verified",
+      "publication_date": "2024-12-02",
+      "last_verified_date": "2026-10-14",
+      "confidence": "medium",
+      "verification": {
+        "method": "curl HTTP 200",
+        "note": "Official Defra statement on removing labelling not located in this run — requires verification"
+      }
+    },
+    {
+      "record_id": "UK-cross_category-pram-digital-labelling",
+      "market": "UK",
+      "tier": 1,
+      "product_category": "cross_category",
+      "product_subcategory": "manufactured consumer products in scope of the GB product safety framework (incl. certain UKCA/CE-marked products)",
+      "requirement": "On 13 April 2026 the Department for Business and Trade announced consultations under the Product Regulation and Metrology Act 2025 to reform the GB product safety framework, including 'a new approach to product information' that would allow product information to be provided more flexibly, physically and digitally, moving towards a 'digital by default' approach. The consultations closed on 23 June 2026. Separately, the government stated it intends to introduce legislation to reform product labelling for certain products where UKCA or CE marking applies, giving more flexibility to label physically and digitally. Which particulars may go digital, any conditions, and dates are NOT yet set in law. Not yet law; current physical labelling rules continue to apply; Northern Ireland follows EU rules (e.g. GPSR).",
+      "regulation": "Product Regulation and Metrology Act 2025; DBT product safety framework reform consultations (announced by written statement HLWS1501/HCWS1496, 2026-04-13)",
+      "authority": "Department for Business and Trade (DBT) / Office for Product Safety and Standards (OPSS)",
+      "authority_type": "national",
+      "physical_label_impact": "No change yet: current GB physical labelling rules apply until secondary legislation is made. A future reduction of on-pack text for GB products is possible but its scope is unknown. NI/EU still physical.",
+      "digital_label_impact": "Potential legal basis for digital provision of some GB product information (scope and conditions to be set by future legislation). TwinLabel opportunity, but nothing may be removed from packs on the basis of the consultation.",
+      "digital_presentation": "to_verify",
+      "digital_insufficient": true,
+      "physical_change_required_note": "Until secondary legislation is made, current physical rules apply.",
+      "fields_symbols_languages": null,
+      "exceptions": "Sector-specific regimes (e.g. medical devices) may be treated separately — requires verification once the government response is published.",
+      "status": "under_consultation",
+      "deadline_class": "unknown",
+      "effective_or_deadline_date": null,
+      "enforcement_date": null,
+      "date_not_confirmed": true,
+      "null_reasons": {
+        "effective_or_deadline_date": "Consultations closed 2026-06-23 (per HLWS1501); no government response, draft regulations or commencement dates verified on an official source as of 2026-10-14.",
+        "enforcement_date": "Not applicable — no legislation yet."
+      },
+      "source_url": "https://questions-statements.parliament.uk/written-statements/detail/2026-04-13/hlws1501",
+      "source_type": "legislative_tracker",
+      "source_status": "verified",
+      "publication_date": "2026-04-13",
+      "last_verified_date": "2026-10-14",
+      "confidence": "medium",
+      "human_readable_url": "https://www.legislation.gov.uk/ukpga/2025/20",
+      "verification": {
+        "method": "web_fetch of UK Parliament written statement HLWS1501 (statement made 13 April 2026)",
+        "note": "Quoted: 'digital by default' approach to product information; consultations 'close after 12 weeks on 23 June 2026'; government 'intends to introduce legislation to reform product labelling for certain products where the UKCA or CE marking applies'. Details from non-official summaries deliberately NOT used. GOV.UK consultation page and government response not verified."
+      }
+    }
+  ]
+}

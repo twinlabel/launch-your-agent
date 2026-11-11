@@ -1,0 +1,45 @@
+{
+ "version": 3,
+ "written_at": "2026-10-14",
+ "supersedes": "v002",
+ "change_summary": "Replaced the placeholder (v002) with verified record IT-cosmetics_personal_care-dm-27-09-2018-italian (DM Salute 27 settembre 2018 art. 3: Italian for Art. 19(1)(b),(c),(d),(f) and 19(2)-(4); sanctions D.Lgs. 204/2015 art. 13).",
+ "records": [
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "Italian-language variant/sticker before sale in IT.",
+   "fields_symbols_languages": "Italian; INCI list unchanged",
+   "exceptions": null,
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "official_journal",
+   "source_status": "verified",
+   "publication_date": "2018-11-23",
+   "last_verified_date": "2026-10-14",
+   "record_id": "IT-cosmetics_personal_care-dm-27-09-2018-italian",
+   "market": "IT",
+   "product_category": "cosmetics_personal_care",
+   "product_subcategory": "cosmetic products made available on the Italian market",
+   "requirement": "For cosmetics made available in Italy, the Art. 19(1)(b),(c),(d),(f) and 19(2)-(4) information must be in Italian; on multilingual labels the Italian must be faithful to the original and at least as visible and legible; commonly used foreign terms are allowed. Non-prepacked/point-of-sale-packed cosmetics must carry the Art. 19(1) information at least on the secondary packaging or on an accompanying sheet. Non-conforming labelling: EUR 500-4,000 (D.Lgs. 204/2015 art. 13).",
+   "regulation": "Decreto Ministero della Salute 27 settembre 2018, art. 3 (GU n. 273 of 2018-11-23); D.Lgs. 4 dicembre 2015, n. 204, art. 13",
+   "authority": "Ministero della Salute",
+   "physical_label_impact": "Italian particulars on container/outer pack (or leaflet per Art. 19(2)); equal type size for Italian on multilingual packs.",
+   "digital_label_impact": "No Italian rule allows the Italian particulars to be digital-only; QR content may supplement.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.progressivo=0&art.idArticolo=3&art.versione=1&art.codiceRedazionale=18A07468&art.dataPubblicazioneGazzetta=2018-11-23&art.idGruppo=1&art.idSottoArticolo1=10&art.idSottoArticolo=1&art.flagTipoArticolo=0",
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + text grep (Gazzetta Ufficiale art. 3); D.Lgs. 204/2015 art. 13 via Normattiva",
+    "note": "Ministry of Health page (salute.gov.it) returned 200 but content not parsed."
+   }
+  }
+ ]
+}

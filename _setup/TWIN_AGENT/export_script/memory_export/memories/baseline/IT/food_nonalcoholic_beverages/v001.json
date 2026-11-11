@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline for IT x food_nonalcoholic_beverages (revision round of run 2026-10-14): 1 verified record(s).",
+ "records": [
+  {
+   "record_id": "IT-food_nonalcoholic_beverages-production-plant-indication",
+   "market": "IT",
+   "tier": 1,
+   "product_category": "food_nonalcoholic_beverages",
+   "product_subcategory": "prepacked food produced or packaged in Italy for the Italian market",
+   "requirement": "Italy requires the label of prepacked foods to indicate the seat/address of the production plant or, if different, of the packaging plant (national rule adopted under FIC Art. 39).",
+   "regulation": "Decreto Legislativo 15 settembre 2017, n. 145",
+   "authority": "Ministero delle Imprese e del Made in Italy / Ministero della Salute; ICQRF (enforcement)",
+   "authority_type": "national",
+   "physical_label_impact": "Italian SKU labels must carry the production/packaging plant address.",
+   "digital_label_impact": "No digital substitution identified.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Physical indication required.",
+   "fields_symbols_languages": "Plant address; Italian",
+   "exceptions": "Scope limited to foods produced/packaged in Italy for the Italian market; other exemptions in the decree not re-checked.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Decree verified on Normattiva; entry-into-force date not restated in this run; no upcoming deadline.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2017-09-15;145",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "verification": {
+    "method": "curl HTTP 200 + text grep",
+    "note": "Title confirmed: 'Disciplina dell'indicazione obbligatoria nell'etichetta della sede e dell'indirizzo dello stabilimento di produzione o, se diverso, di confezionamento'; scope details require verification"
+   }
+  }
+ ]
+}

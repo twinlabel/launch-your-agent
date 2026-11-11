@@ -1,0 +1,121 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 3 record(s) for CA x cross_category. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "CA-cross_category-bilingual-cpla",
+   "market": "CA",
+   "tier": 2,
+   "product_category": "cross_category",
+   "product_subcategory": "prepackaged consumer products (non-food)",
+   "requirement": "Prepackaged consumer products must show product identity and net quantity in English and French (metric units) and the dealer's identity and principal place of business; legibility and type-size rules apply.",
+   "regulation": "Consumer Packaging and Labelling Act (R.S.C. 1985, c. C-38) and Regulations",
+   "authority": "Competition Bureau Canada",
+   "authority_type": "national",
+   "physical_label_impact": "Bilingual physical label.",
+   "digital_label_impact": "Not satisfiable digitally.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Physical bilingual information required.",
+   "fields_symbols_languages": "English and French",
+   "exceptions": "Test-market and other exemptions in the Regulations.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://laws-lois.justice.gc.ca/eng/acts/C-38/",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "verification": {
+    "method": "curl HTTP 200 (title 'Consumer Packaging and Labelling Act')",
+    "note": "In-force date shown is historical and not re-checked on the page"
+   }
+  },
+  {
+   "record_id": "CA-cross_category-quebec-french-language",
+   "market": "CA",
+   "tier": 2,
+   "product_category": "cross_category",
+   "product_subcategory": "products sold in Québec",
+   "requirement": "In Québec, inscriptions on products, containers, wrappings and accompanying documents must be in French (other languages may accompany but not prevail); amendments by Bill 96 tightened trademark exceptions (in force 2025-06-01, per secondary sources).",
+   "regulation": "Charter of the French Language (CQLR c. C-11), s. 51 et seq.; Regulation respecting the language of commerce and business",
+   "authority": "Office québécois de la langue française (OQLF)",
+   "authority_type": "national",
+   "physical_label_impact": "French on physical labels for Québec.",
+   "digital_label_impact": "Digital content does not cure missing French on-pack.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Physical French text required.",
+   "fields_symbols_languages": "French",
+   "exceptions": "Recognised trademark exceptions (narrowed).",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/C-11",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "verification": {
+    "method": "curl HTTP 200",
+    "note": "2025-06-01 date of the Bill 96 product-labelling changes not confirmed on the fetched page — requires verification"
+   }
+  },
+  {
+   "record_id": "CA-cross_category-plastics-recyclability-labelling-proposed",
+   "market": "CA",
+   "tier": 2,
+   "product_category": "cross_category",
+   "product_subcategory": "plastic packaging and single-use plastics",
+   "requirement": "ECCC proposes CEPA regulations restricting the chasing-arrows symbol and recyclability claims to items meeting recyclability criteria (80% access thresholds) and regulating 'compostable/biodegradable' claims, alongside recycled-content requirements. Draft regulations were targeted for Canada Gazette Part I by end-2023; publication not identified in this run.",
+   "regulation": "Proposed regulations under CEPA 1999 (recycled content and labelling rules for plastics)",
+   "authority": "Environment and Climate Change Canada (ECCC)",
+   "authority_type": "national",
+   "physical_label_impact": "Could require removing/altering chasing arrows and resin codes on plastic packs.",
+   "digital_label_impact": "Not addressed.",
+   "digital_presentation": "to_verify",
+   "digital_insufficient": true,
+   "physical_change_required_note": null,
+   "fields_symbols_languages": "Chasing arrows; resin codes; compostability claims",
+   "exceptions": null,
+   "status": "proposed",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "No draft regulation identified in Canada Gazette Part I; timeline unknown.",
+    "enforcement_date": "Not applicable."
+   },
+   "source_url": "https://www.canada.ca/en/environment-climate-change/services/managing-reducing-waste/reduce-plastic-waste/labelling-rules-plastic-packaging-and-single-use-plastics.html",
+   "source_type": "official_consultation",
+   "source_status": "verified",
+   "publication_date": "2025-02-12",
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "verification": {
+    "method": "web_fetch",
+    "note": "Page modified 2025-02-12 still says draft regulations 'targeted for publication in the Canada Gazette, Part I, before the end of 2023' — no newer status shown"
+   }
+  }
+ ]
+}

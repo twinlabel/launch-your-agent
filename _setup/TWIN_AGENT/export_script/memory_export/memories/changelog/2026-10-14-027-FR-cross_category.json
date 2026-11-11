@@ -1,0 +1,38 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "FR",
+ "product_category": "cross_category",
+ "record_id": "FR-cross_category-triman-info-tri",
+ "change_type": "clarification",
+ "material": false,
+ "before": {
+  "baseline_version": "v003",
+  "requirement": "Products and packaging under an EPR scheme intended for households must carry the Triman logo plus the Info-tri sorting instruction. For household packaging it must be on the packaging (or a sticker), except glass beverage packaging. Dematerialisation is allowed only for very small surfaces: if the largest face is <10 cm2 both may be dematerialised; 10-20 cm2 Triman stays physical and Info-tri may be dematerialised (20/40 cm2 for cylindrical/spherical items).",
+  "physical_label_impact": "French-specific Triman + Info-tri artwork (non-compliance is subject to administrative sanctions under the Code de l'environnement; amounts not verified in this run).",
+  "digital_label_impact": "Digital only for very small items; QR may complement but not replace above size thresholds.",
+  "digital_presentation": "allowed",
+  "digital_insufficient": true,
+  "status": "in_force",
+  "effective_or_deadline_date": null,
+  "deadline_class": "unknown",
+  "exceptions": "Glass beverage packaging; non-household products; WEEE crossed-bin may replace Triman for EEE.",
+  "confidence": "high"
+ },
+ "after": {
+  "baseline_version": "v004",
+  "requirement": "Products and packaging under an EPR scheme intended for households must carry the Triman logo plus the Info-tri sorting instruction. For household packaging it must be on the packaging (or a sticker), except glass beverage packaging. Dematerialisation is allowed only for very small surfaces: if the largest face is <10 cm2 both may be dematerialised; 10-20 cm2 Triman stays physical and Info-tri may be dematerialised (20/40 cm2 for cylindrical/spherical items).",
+  "physical_label_impact": "French-specific Triman + Info-tri artwork (non-compliance is subject to administrative sanctions under the Code de l'environnement; amounts not verified in this run).",
+  "digital_label_impact": "Digital only for very small items; QR may complement but not replace above size thresholds.",
+  "digital_presentation": "allowed",
+  "digital_insufficient": true,
+  "status": "in_force",
+  "effective_or_deadline_date": null,
+  "deadline_class": "unknown",
+  "exceptions": "Glass beverage packaging; non-household products; WEEE crossed-bin may replace Triman for EEE. Commission guidance C/2026/3084 (OJ C 10.6.2026, section 13) states that PPWR Art. 12 labelling is fully harmonised: national rules adding sorting instructions are not allowed, national labels may not be kept next to the EU harmonised label after the Art. 12(1) date (later of 2028-08-12 or 24 months after the implementing act), and national measures should be repealed or adapted before then. This is a non-binding Commission interpretation; the national rule below remains in force until amended or repealed — keep complying (conservative).",
+  "confidence": "high"
+ },
+ "source_url": "https://eur-lex.europa.eu/eli/C/2026/3084/oj/eng",
+ "confidence": "high",
+ "summary": "FR: Commission says national sorting/marking labels must give way to the PPWR harmonised label by the Art. 12(1) date; national rule still in force — no immediate change.",
+ "alert_id": null
+}

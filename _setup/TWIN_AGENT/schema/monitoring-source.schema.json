@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TwinLabel monitoring-plan entry",
+  "type": "object",
+  "required": ["market", "product_category", "topic", "source_name", "source_url", "source_type", "check_frequency", "what_to_watch", "last_verified_date", "confidence"],
+  "properties": {
+    "market": {"type": "string", "pattern": "^[A-Z]{2,3}$"},
+    "product_category": {"type": "string"},
+    "topic": {"type": "string"},
+    "source_name": {"type": "string"},
+    "source_url": {"type": "string", "pattern": "^https?://"},
+    "source_type": {"enum": ["legislation", "official_journal", "regulator_guidance", "official_consultation", "legislative_tracker", "enforcement_notice", "standards_body"]},
+    "source_status": {"enum": ["verified", "source_unavailable"]},
+    "check_frequency": {"enum": ["daily", "weekly", "monthly", "quarterly"]},
+    "what_to_watch": {"type": "string"},
+    "last_verified_date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "confidence": {"enum": ["high", "medium", "low"]}
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"detected_at\": \"2026-10-14\",\n \"market\": \"EU\",\n \"product_category\": \"electronics\",\n \"record_id\": \"EU-electronics-energy-label-digital-omnibus-proposal\",\n \"change_type\": \"digital_eligibility_change\",\n \"material\": true,\n \"before\": {\n  \"baseline_version\": \"v002\",\n  \"note\": \"Record did not exist in the baseline.\"\n },\n \"after\": {\n  \"baseline_version\": \"v003\",\n  \"requirement\": \"Commission proposal COM(2026) 565 (24 June 2026; procedure 2026/0169(COD)) would amend the Energy Labelling Regulation (EU) 2017/1369 and Tyre Labelling Regulation (EU) 2020/740: remove the default rule that every unit is accompanied by a printed label (delegated acts would specify per product how the label and the QR code appear on the product, packaging or accompanying documents), while dealers keep the right to obtain printed labels free of charge within five working days; it 'does not introduce a digital only system'; dealers may display labels in shops on digital screens; online, a simplified nested-display label is allowed; product information sheets become fully digital (EPREL); suppliers must give the EPREL registration number, link or QR in accompanying documents, visual advertising, technical promotional material and online distance selling. Not law: under negotiation in Parliament and Council.\",\n  \"physical_label_impact\": \"If adopted, per-unit printed labels inside the box may no longer be required by default for some products (product-specific delegated acts decide); a label must still be displayed at the point of sale (physical label or digital screen). No change until adopted and delegated acts are amended.\",\n  \"digital_label_impact\": \"Strengthens EPREL QR/registration number as the digital channel; PIS digital-only. TwinLabel product QR must not replace or be confused with the EPREL QR on the energy label.\",\n  \"digital_presentation\": \"to_verify\",\n  \"digital_insufficient\": true,\n  \"status\": \"proposed\",\n  \"effective_or_deadline_date\": null,\n  \"deadline_class\": \"proposed\",\n  \"exceptions\": \"Tyre labelling amended in parallel (Art. 2 of the proposal).\",\n  \"confidence\": \"medium\"\n },\n \"source_url\": \"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=COM%3A2026%3A565%3AFIN\",\n \"confidence\": \"medium\",\n \"summary\": \"New record: proposal COM(2026) 565 would drop default printed per-unit energy label (no digital-only), allow digital in-store screens, make product information sheets fully digital.\",\n \"alert_id\": \"004\"\n}",
+  "content_sha256": "36b69f166a06a587793ccb0e3d5edc770d1efa5ff7f61e4c8b31c249a62cecc3",
+  "content_size_bytes": 2433,
+  "created_at": "2026-10-14T15:19:39.951742Z",
+  "created_by": {
+    "session_id": "sesn_01D7ccqqfpV3ZtHpCfdwBjJo",
+    "type": "session_actor"
+  },
+  "id": "memver_01PjZ7LbvUrQTd82fXBMSLLx",
+  "memory_id": "mem_014bRwo7btqvN4Ldoz349Mn4",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/changelog/2026-10-14-026-EU-electronics.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

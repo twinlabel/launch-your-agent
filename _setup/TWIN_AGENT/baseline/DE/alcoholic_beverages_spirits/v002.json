@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "written_at": "2026-10-14",
+  "supersedes": "v001",
+  "change_summary": "Replaced the 'no national deviation verified' placeholder with verified record DE-alcoholic_beverages_spirits-einwegpfand-marking (VerpackDG § 46(1) and (4) read in full: wine/spirits exemptions do not apply to single-use plastic bottles or cans).",
+  "records": [
+    {
+      "record_id": "DE-alcoholic_beverages_spirits-einwegpfand-marking",
+      "market": "DE",
+      "tier": 1,
+      "product_category": "alcoholic_beverages_spirits",
+      "product_subcategory": "beer, beer-mixed drinks and other alcoholic drinks in single-use containers subject to German deposit",
+      "requirement": "First placers of drinks in single-use beverage packaging must charge a deposit of at least EUR 0.25 and mark the containers permanently, clearly legibly and visibly as deposit-bearing (pfandpflichtig) before they are made available in Germany. For alcoholic drinks, § 46(4) no. 7 exempts wine, sparkling wine, spirits subject to alcohol tax (except alcopops) and other alcoholic mixed drinks of at least 15% ABV — BUT this exemption does not apply when these drinks are in single-use plastic bottles or cans. So beer, beer-mixes, alcopops and any wine/spirits/RTDs in PET bottles or cans are deposit-bearing; glass bottles of wine/spirits are not.",
+      "regulation": "Verpackungsrecht-Durchführungsgesetz (VerpackDG) § 46(1) and (4)",
+      "authority": "ZSVR / Länder enforcement; DPG deposit system",
+      "authority_type": "national",
+      "physical_label_impact": "German deposit mark on each in-scope container.",
+      "digital_label_impact": "Not satisfiable digitally.",
+      "digital_presentation": "not_addressed",
+      "digital_insufficient": true,
+      "physical_change_required_note": "DE-specific container artwork.",
+      "fields_symbols_languages": "Deposit mark (DPG)",
+      "exceptions": "§ 46(4): containers <0.1 L or >3.0 L, block/gable/cylinder beverage cartons, PE tubular pouches, stand-up pouches; beverage exemptions in no. 7 (wine, Sekt, spirits, ≥15% ABV mixes, etc.) lapse for single-use plastic bottles and cans.",
+      "status": "in_force",
+      "deadline_class": "confirmed",
+      "effective_or_deadline_date": "2026-08-12",
+      "enforcement_date": null,
+      "date_not_confirmed": false,
+      "null_reasons": {
+        "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+      },
+      "source_url": "https://www.gesetze-im-internet.de/verpackdg/VerpackDG.pdf",
+      "source_type": "legislation",
+      "source_status": "verified",
+      "publication_date": "2026-07-17",
+      "last_verified_date": "2026-10-14",
+      "confidence": "high",
+      "verification": {
+        "method": "curl HTTP 200 + pdftotext",
+        "note": "§ 46(1) marking wording and § 46(4) exemption list incl. final sentence (exemption not applicable to single-use plastic bottles/cans) read in full"
+      }
+    }
+  ]
+}

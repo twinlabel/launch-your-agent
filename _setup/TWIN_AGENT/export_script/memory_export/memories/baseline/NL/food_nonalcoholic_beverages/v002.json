@@ -1,0 +1,59 @@
+{
+ "version": 2,
+ "written_at": "2026-10-14",
+ "supersedes": "v001",
+ "change_summary": "Watch run 2026-10-14: noted Dutch-language FIC corrigendum R(26) to Art. 25(2) terminology. Requirement unchanged.",
+ "records": [
+  {
+   "record_id": "NL-food_nonalcoholic_beverages-dutch-language-wil",
+   "market": "NL",
+   "tier": 1,
+   "product_category": "food_nonalcoholic_beverages",
+   "product_subcategory": "prepacked food marketed in the Netherlands",
+   "requirement": "Mandatory food information and label particulars under FIC Art. 15(2) must be given in at least the Dutch language.",
+   "regulation": "Warenwetbesluit informatie levensmiddelen (WIL), art. 3",
+   "authority": "Ministerie van VWS / NVWA (enforcement)",
+   "authority_type": "national",
+   "physical_label_impact": "Dutch mandatory particulars on pack.",
+   "digital_label_impact": "Dutch QR content does not replace on-pack Dutch particulars.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Dutch on-pack text required.",
+   "fields_symbols_languages": "Dutch. Note: corrigendum to the Dutch version of Regulation (EU) 1169/2011 (OJ L 2026/90602, 21.7.2026) replaces 'uiterste consumptiedatum' with 'consumptietermijn' in Art. 25(2) (storage conditions and/or period of consumption after opening) — Dutch after-opening wording should not suggest a use-by date.",
+   "exceptions": null,
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://wetten.overheid.nl/BWBR0033323",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + text grep",
+    "note": "Page title 'Warenwetbesluit informatie levensmiddelen - BWBR0033323'; text 'in ieder geval de Nederlandse taal'"
+   },
+   "supporting_sources": [
+    {
+     "url": "http://data.europa.eu/eli/reg/2011/1169/corrigendum/2026-07-21/oj",
+     "full_text_url": "https://publications.europa.eu/resource/celex/32011R1169R%2826%29",
+     "title": "Rectificatie van Verordening (EU) nr. 1169/2011 (NL), OJ L 2026/90602",
+     "source_type": "official_journal",
+     "publication_date": "2026-07-21",
+     "source_status": "verified",
+     "verified": "2026-10-14",
+     "note": "Dutch-language corrigendum only (CELLAR full text fetched with Accept-Language nl, HTTP 200)."
+    }
+   ],
+   "change_note": "2026-10-14 watch run: Dutch FIC corrigendum (Art. 25(2) terminology) noted."
+  }
+ ]
+}
