@@ -14,13 +14,16 @@ Environment (see README.md):
     AZURE_OPENAI_ENDPOINT, AZURE_OPENAI_DEPLOYMENT, AZURE_OPENAI_API_VERSION
     AZURE_OPENAI_API_KEY            (or leave unset to use Microsoft Entra ID via azure-identity)
     REASONING_EFFORT                optional: low | medium | high (reasoning models only)
+    MAX_COMPLETION_TOKENS           optional positive per-response token limit
     STORE_BACKEND                   local (default) | blob
     STORE_ROOT                      local backend: directory holding memory/ and outputs/
     AZURE_STORAGE_CONNECTION_STRING or AZURE_STORAGE_ACCOUNT_URL (+ managed identity)
     MEMORY_CONTAINER, OUTPUT_CONTAINER, RUNS_CONTAINER   blob backend container names
 """
 import argparse
+import base64
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -33,11 +36,14 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent
 MAX_TOOL_CHARS = 20000
 MAX_MEMORY_BYTES = 100_000  # the original platform limit; relax if you like
+MAX_FETCH_CHARS = 8000
+MAX_SOURCE_BYTES = 15_000_000
 EMAIL_HEADINGS = ["Headline", "Affected markets and product types", "What changed", "Physical-label impact",
                   "Digital-label impact", "Key dates", "Required action", "TwinLabel recommendation",
                   "Sources", "Confidence and gaps"]
@@ -83,6 +89,10 @@ class LocalStore:
                 stream.write(content)
 
 
+class EvidencePersistenceError(RuntimeError):
+    pass
+
+
 class BlobStore:
     """Azure Blob Storage. Memory is append-only; run reports use a separate mutable container."""
 
@@ -120,7 +130,7 @@ def make_stores():
             BlobStore(os.environ.get("RUNS_CONTAINER", "runs")),
         )
     root = Path(os.environ.get("STORE_ROOT", "./store"))
-    return LocalStore(root / "memory"), LocalStore(root / "outputs"), None
+    return LocalStore(root / "memory"), LocalStore(root / "outputs"), LocalStore(root / "runs")
 
 
 # ----------------------------------------------------------------------------- tools
@@ -135,9 +145,104 @@ def chunk(text, offset, max_chars):
 class Tools:
     READ_ONLY = {"memory_list", "memory_read", "baseline_index", "list_outputs", "read_output", "validate_json", "fetch_url"}
 
-    def __init__(self, memory, outputs, workdir, read_only=False, run_reports=None):
+    def __init__(
+        self,
+        memory,
+        outputs,
+        workdir,
+        read_only=False,
+        run_reports=None,
+        allowed_tools=None,
+        allowed_memory_paths=None,
+        evidence_store=None,
+        evidence_prefix=None,
+    ):
         self.memory, self.outputs, self.workdir, self.read_only = memory, outputs, Path(workdir), read_only
         self.run_reports = run_reports
+        self.allowed_tools = set(allowed_tools) if allowed_tools is not None else None
+        self.allowed_memory_paths = set(allowed_memory_paths) if allowed_memory_paths is not None else None
+        self.evidence_store = evidence_store
+        self.evidence_prefix = evidence_prefix
+        self.evidence_session = uuid.uuid4().hex
+        self.evidence_count = 0
+        self.evidence_paths = []
+        self.evidence_records = []
+        self.fetch_cache = {}
+        self.clear_source_activity()
+
+    def _save_source_attempt(self, tool, url, status, body=None, **details):
+        if self.evidence_store is None:
+            return
+        self.evidence_count += 1
+        record = {
+            "tool": tool,
+            "url": url,
+            "captured_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "status": status,
+            **details,
+        }
+        if body is not None:
+            record["body_sha256"] = hashlib.sha256(body).hexdigest()
+            record["body_base64"] = base64.b64encode(body).decode("ascii")
+            record["body_bytes"] = len(body)
+        path = f"{self.evidence_prefix}/{self.evidence_session}-{self.evidence_count:04d}.json"
+        try:
+            self.evidence_store.write(path, json.dumps(record, ensure_ascii=False) + "\n", overwrite=False)
+        except Exception as exc:
+            raise EvidencePersistenceError(f"could not persist source evidence at {path}") from exc
+        self.evidence_paths.append(path)
+        self.evidence_records.append({"url": url, "path": path, "status": status, "tool": tool})
+
+    def clear_source_activity(self):
+        self.search_lead_urls = set()
+        self.attempted_source_urls = set()
+        self.successful_source_urls = set()
+        self.failed_source_urls = set()
+
+    def _record_source_activity(self, name, args, result):
+        if name == "web_search" and isinstance(result, dict):
+            self.search_lead_urls.update(
+                item.get("url") for item in result.get("results", []) if item.get("url")
+            )
+            self.search_lead_urls.update(
+                item.get("url") for item in result.get("planned_sources", []) if item.get("url")
+            )
+            api_urls = {
+                "Federal Register API": "https://www.federalregister.gov/api/v1/documents.json",
+                "GOV.UK Search API": "https://www.gov.uk/api/search.json",
+            }
+            self.search_lead_urls.update(api_urls.values())
+            unavailable = {item.get("source") for item in result.get("unavailable_apis", [])}
+            self.attempted_source_urls.update(api_urls.values())
+            for source_name, url in api_urls.items():
+                if source_name in unavailable:
+                    self.failed_source_urls.add(url)
+                else:
+                    self.successful_source_urls.add(url)
+        elif name == "fetch_url":
+            url = args.get("url")
+            if url:
+                self.attempted_source_urls.add(url)
+                if (
+                    isinstance(result, dict)
+                    and isinstance(result.get("status"), int)
+                    and result["status"] < 400
+                    and not result.get("error")
+                    and (not result.get("note") or result.get("cached"))
+                ):
+                    self.successful_source_urls.add(url)
+                else:
+                    self.failed_source_urls.add(url)
+        elif name == "run_shell":
+            urls = re.findall(r"https?://[^\s\"'<>|]+", args.get("command", ""))
+            urls = [url.rstrip("),.;]") for url in urls]
+            self.attempted_source_urls.update(urls)
+            fail_on_http = bool(re.search(r"(?:^|\s)--fail(?:-with-body)?(?:\s|$)", args.get("command", "")))
+            if (isinstance(result, dict) and result.get("exit_code") == 0 and fail_on_http
+                    and result.get("source_body_captured")):
+                self.successful_source_urls.update(urls)
+            else:
+                self.failed_source_urls.update(urls)
 
     def _memory_store(self, path):
         if path.startswith("runs/") and self.run_reports is not None:
@@ -148,12 +253,17 @@ class Tools:
         try:
             if self.read_only and name not in self.READ_ONLY:
                 raise PermissionError(f"{name} is not available to the grader")
+            if self.allowed_tools is not None and name not in self.allowed_tools:
+                raise PermissionError(f"{name} is not available in this workflow")
             if name not in {"memory_list", "memory_read", "memory_write", "baseline_index", "write_output", "read_output",
                             "list_outputs", "validate_json", "run_shell", "web_search", "fetch_url"}:
                 raise ValueError(f"unknown tool {name}")
             result = getattr(self, name)(**args)
+        except EvidencePersistenceError:
+            raise
         except Exception as e:  # tool errors go back to the model so it can correct itself
             result = {"error": f"{type(e).__name__}: {e}"}
+        self._record_source_activity(name, args, result)
         text = json.dumps(result, ensure_ascii=False)
         if len(text) > 70000:
             text = json.dumps({"error": "result too large; use offset/max_chars or a narrower request"})
@@ -172,6 +282,8 @@ class Tools:
 
     def memory_read(self, path, offset=0, max_chars=30000):
         p = clean(path)
+        if self.allowed_memory_paths is not None and p not in self.allowed_memory_paths:
+            raise PermissionError(f"{p} is not available in this cell")
         return chunk(self._memory_store(p).read(p), offset, max_chars)
 
     def memory_write(self, path, content):
@@ -269,13 +381,30 @@ class Tools:
     # -- shell, search, fetch
     def run_shell(self, command, timeout_seconds=120):
         env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": str(self.workdir), "LANG": "C.UTF-8"}
+        urls = [url.rstrip("),.;]") for url in re.findall(r"https?://[^\s\"'<>|]+", command)]
         try:
             r = subprocess.run(["bash", "-c", command], cwd=self.workdir, env=env, capture_output=True, text=True,
                                timeout=min(int(timeout_seconds or 120), 300))
         except subprocess.TimeoutExpired:
+            for url in urls:
+                self._save_source_attempt("run_shell", url, "failed", error="timeout")
             return {"error": "timeout"}
+        body = r.stdout.encode("utf-8")
+        fail_on_http = bool(re.search(r"(?:^|\s)--fail(?:-with-body)?(?:\s|$)", command))
+        captured = len(urls) == 1 and 0 < len(body) <= MAX_SOURCE_BYTES
+        for url in urls:
+            self._save_source_attempt(
+                "run_shell", url,
+                "success" if r.returncode == 0 and fail_on_http and captured else "unverified",
+                body=body[:MAX_SOURCE_BYTES], truncated=len(body) > MAX_SOURCE_BYTES,
+                exit_code=r.returncode, stderr=r.stderr[:MAX_TOOL_CHARS],
+            )
         out = r.stdout + r.stderr
-        return {"exit_code": r.returncode, "output": out[:MAX_TOOL_CHARS] + ("...[truncated]" if len(out) > MAX_TOOL_CHARS else "")}
+        return {
+            "exit_code": r.returncode,
+            "output": out[:MAX_TOOL_CHARS] + ("...[truncated]" if len(out) > MAX_TOOL_CHARS else ""),
+            "source_body_captured": captured,
+        }
 
     def web_search(self, query, max_results=8, since=None):
         query = (query or "").strip()
@@ -315,10 +444,25 @@ class Tools:
             )
             try:
                 with urllib.request.urlopen(req, timeout=30) as resp:
-                    data = json.load(resp)
-            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+                    raw = resp.read(MAX_SOURCE_BYTES + 1)
+                if len(raw) > MAX_SOURCE_BYTES:
+                    self._save_source_attempt("web_search", req.full_url, "failed",
+                                              body=raw[:MAX_SOURCE_BYTES], truncated=True)
+                    unavailable_apis.append({"source": source_name, "error": "response exceeds capture limit"})
+                    continue
+            except (urllib.error.URLError, TimeoutError) as exc:
+                self._save_source_attempt("web_search", req.full_url, "failed",
+                                          error=f"{type(exc).__name__}: {exc}")
                 unavailable_apis.append({"source": source_name, "error": f"{type(exc).__name__}: {exc}"})
                 continue
+            try:
+                data = json.loads(raw)
+            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                self._save_source_attempt("web_search", req.full_url, "failed", body=raw,
+                                          error=f"{type(exc).__name__}: {exc}")
+                unavailable_apis.append({"source": source_name, "error": f"{type(exc).__name__}: {exc}"})
+                continue
+            self._save_source_attempt("web_search", req.full_url, "success", body=raw)
 
             if source_name == "Federal Register API":
                 for item in data.get("results", []):
@@ -424,33 +568,66 @@ class Tools:
             "what_to_watch": source.get("what_to_watch"),
         } for _, source in matches[:limit]]
 
-    def fetch_url(self, url, offset=0, max_chars=20000):
+    def fetch_url(self, url, offset=0, max_chars=MAX_FETCH_CHARS):
         if not re.match(r"^https?://", url or ""):
             raise ValueError("url must start with http:// or https://")
+        offset = max(0, int(offset or 0))
+        max_chars = min(max(int(max_chars or MAX_FETCH_CHARS), 1), MAX_FETCH_CHARS)
+        cache_key = (url, offset, max_chars)
+        cached = self.fetch_cache.get(cache_key)
+        if cached is not None:
+            return {
+                "url": url,
+                "status": cached["status"],
+                "content_type": cached["content_type"],
+                "cached": True,
+                "note": "Already fetched; use the earlier result in this conversation.",
+            }
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; TwinLabelRegWatch/1.0)", "Accept": "*/*"})
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
-                status, ctype, data = resp.status, resp.headers.get("Content-Type", ""), resp.read(15_000_000)
+                status, ctype, data = resp.status, resp.headers.get("Content-Type", ""), resp.read(MAX_SOURCE_BYTES + 1)
         except urllib.error.HTTPError as e:
+            self._save_source_attempt("fetch_url", url, "failed", http_status=e.code, error=f"HTTP {e.code}")
             return {"url": url, "status": e.code, "error": f"HTTP {e.code}"}
         except Exception as e:
+            self._save_source_attempt("fetch_url", url, "failed", error=f"{type(e).__name__}: {e}")
             return {"url": url, "error": f"{type(e).__name__}: {e}"}
-        if "pdf" in ctype.lower() or data[:4] == b"%PDF":
-            with tempfile.NamedTemporaryFile(suffix=".pdf", dir=self.workdir, delete=False) as f:
-                f.write(data)
-            r = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, text=True, timeout=120)
-            text = r.stdout
-        else:
-            m = re.search(r"charset=([\w-]+)", ctype)
-            text = data.decode(m.group(1) if m else "utf-8", errors="replace")
-            if "html" in ctype.lower() or text.lstrip()[:15].lower().startswith(("<!doctype", "<html")):
-                text = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", text)
-                text = html.unescape(re.sub(r"(?s)<[^>]+>", " ", text))
-            text = re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n\n", text)).strip()
+        if len(data) > MAX_SOURCE_BYTES:
+            self._save_source_attempt("fetch_url", url, "failed", body=data[:MAX_SOURCE_BYTES],
+                                      http_status=status, content_type=ctype, truncated=True)
+            return {"url": url, "status": status, "error": "response exceeds evidence capture limit"}
+        try:
+            if "pdf" in ctype.lower() or data[:4] == b"%PDF":
+                with tempfile.NamedTemporaryFile(suffix=".pdf", dir=self.workdir, delete=False) as f:
+                    f.write(data)
+                r = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, text=True, timeout=120)
+                if r.returncode:
+                    raise ValueError(f"PDF text extraction failed: {r.stderr[:MAX_TOOL_CHARS]}")
+                text = r.stdout
+            else:
+                m = re.search(r"charset=([\w-]+)", ctype)
+                text = data.decode(m.group(1) if m else "utf-8", errors="replace")
+                if "html" in ctype.lower() or text.lstrip()[:15].lower().startswith(("<!doctype", "<html")):
+                    text = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", text)
+                    text = html.unescape(re.sub(r"(?s)<[^>]+>", " ", text))
+                text = re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n\n", text)).strip()
+        except (ValueError, LookupError, OSError, subprocess.TimeoutExpired) as exc:
+            self._save_source_attempt("fetch_url", url, "failed", body=data, http_status=status,
+                                      content_type=ctype, error=f"{type(exc).__name__}: {exc}")
+            raise
         out = chunk(text, offset, max_chars)
         out.update({"url": url, "status": status, "content_type": ctype})
         if not text:
             out["note"] = "empty body: possible bot wall"
+        elif status < 400:
+            self.fetch_cache[cache_key] = {
+                "status": status,
+                "content_type": ctype,
+            }
+        self._save_source_attempt("fetch_url", url, "success" if text and status < 400 else "failed",
+                                  body=data, http_status=status, content_type=ctype,
+                                  offset=offset, max_chars=max_chars)
         return out
 
 
@@ -469,7 +646,7 @@ def build_client():
     return AzureOpenAI(**kwargs)
 
 
-def compact(messages, keep_last=20, limit=1500):
+def compact(messages, keep_last=8, limit=1500):
     """Trim old tool results so a long run stays inside the context window. State lives in files."""
     for m in messages[:-keep_last]:
         if m.get("role") == "tool" and len(m["content"]) > limit:
@@ -486,14 +663,37 @@ def rate_limit_retry_delay(headers, attempt):
     return max(server_delay, min(60.0 * 2 ** attempt, 300.0))
 
 
-def run_agent(client, deployment, messages, tools, schemas, max_steps):
+def run_agent(
+    client,
+    deployment,
+    messages,
+    tools,
+    schemas,
+    max_steps,
+    compact_history=True,
+    tool_choice="auto",
+    response_format=None,
+):
     from openai import APIConnectionError, APIStatusError, RateLimitError
 
+    max_completion_tokens = os.environ.get("MAX_COMPLETION_TOKENS")
+    if max_completion_tokens:
+        try:
+            max_completion_tokens = int(max_completion_tokens)
+        except ValueError as exc:
+            raise ValueError("MAX_COMPLETION_TOKENS must be a positive integer") from exc
+        if max_completion_tokens <= 0:
+            raise ValueError("MAX_COMPLETION_TOKENS must be a positive integer")
     for _ in range(max_steps):
-        compact(messages)
-        kwargs = dict(model=deployment, messages=messages, tools=schemas, tool_choice="auto")
+        if compact_history:
+            compact(messages)
+        kwargs = dict(model=deployment, messages=messages, tools=schemas, tool_choice=tool_choice)
         if os.environ.get("REASONING_EFFORT"):
             kwargs["reasoning_effort"] = os.environ["REASONING_EFFORT"]
+        if max_completion_tokens:
+            kwargs["max_completion_tokens"] = max_completion_tokens
+        if response_format is not None:
+            kwargs["response_format"] = response_format
         for attempt in range(6):
             try:
                 resp = client.chat.completions.create(**kwargs)
@@ -518,6 +718,16 @@ def run_agent(client, deployment, messages, tools, schemas, max_steps):
                                    for t in msg.tool_calls]
         messages.append(entry)
         if not msg.tool_calls:
+            if not msg.content:
+                choice = resp.choices[0]
+                usage = resp.usage
+                print(
+                    "model returned an empty final response "
+                    f"(finish_reason={choice.finish_reason!r}, refusal={msg.refusal!r}, "
+                    f"prompt_tokens={getattr(usage, 'prompt_tokens', None)}, "
+                    f"completion_tokens={getattr(usage, 'completion_tokens', None)})",
+                    file=sys.stderr,
+                )
             return msg.content or ""
         for t in msg.tool_calls:
             try:
@@ -546,35 +756,64 @@ def grade(client, deployment, kind, run_date, memory, outputs, run_reports, sche
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("kind", choices=["baseline", "topup", "weekly"])
-    ap.add_argument("--run-date", default=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"))
+    default_run_date = os.environ.get("TWINLABEL_RUN_DATE") or datetime.datetime.now(
+        datetime.timezone.utc
+    ).strftime("%Y-%m-%d")
+    ap.add_argument("--run-date", default=default_run_date)
     ap.add_argument("--max-rounds", type=int)
     ap.add_argument("--max-steps", type=int, default=400)
     args = ap.parse_args()
     rounds = args.max_rounds or {"baseline": 3, "topup": 2, "weekly": 2}[args.kind]
 
-    client, deployment = build_client(), os.environ["AZURE_OPENAI_DEPLOYMENT"]
     memory, outputs, run_reports = make_stores()
     schemas = json.loads((KIT / "tools.json").read_text(encoding="utf-8"))
     workdir = tempfile.mkdtemp(prefix="regwatch-")
     try:
-        tools = Tools(memory, outputs, workdir, run_reports=run_reports)
-        system = (KIT / "prompts" / "system_prompt.md").read_text(encoding="utf-8")
-        task = (KIT / "prompts" / f"task_{args.kind}.md").read_text(encoding="utf-8").replace("{RUN_DATE}", args.run_date)
-        messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
-        for rnd in range(1, rounds + 1):
-            print(f"== round {rnd}: generator", file=sys.stderr)
-            final = run_agent(client, deployment, messages, tools, schemas, args.max_steps)
-            print(f"== round {rnd}: grader", file=sys.stderr)
-            verdict = grade(client, deployment, args.kind, args.run_date, memory, outputs, run_reports, schemas, workdir, 120)
-            outputs.write(f"grader/round-{rnd}.json", json.dumps(verdict, indent=2, ensure_ascii=False))
-            if verdict.get("satisfied"):
-                print("satisfied")
-                break
-            messages.append({"role": "user", "content": "An independent grader found problems. Fix every one. Never modify existing memory files: "
-                             "write the next version files instead. Then validate again.\n" +
-                             json.dumps(verdict.get("failed_criteria", []), ensure_ascii=False)})
+        if args.kind == "weekly":
+            from weekly_workflow import run_weekly_cells
+            result = run_weekly_cells(
+                client=None,
+                deployment=os.environ.get("AZURE_OPENAI_DEPLOYMENT"),
+                run_date=args.run_date,
+                max_steps=args.max_steps,
+                memory=memory,
+                outputs=outputs,
+                run_reports=run_reports,
+                all_schemas=schemas,
+                workdir=workdir,
+                markets=[
+                    value.strip()
+                    for value in os.environ.get("TWINLABEL_MARKETS", "").split(",")
+                    if value.strip()
+                ] or None,
+                categories=[
+                    value.strip()
+                    for value in os.environ.get("TWINLABEL_CATEGORIES", "").split(",")
+                    if value.strip()
+                ] or None,
+                client_factory=build_client,
+            )
+            print(f"weekly watch outputs written under {result['output_prefix']}")
         else:
-            print("stopped after the last round without a satisfied verdict; the last round's files are still publishable by design")
+            client, deployment = build_client(), os.environ["AZURE_OPENAI_DEPLOYMENT"]
+            tools = Tools(memory, outputs, workdir, run_reports=run_reports)
+            system = (KIT / "prompts" / "system_prompt.md").read_text(encoding="utf-8")
+            task = (KIT / "prompts" / f"task_{args.kind}.md").read_text(encoding="utf-8").replace("{RUN_DATE}", args.run_date)
+            messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
+            for rnd in range(1, rounds + 1):
+                print(f"== round {rnd}: generator", file=sys.stderr)
+                run_agent(client, deployment, messages, tools, schemas, args.max_steps)
+                print(f"== round {rnd}: grader", file=sys.stderr)
+                verdict = grade(client, deployment, args.kind, args.run_date, memory, outputs, run_reports, schemas, workdir, 120)
+                outputs.write(f"grader/round-{rnd}.json", json.dumps(verdict, indent=2, ensure_ascii=False))
+                if verdict.get("satisfied"):
+                    print("satisfied")
+                    break
+                messages.append({"role": "user", "content": "An independent grader found problems. Fix every one. Never modify existing memory files: "
+                                 "write the next version files instead. Then validate again.\n" +
+                                 json.dumps(verdict.get("failed_criteria", []), ensure_ascii=False)})
+            else:
+                print("stopped after the last round without a satisfied verdict; the last round's files are still publishable by design")
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
 

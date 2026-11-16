@@ -1,13 +1,17 @@
 import io
+import base64
+import hashlib
 import json
 import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from subprocess import CompletedProcess
+from types import SimpleNamespace
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
-from runner import LocalStore, Tools, rate_limit_retry_delay
+from runner import EvidencePersistenceError, LocalStore, Tools, rate_limit_retry_delay, run_agent
 from schedule_entrypoint import is_scheduled_time
 
 
@@ -132,6 +136,106 @@ class StoreTests(unittest.TestCase):
             ["Federal Register API", "GOV.UK Search API"],
         )
 
+    def test_shell_source_activity_requires_fail_on_http(self):
+        response = CompletedProcess(args=[], returncode=0, stdout="document body", stderr="")
+        with patch("runner.subprocess.run", return_value=response):
+            self.tools.call("run_shell", {"command": "curl --fail https://www.gov.uk/guidance/labels"})
+            self.assertIn("https://www.gov.uk/guidance/labels", self.tools.successful_source_urls)
+
+            self.tools.clear_source_activity()
+            self.tools.call("run_shell", {"command": "curl https://www.gov.uk/guidance/labels"})
+            self.assertNotIn("https://www.gov.uk/guidance/labels", self.tools.successful_source_urls)
+
+    def test_fetch_url_caps_chunks_and_reuses_successful_fetches(self):
+        class FakeResponse(io.BytesIO):
+            status = 200
+            headers = {"Content-Type": "text/plain; charset=utf-8"}
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                self.close()
+
+        url = "https://www.gov.uk/guidance/labels"
+        with patch(
+            "runner.urllib.request.urlopen",
+            return_value=FakeResponse(b"A" * 10000),
+        ) as urlopen:
+            first = json.loads(self.tools.call(
+                "fetch_url", {"url": url, "max_chars": 20000}
+            ))
+            second = json.loads(self.tools.call(
+                "fetch_url", {"url": url, "max_chars": 20000}
+            ))
+
+        self.assertEqual(len(first["content"]), 8000)
+        self.assertEqual(first["next_offset"], 8000)
+        self.assertTrue(second["cached"])
+        self.assertEqual(urlopen.call_count, 1)
+        self.assertIn(url, self.tools.successful_source_urls)
+
+    def test_persists_raw_fetch_and_failed_attempts(self):
+        from urllib.error import URLError
+
+        class FakeResponse(io.BytesIO):
+            status = 200
+            headers = {"Content-Type": "text/html; charset=utf-8"}
+
+        runs = LocalStore(Path(self.temp_dir.name) / "runs")
+        tools = Tools(self.memory, self.outputs, self.tools.workdir,
+                      evidence_store=runs, evidence_prefix="evidence/test")
+        url = "https://example.org/rule"
+        body = b"<html>Official evidence</html>"
+        with patch("runner.urllib.request.urlopen", return_value=FakeResponse(body)):
+            tools.call("fetch_url", {"url": url})
+        with patch("runner.urllib.request.urlopen", side_effect=URLError("offline")):
+            tools.call("fetch_url", {"url": url + "/failed"})
+
+        success, failed = [json.loads(runs.read(path)) for path in tools.evidence_paths]
+        self.assertEqual(base64.b64decode(success["body_base64"]), body)
+        self.assertEqual(success["body_sha256"], hashlib.sha256(body).hexdigest())
+        self.assertEqual(success["status"], "success")
+        self.assertEqual(failed["status"], "failed")
+        self.assertIn("offline", failed["error"])
+
+    def test_evidence_storage_failure_aborts_tool_call(self):
+        class FailedStore:
+            def write(self, *args, **kwargs):
+                raise OSError("storage unavailable")
+
+        tools = Tools(self.memory, self.outputs, self.tools.workdir,
+                      evidence_store=FailedStore(), evidence_prefix="evidence/test")
+        with patch("runner.urllib.request.urlopen", side_effect=TimeoutError("offline")):
+            with self.assertRaises(EvidencePersistenceError):
+                tools.call("fetch_url", {"url": "https://example.org/rule"})
+
+    def test_empty_and_oversized_fetches_are_recorded_as_failed(self):
+        class FakeResponse(io.BytesIO):
+            status = 200
+            headers = {"Content-Type": "text/plain"}
+
+        runs = LocalStore(Path(self.temp_dir.name) / "runs")
+        tools = Tools(self.memory, self.outputs, self.tools.workdir,
+                      evidence_store=runs, evidence_prefix="evidence/test")
+        with patch("runner.urllib.request.urlopen", return_value=FakeResponse(b"")):
+            empty = json.loads(tools.call("fetch_url", {"url": "https://example.org/empty"}))
+        with patch("runner.MAX_SOURCE_BYTES", 3), patch(
+            "runner.urllib.request.urlopen", return_value=FakeResponse(b"abcd")
+        ):
+            oversized = json.loads(tools.call("fetch_url", {"url": "https://example.org/large"}))
+        records = [json.loads(runs.read(path)) for path in tools.evidence_paths]
+        self.assertIn("empty body", empty["note"])
+        self.assertIn("exceeds", oversized["error"])
+        self.assertEqual([record["status"] for record in records], ["failed", "failed"])
+        self.assertTrue(records[1]["truncated"])
+
+    def test_empty_shell_output_is_not_successful_fetch_evidence(self):
+        response = CompletedProcess(args=[], returncode=0, stdout="", stderr="")
+        with patch("runner.subprocess.run", return_value=response):
+            self.tools.call("run_shell", {"command": "curl --fail https://example.org/rule"})
+        self.assertNotIn("https://example.org/rule", self.tools.successful_source_urls)
+
 
 class ScheduleTests(unittest.TestCase):
     def test_only_monday_eight_in_stockholm_runs(self):
@@ -156,6 +260,20 @@ class RetryTests(unittest.TestCase):
 
     def test_rate_limit_delay_honors_longer_server_hint(self):
         self.assertEqual(rate_limit_retry_delay({"retry-after": "90"}, 0), 90)
+
+    def test_optional_completion_budget_is_sent_and_invalid_values_fail(self):
+        response = SimpleNamespace(choices=[SimpleNamespace(
+            message=SimpleNamespace(content="done", tool_calls=None),
+        )])
+        completions = SimpleNamespace(create=lambda **kwargs: response)
+        client = SimpleNamespace(chat=SimpleNamespace(completions=completions))
+        with patch.object(completions, "create", wraps=completions.create) as create:
+            with patch.dict("os.environ", {"MAX_COMPLETION_TOKENS": "12000"}, clear=True):
+                self.assertEqual(run_agent(client, "test", [], None, [], 1), "done")
+                self.assertEqual(create.call_args.kwargs["max_completion_tokens"], 12000)
+        with patch.dict("os.environ", {"MAX_COMPLETION_TOKENS": "0"}, clear=True):
+            with self.assertRaisesRegex(ValueError, "must be a positive integer"):
+                run_agent(client, "test", [], None, [], 1)
 
 
 if __name__ == "__main__":

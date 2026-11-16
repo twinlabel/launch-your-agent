@@ -253,7 +253,7 @@
           },
           "max_chars": {
             "type": "integer",
-            "description": "Default 20000."
+            "description": "Maximum characters to return (capped at 8000); use offset to fetch another chunk. Default 8000."
           }
         },
         "required": [
