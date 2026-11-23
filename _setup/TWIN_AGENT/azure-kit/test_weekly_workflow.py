@@ -312,6 +312,31 @@ class WeeklyWorkflowTests(unittest.TestCase):
         self.assertEqual(validated["sources_checked"][0]["confidence"], "low")
         self.assertTrue(any(source_url in gap for gap in validated["gaps"]))
 
+    def test_fetched_source_cannot_be_marked_unavailable_by_cell_agent(self):
+        source_url = "https://www.bundesgesundheitsministerium.de/example.pdf"
+        result = _cell_result("DE/healthcare_adjacent")
+        result["sources_checked"] = [{
+            "source_name": "BMG PDF",
+            "source_url": source_url,
+            "result": "source_unavailable",
+            "confidence": "medium",
+            "note": "No verifiable source content was recorded.",
+        }]
+        result["tool_evidence"]["attempted_urls"] = [source_url]
+        result["tool_evidence"]["successful_urls"] = [source_url]
+
+        validated = _validate_cell_result(
+            result, {"cell": "DE/healthcare_adjacent"}, [{
+                "source_name": "BMG PDF",
+                "source_url": source_url,
+            }],
+            False, RUN_DATE, "v001", "v001",
+        )
+
+        self.assertEqual(validated["sources_checked"][0]["result"], "no_change")
+        self.assertEqual(validated["sources_checked"][0]["confidence"], "low")
+        self.assertTrue(any("fetched but not classified" in gap for gap in validated["gaps"]))
+
     def test_allows_cellar_query_gap_when_endpoint_fetch_succeeded(self):
         result = _cell_result("EU/alcoholic_beverages_spirits")
         result["sources_checked"] = [{

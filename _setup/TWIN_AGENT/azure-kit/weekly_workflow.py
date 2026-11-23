@@ -280,7 +280,16 @@ def _validate_cell_result(
         is_cellar_source = url_key == CELLAR_URL
         succeeded = url_key in successful_url_keys
         was_failed = url_key in failed_url_keys
-        if source_result["result"] == "source_unavailable":
+        if source_result["result"] == "source_unavailable" and succeeded and not is_cellar_source:
+            # The runner recorded a successful fetch, so the source is reachable. The cell agent
+            # cannot mark it unavailable; the content still needs a manual look.
+            source_result["result"] = "no_change"
+            source_result["confidence"] = "low"
+            source_result["note"] = "Fetched successfully, but the cell agent did not classify the content. Review manually."
+            result["gaps"].append(
+                f"{source_result['source_name']} was fetched but not classified by the cell agent ({url})"
+            )
+        elif source_result["result"] == "source_unavailable":
             note = (
                 "The CELLAR linked-works query could not be verified."
                 if is_cellar_source

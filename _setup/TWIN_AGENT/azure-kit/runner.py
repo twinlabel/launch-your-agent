@@ -601,6 +601,11 @@ class Tools:
         except Exception as e:
             self._save_source_attempt("fetch_url", url, "failed", error=f"{type(e).__name__}: {e}")
             return {"url": url, "error": f"{type(e).__name__}: {e}"}
+        if "rdf" in ctype.lower() and "publications.europa.eu/resource/celex" in url:
+            error = "CELLAR returned RDF metadata, not document text"
+            self._save_source_attempt("fetch_url", url, "failed", body=data, http_status=status,
+                                      content_type=ctype, error=error)
+            return {"url": url, "status": status, "error": error}
         if len(data) > MAX_SOURCE_BYTES:
             self._save_source_attempt("fetch_url", url, "failed", body=data[:MAX_SOURCE_BYTES],
                                       http_status=status, content_type=ctype, truncated=True)

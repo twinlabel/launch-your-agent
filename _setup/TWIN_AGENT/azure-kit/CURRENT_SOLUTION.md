@@ -33,7 +33,7 @@ it is not a Foundry-hosted agent or a Foundry routine.
 | Scheduled model deployment | `gpt-6.1-terra`, with `REASONING_EFFORT=none` and `MAX_COMPLETION_TOKENS=12000` |
 | Storage account | `sttlregwatch1d5d78` |
 | Container registry | `acrtlregwatch1d5d78` |
-| Container image | `twinlabel-regulatory-watch:2026-11-22-curator-v32` |
+| Container image | `twinlabel-regulatory-watch:2026-11-23-v33` |
 | Identity | User-assigned managed identity `id-twinlabel-regulatory-watch` |
 | Logs | Log Analytics workspace `law-tlregwatch-1d5d78` |
 
