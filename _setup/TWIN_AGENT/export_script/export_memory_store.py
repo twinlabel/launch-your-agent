@@ -14,7 +14,7 @@ Output:
 
 NOTE: written from the public API docs, not tested against your account.
 Stdlib only. Endpoints are beta; header values may change.
-export ANTHROPIC_API_KEY='REDACTED'
+export ANTHROPIC_API_KEY='<your-api-key>'
 
 
 """
@@ -30,7 +30,7 @@ BASE = "https://api.anthropic.com"
 HEADERS = {
     "anthropic-version": "2023-06-01",
     "anthropic-beta": "agent-memory-2026-07-22",
-    "X-Api-Key": os.environ.get("ANTHROPIC_API_KEY", "REDACTED"),
+    "X-Api-Key": os.environ["ANTHROPIC_API_KEY"],
 }
 OUT = "memory_export"
 
