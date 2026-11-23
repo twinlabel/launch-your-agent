@@ -33,7 +33,7 @@ it is not a Foundry-hosted agent or a Foundry routine.
 | Scheduled model deployment | `gpt-6.1-terra`, with `REASONING_EFFORT=none` and `MAX_COMPLETION_TOKENS=12000` |
 | Storage account | `sttlregwatch1d5d78` |
 | Container registry | `acrtlregwatch1d5d78` |
-| Container image | `twinlabel-regulatory-watch:2026-11-15-status-v30` |
+| Container image | `twinlabel-regulatory-watch:2026-11-22-curator-v32` |
 | Identity | User-assigned managed identity `id-twinlabel-regulatory-watch` |
 | Logs | Log Analytics workspace `law-tlregwatch-1d5d78` |
 
@@ -101,10 +101,40 @@ Two Azure jobs account for Stockholm daylight-saving changes:
 | `job-twinlabel-regwatch-mon-06` | `0 6 * * 1` |
 | `job-twinlabel-regwatch-mon-07` | `0 7 * * 1` |
 
-Both use the same image, model and scope. The entry point checks
-`Europe/Stockholm` time and runs only at **08:00 on Monday**, skipping the other
-trigger. Each execution has a 7,200-second timeout. A successful skipped
-trigger does not mean the weekly watch itself succeeded.
+Both use the same image, model and scope (11 markets × 7 categories). The entry
+point checks `Europe/Stockholm` time and runs only at **08:00 on Monday**,
+skipping the other trigger. Each execution has a 14,400-second timeout. A
+successful skipped trigger does not mean the weekly watch itself succeeded.
+
+### Source curator
+
+The source curator tests and ranks official sources and writes a new
+`memory/monitoring-plan/vNNN.json` version. It has the same image and model.
+
+| Job | Trigger |
+|---|---|
+| `job-twinlabel-curator-fri-06` | `0 6 * * 5` UTC, paused (`0 0 31 2 *`) |
+| `job-twinlabel-curator-fri-07` | `0 7 * * 5` UTC, paused (`0 0 31 2 *`) |
+| `job-twinlabel-curator-manual` | Manual; start with `az containerapp job start`. Args: `curator --manual` |
+
+The Friday gate runs the curator only at **08:00 on Friday** in
+`Europe/Stockholm`. The curator's output must be reviewed before a new plan is
+trusted. The 2026-11-22 manual run produced an incomplete plan (see
+[overview](#overview-report)), so the Friday triggers were paused.
+
+### Overview report
+
+`outputs/overview/index.md` summarises every curator run (tests, pass and fail
+counts, latest report), every weekly run (status, cell completion, source
+coverage, changes), and the active monitoring plan. It is regenerated after
+each curator and weekly execution. Download it with:
+
+```
+az storage blob download --account-name sttlregwatch1d5d78 -c outputs \
+  -n overview/index.md -f index.md --auth-mode login
+```
+
+Your identity needs Storage Blob Data Reader on the account.
 
 ## Weekly workflow
 

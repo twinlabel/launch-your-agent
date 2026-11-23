@@ -583,10 +583,18 @@ class Tools:
                 "cached": True,
                 "note": "Already fetched; use the earlier result in this conversation.",
             }
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; TwinLabelRegWatch/1.0)", "Accept": "*/*"})
+        # CELLAR returns RDF metadata by default; the XHTML accept header returns the full text.
+        accept = "application/xhtml+xml, */*;q=0.1" if "publications.europa.eu/resource/celex" in url else "*/*"
+        headers = {"User-Agent": "Mozilla/5.0 (compatible; TwinLabelRegWatch/1.0)", "Accept": accept}
         try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                status, ctype, data = resp.status, resp.headers.get("Content-Type", ""), resp.read(MAX_SOURCE_BYTES + 1)
+            for attempt in range(4):
+                req = urllib.request.Request(url, headers=headers)
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    status, ctype, data = resp.status, resp.headers.get("Content-Type", ""), resp.read(MAX_SOURCE_BYTES + 1)
+                # HTTP 202 with an empty body means the server is still preparing the document.
+                if status != 202 or data or attempt == 3:
+                    break
+                time.sleep(20 * (attempt + 1))
         except urllib.error.HTTPError as e:
             self._save_source_attempt("fetch_url", url, "failed", http_status=e.code, error=f"HTTP {e.code}")
             return {"url": url, "status": e.code, "error": f"HTTP {e.code}"}
@@ -755,7 +763,7 @@ def grade(client, deployment, kind, run_date, memory, outputs, run_reports, sche
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["baseline", "topup", "weekly"])
+    ap.add_argument("kind", choices=["baseline", "topup", "weekly", "curator"])
     default_run_date = os.environ.get("TWINLABEL_RUN_DATE") or datetime.datetime.now(
         datetime.timezone.utc
     ).strftime("%Y-%m-%d")
@@ -763,7 +771,7 @@ def main():
     ap.add_argument("--max-rounds", type=int)
     ap.add_argument("--max-steps", type=int, default=400)
     args = ap.parse_args()
-    rounds = args.max_rounds or {"baseline": 3, "topup": 2, "weekly": 2}[args.kind]
+    rounds = args.max_rounds or {"baseline": 3, "topup": 2, "weekly": 2, "curator": 2}[args.kind]
 
     memory, outputs, run_reports = make_stores()
     schemas = json.loads((KIT / "tools.json").read_text(encoding="utf-8"))
@@ -797,7 +805,8 @@ def main():
         else:
             client, deployment = build_client(), os.environ["AZURE_OPENAI_DEPLOYMENT"]
             tools = Tools(memory, outputs, workdir, run_reports=run_reports)
-            system = (KIT / "prompts" / "system_prompt.md").read_text(encoding="utf-8")
+            system_file = "system_curator.md" if args.kind == "curator" else "system_prompt.md"
+            system = (KIT / "prompts" / system_file).read_text(encoding="utf-8")
             task = (KIT / "prompts" / f"task_{args.kind}.md").read_text(encoding="utf-8").replace("{RUN_DATE}", args.run_date)
             messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
             for rnd in range(1, rounds + 1):

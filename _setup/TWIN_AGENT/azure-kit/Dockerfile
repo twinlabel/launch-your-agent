@@ -12,7 +12,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY runner.py weekly_workflow.py schedule_entrypoint.py tools.json ./
+COPY runner.py weekly_workflow.py schedule_entrypoint.py overview.py tools.json ./
 COPY prompts/ ./prompts/
 
 RUN useradd --system --uid 10001 agent \

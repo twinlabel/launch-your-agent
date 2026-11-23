@@ -250,6 +250,15 @@ class ScheduleTests(unittest.TestCase):
         self.assertFalse(is_scheduled_time(summer_skip))
         self.assertEqual(winter_due.astimezone(ZoneInfo("Europe/Stockholm")).hour, 8)
 
+    def test_curator_runs_friday_eight_in_stockholm_only(self):
+        friday_due = datetime(2026, 1, 9, 7, tzinfo=timezone.utc)
+        friday_summer_due = datetime(2026, 7, 10, 6, tzinfo=timezone.utc)
+        monday_due = datetime(2026, 1, 5, 7, tzinfo=timezone.utc)
+
+        self.assertTrue(is_scheduled_time(friday_due, weekday=4))
+        self.assertTrue(is_scheduled_time(friday_summer_due, weekday=4))
+        self.assertFalse(is_scheduled_time(monday_due, weekday=4))
+
 
 class RetryTests(unittest.TestCase):
     def test_rate_limit_delay_uses_exponential_minimum(self):
