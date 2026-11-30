@@ -44,6 +44,10 @@ MAX_TOOL_CHARS = 20000
 MAX_MEMORY_BYTES = 100_000  # the original platform limit; relax if you like
 MAX_FETCH_CHARS = 8000
 MAX_SOURCE_BYTES = 15_000_000
+LEGIFRANCE_ID = re.compile(r"^https?://(?:www\.)?legifrance\.gouv\.fr/.*?\b(LEGI(?:ARTI|TEXT)\d{12})\b")
+PISTE_TOKEN_URL = "https://oauth.piste.gouv.fr/api/oauth/token"
+PISTE_API_URL = "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app"
+LEGIFRANCE_MAX_ARTICLES = 60  # in-force articles returned per text; the agent can page with offset
 EMAIL_HEADINGS = ["Headline", "Affected markets and product types", "What changed", "Physical-label impact",
                   "Digital-label impact", "Key dates", "Required action", "TwinLabel recommendation",
                   "Sources", "Confidence and gaps"]
@@ -587,14 +591,19 @@ class Tools:
         accept = "application/xhtml+xml, */*;q=0.1" if "publications.europa.eu/resource/celex" in url else "*/*"
         headers = {"User-Agent": "Mozilla/5.0 (compatible; TwinLabelRegWatch/1.0)", "Accept": accept}
         try:
-            for attempt in range(4):
-                req = urllib.request.Request(url, headers=headers)
-                with urllib.request.urlopen(req, timeout=60) as resp:
-                    status, ctype, data = resp.status, resp.headers.get("Content-Type", ""), resp.read(MAX_SOURCE_BYTES + 1)
-                # HTTP 202 with an empty body means the server is still preparing the document.
-                if status != 202 or data or attempt == 3:
-                    break
-                time.sleep(20 * (attempt + 1))
+            legifrance_text = self._legifrance_document(url)
+            if legifrance_text is not None:
+                # The Legifrance website is script-rendered; the PISTE API returns the text directly.
+                status, ctype, data = 200, "text/plain; charset=utf-8", legifrance_text.encode("utf-8")
+            else:
+                for attempt in range(4):
+                    req = urllib.request.Request(url, headers=headers)
+                    with urllib.request.urlopen(req, timeout=60) as resp:
+                        status, ctype, data = resp.status, resp.headers.get("Content-Type", ""), resp.read(MAX_SOURCE_BYTES + 1)
+                    # HTTP 202 with an empty body means the server is still preparing the document.
+                    if status != 202 or data or attempt == 3:
+                        break
+                    time.sleep(20 * (attempt + 1))
         except urllib.error.HTTPError as e:
             self._save_source_attempt("fetch_url", url, "failed", http_status=e.code, error=f"HTTP {e.code}")
             return {"url": url, "status": e.code, "error": f"HTTP {e.code}"}
@@ -631,6 +640,8 @@ class Tools:
             raise
         out = chunk(text, offset, max_chars)
         out.update({"url": url, "status": status, "content_type": ctype})
+        if legifrance_text is not None:
+            out["source_api"] = "PISTE Legifrance"
         if not text:
             out["note"] = "empty body: possible bot wall"
         elif status < 400:
@@ -642,6 +653,59 @@ class Tools:
                                   body=data, http_status=status, content_type=ctype,
                                   offset=offset, max_chars=max_chars)
         return out
+
+    _piste_token = None
+    _piste_expiry = 0.0
+
+    def _piste_access_token(self):
+        if self._piste_token and time.time() < self._piste_expiry:
+            return self._piste_token
+        body = urllib.parse.urlencode({"grant_type": "client_credentials",
+                                       "client_id": os.environ["PISTE_CLIENT_ID"],
+                                       "client_secret": os.environ["PISTE_CLIENT_SECRET"],
+                                       "scope": "openid"}).encode()
+        req = urllib.request.Request(PISTE_TOKEN_URL, data=body,
+                                     headers={"Content-Type": "application/x-www-form-urlencoded"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            payload = json.load(resp)
+        self._piste_token = payload["access_token"]
+        self._piste_expiry = time.time() + int(payload.get("expires_in", 3600)) - 60
+        return self._piste_token
+
+    def _piste_post(self, path, body):
+        req = urllib.request.Request(PISTE_API_URL + path, data=json.dumps(body).encode(), method="POST",
+                                     headers={"Authorization": f"Bearer {self._piste_access_token()}",
+                                              "Content-Type": "application/json", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            return json.load(resp)
+
+    def _legifrance_document(self, url):
+        """Plain text of a Legifrance article or text via the PISTE API; None when not applicable."""
+        match = LEGIFRANCE_ID.match(url)
+        if not match or not os.environ.get("PISTE_CLIENT_ID") or not os.environ.get("PISTE_CLIENT_SECRET"):
+            return None
+        identifier = match.group(1)
+        if identifier.startswith("LEGIARTI"):
+            article = self._piste_post("/consult/getArticle", {"id": identifier})["article"]
+            return f"{article.get('num') or ''} ({article.get('etat') or ''})\n{article.get('texte') or ''}".strip()
+        part = self._piste_post("/consult/legiPart", {"textId": identifier, "date": int(time.time() * 1000)})
+        refs = []
+
+        def collect(node):
+            refs.extend(node.get("articles", []))
+            for section in node.get("sections", []):
+                collect(section)
+
+        collect(part)
+        in_force = [a for a in refs if a.get("etat") == "VIGUEUR"]
+        status = part.get("etat") or ("abrogé" if part.get("textAbroge") else "en vigueur")
+        parts = [f"{part.get('title') or identifier} ({status})"]
+        for ref in in_force[:LEGIFRANCE_MAX_ARTICLES]:
+            article = self._piste_post("/consult/getArticle", {"id": ref["id"]})["article"]
+            parts.append(f"{article.get('num') or ref.get('num') or ''}\n{article.get('texte') or ''}".strip())
+        if len(in_force) > LEGIFRANCE_MAX_ARTICLES:
+            parts.append(f"[{len(in_force) - LEGIFRANCE_MAX_ARTICLES} further in-force articles not included]")
+        return "\n\n".join(parts)
 
 
 # ----------------------------------------------------------------------------- model loop
@@ -676,6 +740,10 @@ def rate_limit_retry_delay(headers, attempt):
     return max(server_delay, min(60.0 * 2 ** attempt, 300.0))
 
 
+class ModelRequestTimeout(Exception):
+    """A model request timed out after the SDK's retries."""
+
+
 def run_agent(
     client,
     deployment,
@@ -687,7 +755,7 @@ def run_agent(
     tool_choice="auto",
     response_format=None,
 ):
-    from openai import APIConnectionError, APIStatusError, RateLimitError
+    from openai import APIConnectionError, APIStatusError, APITimeoutError, RateLimitError
 
     max_completion_tokens = os.environ.get("MAX_COMPLETION_TOKENS")
     if max_completion_tokens:
@@ -718,6 +786,12 @@ def run_agent(
                 print(f"model rate limited; retrying in {delay:g}s", file=sys.stderr)
                 time.sleep(delay)
             except (APIConnectionError, APIStatusError) as e:
+                if isinstance(e, APIStatusError) and (
+                    e.status_code == 408 or (e.status_code == 504 and attempt == 5)
+                ):
+                    raise ModelRequestTimeout(str(e)) from e
+                if isinstance(e, APITimeoutError) and attempt == 5:
+                    raise ModelRequestTimeout(str(e)) from e
                 if (isinstance(e, APIStatusError) and e.status_code < 500) or attempt == 5:
                     raise
                 delay = 2 ** attempt * 3
@@ -806,7 +880,10 @@ def main():
                 ] or None,
                 client_factory=build_client,
             )
-            print(f"weekly watch outputs written under {result['output_prefix']}")
+            if result.get("partial"):
+                print(f"weekly watch partially completed; report in runs/{result['output_prefix']}")
+            else:
+                print(f"weekly watch outputs written under {result['output_prefix']}")
         else:
             client, deployment = build_client(), os.environ["AZURE_OPENAI_DEPLOYMENT"]
             tools = Tools(memory, outputs, workdir, run_reports=run_reports)

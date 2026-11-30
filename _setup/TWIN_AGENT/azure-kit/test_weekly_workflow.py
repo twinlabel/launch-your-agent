@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from runner import LocalStore, Tools
+from runner import LocalStore, ModelRequestTimeout, Tools
 from weekly_workflow import (
     ALERT_HEADINGS,
     _check_resume_snapshot,
@@ -612,6 +612,7 @@ class WeeklyWorkflowTests(unittest.TestCase):
                 self.assertIn("Verified 1 material change", result["report"])
                 self.assertIn("Cell completion: 2/2 (100.0%)", result["report"])
                 self.assertIn("Source coverage: 1/1 (100.0%)", result["report"])
+                self.assertIn("Azure Service Health:", result["report"])
                 self.assertTrue(outputs.exists(f"weekly/{RUN_DATE}/changes.json"))
                 sources = json.loads(outputs.read(f"weekly/{RUN_DATE}/sources.json"))
                 self.assertEqual(sources[0]["checks"][0]["evidence"][0]["status"], "success")
@@ -639,26 +640,107 @@ class WeeklyWorkflowTests(unittest.TestCase):
                 self.assertEqual(completed, ["SE/cosmetics_personal_care", "UK/cross_category"])
                 self.assertEqual(len(runs.list(f"run-status/{RUN_DATE}/")), 3)
 
+    def test_timeout_continues_and_partial_report_can_be_resumed(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            memory, outputs, runs = _stores(root)
+            calls = []
+
+            def fake_run_agent(client, deployment, messages, tools, *args, **kwargs):
+                cell = next(
+                    line.removeprefix("Cell: ")
+                    for message in messages
+                    for line in message["content"].splitlines()
+                    if line.startswith("Cell: ")
+                )
+                calls.append(cell)
+                if cell == "SE/cosmetics_personal_care" and calls.count(cell) == 1:
+                    raise ModelRequestTimeout("HTTP 408")
+                if cell == "UK/cross_category":
+                    url = "https://www.gov.uk/guidance/packaging"
+                    tools.attempted_source_urls.add(url)
+                    tools.successful_source_urls.add(url)
+                    tools._save_source_attempt("fetch_url", url, "success", body=b"Verified test source")
+                    return json.dumps(_material_cell_result(cell))
+                return json.dumps(_cell_result(cell))
+
+            args = {
+                "client": object(), "deployment": "test", "run_date": RUN_DATE,
+                "max_steps": 1, "memory": memory, "outputs": outputs, "run_reports": runs,
+                "all_schemas": json.loads((KIT / "tools.json").read_text()), "workdir": root / "work",
+            }
+            with patch("weekly_workflow.run_agent", side_effect=fake_run_agent):
+                partial = run_weekly_cells(**args)
+                self.assertEqual(calls, ["SE/cosmetics_personal_care", "UK/cross_category"])
+                self.assertTrue(partial["partial"])
+                self.assertIn("**Partial run:**", partial["report"])
+                self.assertIn("Cell completion: 1/2 (50.0%)", partial["report"])
+                self.assertIn("Cell SE/cosmetics_personal_care timed out", partial["report"])
+                self.assertIn("baseline changes and alerts have not been published", partial["report"])
+                self.assertTrue(runs.exists(partial["output_prefix"]))
+                self.assertFalse(outputs.list(f"weekly/{RUN_DATE}/"))
+                self.assertFalse(memory.exists("baseline/UK/cross_category/v002.json"))
+                first_status = runs.read(runs.list(f"run-status/{RUN_DATE}/")[0])
+                self.assertIn("Execution status: **partial**", first_status)
+                self.assertIn("SE/cosmetics_personal_care: timed_out", first_status)
+                self.assertIn(partial["output_prefix"], first_status)
+
+                final = run_weekly_cells(**args)
+                self.assertEqual(calls, [
+                    "SE/cosmetics_personal_care", "UK/cross_category", "SE/cosmetics_personal_care",
+                ])
+                self.assertIn("Cell completion: 2/2 (100.0%)", final["report"])
+                self.assertTrue(outputs.exists(f"weekly/{RUN_DATE}/watch-report.md"))
+                self.assertTrue(outputs.exists(f"weekly/{RUN_DATE}/outbox/001-event.json"))
+                self.assertTrue(memory.exists("baseline/UK/cross_category/v002.json"))
+
+    def test_all_timed_out_cells_produce_partial_report(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            memory, outputs, runs = _stores(root)
+            with patch("weekly_workflow.run_agent", side_effect=ModelRequestTimeout("timeout")) as agent:
+                result = run_weekly_cells(
+                    client=object(), deployment="test", run_date=RUN_DATE, max_steps=1,
+                    memory=memory, outputs=outputs, run_reports=runs, all_schemas=[],
+                    workdir=root / "work",
+                )
+            self.assertEqual(agent.call_count, 2)
+            self.assertIn("Cell completion: 0/2 (0.0%)", result["report"])
+            self.assertIn("Source coverage: N/A (0/0)", result["report"])
+            self.assertIn("Cell SE/cosmetics_personal_care timed out", result["report"])
+            self.assertIn("Cell UK/cross_category timed out", result["report"])
+            self.assertFalse(outputs.list(f"weekly/{RUN_DATE}/"))
+
     def test_reports_client_initialization_failure_with_unknown_scope(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             memory, outputs, runs = _stores(root)
+            order = []
 
             def failing_client():
+                order.append("client")
                 raise RuntimeError("model configuration unavailable")
 
-            with self.assertRaisesRegex(RuntimeError, "model configuration unavailable"):
-                run_weekly_cells(
-                    client=None, deployment="test", run_date=RUN_DATE, max_steps=1,
-                    memory=memory, outputs=outputs, run_reports=runs, all_schemas=[],
-                    workdir=root / "work", client_factory=failing_client,
-                )
+            def health_check():
+                order.append("health")
+                return {"status": "unknown", "reason": "health service unavailable"}
+
+            with patch("weekly_workflow.check_service_health", side_effect=health_check):
+                with self.assertRaisesRegex(RuntimeError, "model configuration unavailable"):
+                    run_weekly_cells(
+                        client=None, deployment="test", run_date=RUN_DATE, max_steps=1,
+                        memory=memory, outputs=outputs, run_reports=runs, all_schemas=[],
+                        workdir=root / "work", client_factory=failing_client,
+                    )
+            self.assertEqual(order, ["health", "client"])
             status_files = runs.list(f"run-status/{RUN_DATE}/")
             self.assertEqual(len(status_files), 1)
             report = runs.read(status_files[0])
             self.assertIn("Execution status: **failed**", report)
             self.assertIn("scope not yet available", report)
             self.assertIn("model configuration unavailable", report)
+            self.assertIn("Azure Service Health: **unknown**", report)
+            self.assertIn("health service unavailable", report)
 
     def test_partial_status_reports_source_coverage_without_counting_pending_cells(self):
         with tempfile.TemporaryDirectory() as temp_dir:

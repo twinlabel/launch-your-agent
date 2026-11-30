@@ -50,6 +50,18 @@ For the deployed architecture, current scope, schedule and run status, see [CURR
 
 ## Weekly execution status
 
+Before each weekly attempt, the runner queries subscription-specific Azure
+Service Health events for Azure OpenAI and the configured region, including
+global events and active advisories, using the managed identity. Set
+`AZURE_SERVICE_HEALTH_SUBSCRIPTION_ID` and `AZURE_SERVICE_HEALTH_REGION`;
+the identity needs `Microsoft.ResourceHealth/events/read` at subscription
+scope. The check looks back 365 days based on the event's last update and is
+advisory: it does not skip or delay the watch. Its result is included in the
+attempt status and new run's watch report. API, authentication and
+configuration failures are reported as `unknown`, not healthy. An empty
+event list does not guarantee availability; Service Health can lag or omit
+issues, and Azure OpenAI requests can still fail.
+
 Each watch attempt writes and updates a separate Markdown report in
 `runs/run-status/<YYYY-MM-DD>/`. Cell completion counts validated cells against
 selected cells; source coverage counts `change` and `no_change` checks against
@@ -58,6 +70,16 @@ sources are excluded, so source coverage is not a completeness guarantee.
 Zero denominators are N/A. The published watch report also includes both ratios.
 Check the execution status separately: a run can finish with coverage gaps or
 fail after all cells were validated. Reports are stored, not emailed.
+
+If a model request times out (HTTP 408, HTTP 504 after retries, or a client
+timeout after retries), the cell is marked `timed_out` and remaining cells are
+processed. The attempt ends as `partial`, not `succeeded`, with a provisional
+report under `runs/partial-weekly/<YYYY-MM-DD>/`. No baseline changes, final
+weekly outputs or alert drafts are committed on a partial attempt. Rerun the
+same date to retry timed-out cells and reuse staged cells, subject to the
+existing scope, baseline and monitoring-plan compatibility checks. Other errors
+still fail the run. A job-level timeout or infrastructure termination cannot
+be handled as a cell timeout.
 
 An abrupt termination can leave the report marked `running`; failures before
 storage is ready or a storage outage may prevent a report entirely. Check Azure

@@ -11,7 +11,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
-from runner import EvidencePersistenceError, LocalStore, Tools, rate_limit_retry_delay, run_agent
+from runner import EvidencePersistenceError, LocalStore, ModelRequestTimeout, Tools, rate_limit_retry_delay, run_agent
 from schedule_entrypoint import is_scheduled_time
 
 
@@ -261,6 +261,30 @@ class ScheduleTests(unittest.TestCase):
 
 
 class RetryTests(unittest.TestCase):
+    def test_model_timeout_errors_are_distinguished_from_other_api_errors(self):
+        import httpx
+        from openai import APIStatusError, APITimeoutError
+
+        request = httpx.Request("POST", "https://example.test")
+        for code in (408, 400, 504, 503):
+            response = httpx.Response(code, request=request)
+            error = APIStatusError("model error", response=response, body=None)
+            completions = SimpleNamespace(create=lambda **kwargs: None)
+            client = SimpleNamespace(chat=SimpleNamespace(completions=completions))
+            with self.subTest(status=code), patch.object(completions, "create", side_effect=error), \
+                    patch("runner.time.sleep"):
+                expected = ModelRequestTimeout if code in (408, 504) else APIStatusError
+                with self.assertRaises(expected):
+                    run_agent(client, "test", [], None, [], 1)
+
+        completions = SimpleNamespace(create=lambda **kwargs: None)
+        client = SimpleNamespace(chat=SimpleNamespace(completions=completions))
+        with patch.object(completions, "create", side_effect=APITimeoutError(request=request)) as create, \
+                patch("runner.time.sleep"):
+            with self.assertRaises(ModelRequestTimeout):
+                run_agent(client, "test", [], None, [], 1)
+            self.assertEqual(create.call_count, 6)
+
     def test_rate_limit_delay_uses_exponential_minimum(self):
         self.assertEqual(rate_limit_retry_delay({"retry-after-ms": "0"}, 0), 60)
         self.assertEqual(rate_limit_retry_delay({"retry-after-ms": "0"}, 1), 120)
@@ -283,6 +307,49 @@ class RetryTests(unittest.TestCase):
         with patch.dict("os.environ", {"MAX_COMPLETION_TOKENS": "0"}, clear=True):
             with self.assertRaisesRegex(ValueError, "must be a positive integer"):
                 run_agent(client, "test", [], None, [], 1)
+
+
+class LegifranceTests(unittest.TestCase):
+    def setUp(self):
+        self.temp_dir = tempfile.TemporaryDirectory()
+        root = Path(self.temp_dir.name)
+        self.tools = Tools(LocalStore(root / "memory"), LocalStore(root / "outputs"), root / "work")
+        self.env = patch.dict("os.environ", {"PISTE_CLIENT_ID": "id", "PISTE_CLIENT_SECRET": "secret"})
+        self.env.start()
+
+    def tearDown(self):
+        self.env.stop()
+        self.temp_dir.cleanup()
+
+    def test_article_url_is_fetched_through_piste_api(self):
+        article = {"article": {"num": "L112-1", "etat": "VIGUEUR", "texte": "Le vendeur informe le consommateur."}}
+        with patch.object(Tools, "_piste_post", return_value=article) as post, \
+                patch("runner.urllib.request.urlopen") as urlopen:
+            result = self.tools.fetch_url("https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032227331")
+        post.assert_called_once_with("/consult/getArticle", {"id": "LEGIARTI000032227331"})
+        urlopen.assert_not_called()
+        self.assertEqual(result["status"], 200)
+        self.assertIn("Le vendeur informe le consommateur.", result["content"])
+
+    def test_text_url_fetches_in_force_articles_only(self):
+        part = {"title": "Décret test", "etat": "VIGUEUR",
+                "sections": [{"articles": [{"id": "A1", "num": "1", "etat": "VIGUEUR"},
+                                           {"id": "A2", "num": "2", "etat": "ABROGE"}]}]}
+
+        def fake_post(path, body):
+            if path == "/consult/legiPart":
+                return part
+            return {"article": {"num": "1", "texte": "Texte de l'article 1."}}
+
+        with patch.object(Tools, "_piste_post", side_effect=fake_post) as post:
+            text = self.tools._legifrance_document("https://www.legifrance.gouv.fr/loda/id/LEGITEXT000030492257")
+        self.assertEqual(post.call_count, 2)
+        self.assertIn("Décret test (VIGUEUR)", text)
+        self.assertIn("Texte de l'article 1.", text)
+
+    def test_without_credentials_falls_back_to_plain_fetch(self):
+        with patch.dict("os.environ", {}, clear=True):
+            self.assertIsNone(self.tools._legifrance_document("https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032227331"))
 
 
 if __name__ == "__main__":

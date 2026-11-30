@@ -1,6 +1,6 @@
 # TwinLabel regulatory watch: current solution
 
-Status as of 15 November 2026. This describes the deployed solution, not the full
+Status as of 30 November 2026. This describes the deployed solution, not the full
 scope envisioned in the original specification.
 
 ## Purpose and scope
@@ -9,14 +9,9 @@ The watch checks configured official sources for regulatory changes relevant to
 TwinLabel, compares findings with a versioned baseline, and produces a report
 and draft alerts. It is not legal advice and does not replace human verification.
 
-The current weekly scope is **Sweden (SE) and the EU**, limited to:
-
-- Cross-category rules
-- Cosmetics and personal care
-- Non-alcoholic food and beverages
-
-This selects six market/category cells from the baseline. Other markets and
-categories are not covered by the current scheduled runs.
+The weekly configuration selects available baseline cells across Canada,
+Germany, EEA, Spain, EU, France, Italy, Netherlands, Sweden, UK and US, and
+seven product categories. The 30 November run selected 68 cells.
 
 ## Architecture
 
@@ -33,7 +28,7 @@ it is not a Foundry-hosted agent or a Foundry routine.
 | Scheduled model deployment | `gpt-6.1-terra`, with `REASONING_EFFORT=none` and `MAX_COMPLETION_TOKENS=12000` |
 | Storage account | `sttlregwatch1d5d78` |
 | Container registry | `acrtlregwatch1d5d78` |
-| Container image | `twinlabel-regulatory-watch:2026-11-23-v33` |
+| Weekly job image | `twinlabel-regulatory-watch:2026-11-30-health-v36` |
 | Identity | User-assigned managed identity `id-twinlabel-regulatory-watch` |
 | Logs | Log Analytics workspace `law-tlregwatch-1d5d78` |
 
@@ -55,7 +50,7 @@ locking a policy.
 
 Each actual weekly execution writes a separate progress report to
 `runs/run-status/YYYY-MM-DD/<UTC timestamp>-<unique ID>.md`. It records
-`running`, `succeeded` or `failed`, with cell completion and source coverage
+`running`, `succeeded`, `partial` or `failed`, with cell completion and source coverage
 ratios, per-cell status, unavailable checks and gap counts. A resumed execution
 gets its own report, including previously validated cells. Cell completion is
 validated cells divided by selected cells; it can reach 100% before publication
@@ -109,7 +104,8 @@ successful skipped trigger does not mean the weekly watch itself succeeded.
 ### Source curator
 
 The source curator tests and ranks official sources and writes a new
-`memory/monitoring-plan/vNNN.json` version. It has the same image and model.
+`memory/monitoring-plan/vNNN.json` version. It is deployed separately from the
+weekly jobs.
 
 | Job | Trigger |
 |---|---|
@@ -138,23 +134,39 @@ Your identity needs Storage Blob Data Reader on the account.
 
 ## Weekly workflow
 
-1. Load the baseline index and select the configured cells. Snapshot their
+1. Before each weekly attempt, query Azure Service Health for active Azure
+   OpenAI incidents, maintenance and advisories affecting Sweden Central or
+   global scope. The check searches events updated in the preceding 365 days.
+   The result appears in the per-attempt status report; the first attempt's
+   result is also retained in the final watch report. This is advisory: the
+   watch proceeds even when events exist or the health query is unavailable.
+   Unknown is reported explicitly, and no reported events is not a guarantee
+   of availability.
+2. Load the baseline index and select the configured cells. Snapshot their
    versions and the monitoring-plan version.
-2. Process each cell in a separate model conversation using the relevant
+3. Process each cell in a separate model conversation using the relevant
    baseline and planned sources. Official-source discovery is bounded by the
    monitoring plan and available APIs; EU CELLAR is used where applicable. This
    is not general web search.
-3. Check structured results, source-fetch evidence and consistency. An
+4. Check structured results, source-fetch evidence and consistency. An
    unverified or unavailable source is recorded as a coverage gap rather than
    treated as proof of no change. A change requires a matching successful
    document-fetch attempt, and its stored evidence is checked for integrity.
    This validates provenance, not whether the content actually supports the
    model's interpretation. Invalid results can receive up to two correction
    attempts.
-4. Persist each validated cell result in the run checkpoint. If interrupted,
+5. Persist each validated cell result in the run checkpoint. If interrupted,
    rerunning the same date can resume staged cells, provided the scope and
    baseline/plan state remain compatible.
-5. Validate and publish changes, versioned baseline updates where applicable,
+   A model request timeout marks only that cell `timed_out` and processing
+   continues. If any cells time out, the execution is marked `partial` and a
+   provisional report is written under `runs/partial-weekly/YYYY-MM-DD/`.
+   No baseline changes, final weekly outputs or alert drafts are committed
+   until all cells are validated. A same-date retry reuses staged results and
+   retries timed-out cells, subject to the usual compatibility checks. HTTP 408,
+   exhausted HTTP 504 retries and exhausted client timeouts are covered; a
+   job-level timeout or infrastructure failure can still interrupt the run.
+6. Validate and publish changes, versioned baseline updates where applicable,
    the source summary, the report and any draft alerts. Baseline history
    writes are append-only and idempotent. Published output writes are
    create-only: identical retry writes are accepted, while different content
@@ -193,6 +205,15 @@ not proof that an email was sent or read. No delivery service is configured.
 
 ## Latest verified run and limitations
 
+The scheduled watch on 30 November failed after 64 of 68 cells were staged:
+an Azure OpenAI HTTP 408 interrupted `US/cross_category`. Its status report
+recorded 213 verified checks out of 310 reported checks in staged cells. Three
+subsequent cells were not processed and no final weekly report was published.
+The timeout-continuation change was deployed afterward; it did not rerun this
+execution.
+
+### Historical preflight
+
 The manually started GPT-4o mini execution
 `job-twinlabel-regwatch-mon-06-xb9rk28` succeeded on 15 November 2026 after
 resuming the scoped run dated `2026-11-14`. Logs show cells 3-6 being processed,
@@ -200,7 +221,7 @@ rate-limit retries and output generation under `weekly/2026-11-14`. Earlier
 cells were resumed from checkpoints. The execution status is not a substitute
 for reviewing the final report and source gaps.
 
-At the time of writing, the interactive Azure identity could not read the blob
+At the time of that manual execution, the interactive Azure identity could not read the blob
 containers because it lacked Blob Data Reader permission. Consequently, the
 final report contents, change list and outbox have not been independently
 inspected. Grant an appropriate **Storage Blob Data Reader** role at the

@@ -11,7 +11,8 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from runner import Tools, run_agent
+from runner import ModelRequestTimeout, Tools, run_agent
+from service_health import check_service_health, health_lines
 
 
 CELLAR_URL = "https://publications.europa.eu/webapi/rdf/sparql"
@@ -535,8 +536,9 @@ class WeeklyStatusReport:
         name = self.started_at.strftime("%Y%m%dT%H%M%S%fZ") + "-" + uuid.uuid4().hex[:8]
         self.path = f"run-status/{run_date}/{name}.md"
         self.state = None
+        self.health = None
 
-    def update(self, state=None, status="running", error=None):
+    def update(self, state=None, status="running", error=None, partial_report=None):
         if state is not None:
             self.state = state
         state = self.state
@@ -547,6 +549,8 @@ class WeeklyStatusReport:
             f"- Started (UTC): {self.started_at.isoformat()}",
             f"- Updated (UTC): {datetime.datetime.now(datetime.timezone.utc).isoformat()}",
         ]
+        if self.health is not None:
+            lines.extend(health_lines(self.health))
         if state is None:
             lines.extend([
                 "- Cell completion: N/A (scope not yet available).",
@@ -579,7 +583,10 @@ class WeeklyStatusReport:
             for cell in sorted(cells):
                 entry = cell_states.get(cell, {})
                 cell_status = entry.get("status", "pending")
-                lines.append(f"- {cell}: {cell_status}")
+                detail = f" — {entry['error']}" if cell_status == "timed_out" else ""
+                lines.append(f"- {cell}: {cell_status}{detail}")
+        if partial_report:
+            lines.extend(["", f"Partial report: {partial_report}"])
         if error is not None:
             detail = str(error).replace("\n", " ")[:1000]
             lines.extend(["", f"Failure: {type(error).__name__}: {detail}"])
@@ -593,7 +600,7 @@ class WeeklyStatusReport:
         return self.path
 
 
-def _build_report(run_date, state, cell_results, source_summary, alert_paths):
+def _build_report(run_date, state, cell_results, source_summary, alert_paths, partial=False, health=None):
     changes = [
         (cell["cell"], change)
         for cell, result in cell_results
@@ -610,6 +617,9 @@ def _build_report(run_date, state, cell_results, source_summary, alert_paths):
         "",
         "## Run status",
         "",
+        *(["**Partial run:** one or more cells timed out. Validated results are provisional; "
+           "baseline changes and alerts have not been published. Retry this run date to complete it.",
+           ""] if partial else []),
         "**No material changes** were verified." if material_count == 0 else
         f"Verified {material_count} material change(s).",
         "",
@@ -627,6 +637,7 @@ def _build_report(run_date, state, cell_results, source_summary, alert_paths):
         ),
         f"- Monitoring plan read: {state['snapshot']['monitoring_plan_path'] or 'not found'}",
         f"- Monitoring plan written: {state.get('monitoring_plan_written') or 'no update'}",
+        *(health_lines(health) if health else []),
         "",
         "## Changes",
         "",
@@ -679,7 +690,13 @@ def _build_report(run_date, state, cell_results, source_summary, alert_paths):
         lines.extend(f"- Source unavailable in at least one cell: {item}." for item in unavailable)
     if gaps:
         lines.extend(f"- {gap}" for gap in gaps)
-    if not unavailable and not gaps:
+    timed_out = [
+        (cell, entry) for cell, entry in state.get("cells", {}).items()
+        if entry.get("status") == "timed_out"
+    ]
+    lines.extend(f"- Cell {cell} timed out and was not checked: {entry['error']}"
+                 for cell, entry in timed_out)
+    if not unavailable and not gaps and not timed_out:
         lines.append("- No source or claim was explicitly flagged as requiring verification.")
     lines.extend([
         "",
@@ -703,6 +720,8 @@ def _run_weekly_cells(
     markets=None,
     categories=None,
     progress=None,
+    partial_report_path=None,
+    health=None,
 ):
     """Run isolated cells, persist each completed result, and aggregate idempotently."""
     datetime.date.fromisoformat(run_date)
@@ -764,6 +783,7 @@ def _run_weekly_cells(
             "phase": "processing_cells",
             "snapshot": snapshot,
             "cells": {},
+            "service_health": health,
         }
         _write_state(state_store, state_path, state, progress)
     plan = json.loads(memory.read(plan_path))
@@ -938,6 +958,15 @@ def _run_weekly_cells(
                     })
             if result is None:
                 raise RuntimeError(f"{cell_name} did not produce a valid cell result after the retry")
+        except ModelRequestTimeout as exc:
+            state["cells"][cell_name] = {
+                "status": "timed_out",
+                "result_path": result_path,
+                "error": f"{type(exc).__name__}: {exc}",
+            }
+            _write_state(state_store, state_path, state, progress)
+            print(f"weekly cell {cell_name} timed out; continuing to the next cell", flush=True)
+            continue
         except Exception as exc:
             state["cells"][cell_name] = {
                 "status": "failed",
@@ -951,12 +980,6 @@ def _run_weekly_cells(
         _write_state(state_store, state_path, state, progress)
         staged_results.append((cell, result, result_path))
 
-    state["phase"] = "committing"
-    _write_state(state_store, state_path, state, progress)
-    event_schema = json.loads(memory.read("schema/alert-event.schema.json"))
-
-    changes = []
-    alert_paths = []
     source_groups = defaultdict(lambda: {"source_name": "", "source_url": "", "checks": []})
     for cell, result, _ in staged_results:
         for source in result["sources_checked"]:
@@ -973,8 +996,32 @@ def _run_weekly_cells(
                     if _evidence_url_key(attempt["url"]) == _evidence_url_key(source["source_url"])
                 ],
             })
-        for change in result["changes"]:
-            changes.append((cell, change))
+    source_summary = sorted(
+        ({"source_name": group["source_name"], "source_url": group["source_url"],
+          "checks": sorted(group["checks"], key=lambda item: item["cell"])}
+         for group in source_groups.values()),
+        key=lambda item: (item["source_name"], item["source_url"]),
+    )
+    if any(entry.get("status") == "timed_out" for entry in state["cells"].values()):
+        if not partial_report_path:
+            raise RuntimeError("partial report path is required for timed-out cells")
+        report = _build_report(
+            run_date, state, [(cell, result) for cell, result, _ in staged_results],
+            source_summary, [], partial=True, health=health,
+        )
+        _idempotent_artifact_write(state_store, partial_report_path, report)
+        return {
+            "output_prefix": partial_report_path,
+            "report": report,
+            "state": state,
+            "artifacts": {},
+            "partial": True,
+        }
+
+    state["phase"] = "committing"
+    _write_state(state_store, state_path, state, progress)
+    event_schema = json.loads(memory.read("schema/alert-event.schema.json"))
+    alert_paths = []
 
     change_documents = []
     alert_number = 0
@@ -1114,14 +1161,6 @@ def _run_weekly_cells(
         else:
             plan_written = newest_path
 
-    source_summary = []
-    for group in source_groups.values():
-        source_summary.append({
-            "source_name": group["source_name"],
-            "source_url": group["source_url"],
-            "checks": sorted(group["checks"], key=lambda item: item["cell"]),
-        })
-    source_summary.sort(key=lambda item: (item["source_name"], item["source_url"]))
     artifacts = {
         "run_date": run_date,
         "baseline_versions_read":         {key: value["version"] for key, value in state["snapshot"]["cells"].items()},
@@ -1147,6 +1186,7 @@ def _run_weekly_cells(
         [(cell, result) for cell, result, _ in staged_results],
         source_summary,
         alert_paths,
+        health=state.get("service_health"),
     )
     _idempotent_artifact_write(outputs, f"{output_prefix}/watch-report.md", report)
     if run_reports is not None:
@@ -1171,6 +1211,10 @@ def run_weekly_cells(
     status.update()
     print(f"weekly run status: {status.path}", flush=True)
     try:
+        status.health = check_service_health()
+        for line in health_lines(status.health):
+            print(line, flush=True)
+        status.update()
         if not deployment:
             raise RuntimeError("AZURE_OPENAI_DEPLOYMENT is required for a weekly run")
         if client_factory is not None:
@@ -1178,9 +1222,14 @@ def run_weekly_cells(
         result = _run_weekly_cells(
             client, deployment, run_date, max_steps, memory, outputs, run_reports,
             all_schemas, workdir, markets, categories, progress=status.update,
+            partial_report_path=f"partial-weekly/{run_date}/{status.path.rsplit('/', 1)[-1]}",
+            health=status.health,
         )
     except Exception as exc:
         status.update(status="failed", error=exc)
         raise
-    status.update(result["state"], status="succeeded")
+    if result.get("partial"):
+        status.update(result["state"], status="partial", partial_report=result["output_prefix"])
+    else:
+        status.update(result["state"], status="succeeded")
     return result
