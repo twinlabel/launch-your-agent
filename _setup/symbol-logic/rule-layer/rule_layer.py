@@ -39,6 +39,8 @@ PRODUCT_CATEGORY_MAP = {"prepacked_food": "food_nonalcoholic_beverages"}
 CATEGORY_CELLS = {"prepacked_food": ("food_nonalcoholic_beverages", "cross_category")}
 # Product types covered by the mapping above.
 MAPPED_PRODUCT_TYPES = ("solid_food", "beverage")
+# Request fields accepted but not used by the assessment. Listed in coverage when the caller sends them.
+IGNORED_REQUEST_FIELDS = ("packaging_type",)
 # Product types whose rules live in other baseline categories. Never served; always not covered.
 OUTSIDE_MAPPING_PRODUCT_TYPES = {
     "alcoholic_beverage": "alcoholic_beverages_spirits",
@@ -170,8 +172,32 @@ def schema_errors(rule: Mapping[str, Any], baseline: Baseline) -> list[str]:
     return errors
 
 
-def review_errors(rule: Mapping[str, Any], reviewers: Mapping[str, Mapping[str, Any]]) -> list[str]:
-    """Reviewer gate for approved rules. Non-approved rules have nothing to gate."""
+def _registry_errors(rule: Mapping[str, Any], reviewer_id: str,
+                     reviewers: Mapping[str, Mapping[str, Any]]) -> list[str]:
+    if reviewer_id not in reviewers:
+        return [f"reviewer {reviewer_id} is not registered"]
+    reviewer = reviewers[reviewer_id]
+    errors: list[str] = []
+    scope = reviewer.get("scope", {})
+    if reviewer.get("role") != REVIEWER_ROLE:
+        errors.append(f"reviewer {reviewer_id} does not have role {REVIEWER_ROLE}")
+    if rule["market"] not in scope.get("markets", []) or \
+            PRODUCT_CATEGORY_MAP.get(rule["product_category"]) not in scope.get("baseline_categories", []):
+        errors.append(f"reviewer {reviewer_id} is not in scope for this rule")
+    day = (rule["review"].get("reviewed_at") or "")[:10]
+    active_from, active_to = reviewer.get("active_from"), reviewer.get("active_to")
+    if day and (not active_from or day < active_from or (active_to and day > active_to)):
+        errors.append(f"reviewer {reviewer_id} is not active on {day}")
+    return errors
+
+
+def review_errors(rule: Mapping[str, Any],
+                  reviewers: Mapping[str, Mapping[str, Any]] | None = None) -> list[str]:
+    """Review gate for approved rules. Non-approved rules have nothing to gate.
+
+    The runtime passes no registry (reviewers None): it checks the recorded review only, because
+    CI checked the registry and the PR approval before the version was published. CI passes the registry.
+    """
     review = rule.get("review", {})
     if review.get("state") != "approved":
         return []
@@ -186,24 +212,10 @@ def review_errors(rule: Mapping[str, Any], reviewers: Mapping[str, Mapping[str, 
         errors.append("approved rule missing review.reviewer_id")
     elif reviewer_id == author:
         errors.append("reviewer must differ from the rule author")
-    elif reviewer_id not in reviewers:
-        errors.append(f"reviewer {reviewer_id} is not registered")
-    else:
-        reviewer = reviewers[reviewer_id]
-        scope = reviewer.get("scope", {})
-        if reviewer.get("role") != REVIEWER_ROLE:
-            errors.append(f"reviewer {reviewer_id} does not have role {REVIEWER_ROLE}")
-        if rule["market"] not in scope.get("markets", []) or \
-                PRODUCT_CATEGORY_MAP.get(rule["product_category"]) not in scope.get("baseline_categories", []):
-            errors.append(f"reviewer {reviewer_id} is not in scope for this rule")
-        reviewed_at = review.get("reviewed_at")
-        if not reviewed_at:
-            errors.append("approved rule missing review.reviewed_at")
-        else:
-            day = reviewed_at[:10]
-            active_from, active_to = reviewer.get("active_from"), reviewer.get("active_to")
-            if not active_from or day < active_from or (active_to and day > active_to):
-                errors.append(f"reviewer {reviewer_id} is not active on {day}")
+    elif reviewers is not None:
+        errors.extend(_registry_errors(rule, reviewer_id, reviewers))
+    if not review.get("reviewed_at"):
+        errors.append("approved rule missing review.reviewed_at")
     if not review.get("verified_against"):
         errors.append("approved rule missing review.verified_against")
     return errors
@@ -211,12 +223,15 @@ def review_errors(rule: Mapping[str, Any], reviewers: Mapping[str, Mapping[str, 
 
 def validate_rule(rule: Mapping[str, Any], baseline: Baseline,
                   reviewers: Mapping[str, Mapping[str, Any]] | None = None) -> list[str]:
-    """Full CI check: schema, reviewer gate and evaluator registration."""
+    """CI check: schema, review gate against the registry, and evaluator registration for approved rules.
+
+    Drafts may name evaluators that are not registered yet. Approved rules may not.
+    """
     errors = schema_errors(rule, baseline)
     if errors:
         return errors
-    errors = review_errors(rule, reviewers or {})
-    if rule["check"]["evaluator"] not in EVALUATORS:
+    errors = review_errors(rule, reviewers)
+    if rule["review"]["state"] == "approved" and rule["check"]["evaluator"] not in EVALUATORS:
         errors.append(f"unregistered evaluator: {rule['check']['evaluator']}")
     return errors
 
@@ -250,7 +265,6 @@ def _forthcoming_item(parent: Mapping[str, Any], reason: str) -> dict[str, Any]:
 def get_label_requirements(request: Mapping[str, Any], baseline: Baseline, rule_layer_version: str,
                            rules: list[dict[str, Any]], retrieved_at: str,
                            reviewers: Mapping[str, Mapping[str, Any]] | None = None) -> dict[str, Any]:
-    reviewers = reviewers or {}
     market = request["market"]
     member_states = list(request.get("member_states") or [])
     product_type = request["product_type"]
@@ -368,6 +382,7 @@ def get_label_requirements(request: Mapping[str, Any], baseline: Baseline, rule_
             "unverified_sources": unverified,
             "baseline_gaps": [f"{t}: rules sit in baseline category {c}, outside the mapping"
                               for t, c in sorted(OUTSIDE_MAPPING_PRODUCT_TYPES.items())],
+            "ignored_request_fields": [f for f in IGNORED_REQUEST_FIELDS if f in request],
         },
         "needs_review": needs_review,
     }

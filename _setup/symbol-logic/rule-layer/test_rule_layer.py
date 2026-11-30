@@ -98,11 +98,44 @@ class ApplicabilityTests(unittest.TestCase):
         self.assertEqual(result["rules"], [])
         self.assertIn(self.rule["parent_record_id"], [f["record_id"] for f in result["forthcoming"]])
 
-    def test_unconfirmed_parent_date_is_not_served(self):
+    def test_unconfirmed_parent_date_goes_to_forthcoming_not_served(self):
         baseline = load_baseline()
         baseline.records[self.rule["parent_record_id"]]["date_not_confirmed"] = True
         result = get_label_requirements(request(), baseline, "v001", [self.rule], NOW, reviewers=REVIEWERS)
         self.assertEqual(result["rules"], [])
+        reasons = {f["record_id"]: f["reason"] for f in result["forthcoming"]}
+        self.assertEqual(reasons[self.rule["parent_record_id"]], "date_not_confirmed")
+
+    def test_drafts_are_never_served_even_when_requested(self):
+        draft = copy.deepcopy(self.rule)
+        draft["rule_id"] = "EU_TEST_DRAFT"
+        draft["review"] = {"state": "draft", "author_id": "a1", "reviewer_id": None,
+                           "reviewed_at": None, "verified_against": None}
+        result = get_label_requirements(request(include_drafts=True), self.baseline, "v001", [draft], NOW,
+                                        reviewers=REVIEWERS)
+        self.assertEqual(result["rules"], [])
+        self.assertEqual([r["rule_id"] for r in result["draft_rules"]], ["EU_TEST_DRAFT"])
+        self.assertTrue(all(r["draft"] for r in result["draft_rules"]))
+
+    def test_draft_with_unregistered_evaluator_passes_ci_but_approved_does_not(self):
+        draft = copy.deepcopy(self.rule)
+        draft["review"] = {"state": "draft", "author_id": "a1", "reviewer_id": None,
+                           "reviewed_at": None, "verified_against": None}
+        draft["check"]["evaluator"] = "made_up"
+        self.assertEqual(validate_rule(draft, self.baseline, REVIEWERS), [])
+        approved = copy.deepcopy(self.rule)
+        approved["check"]["evaluator"] = "made_up"
+        self.assertIn("unregistered evaluator: made_up", validate_rule(approved, self.baseline, REVIEWERS))
+
+    def test_reviewer_missing_from_registry_fails_ci(self):
+        self.assertIn("reviewer r1 is not registered", validate_rule(self.rule, self.baseline, {}))
+
+    def test_packaging_type_is_listed_as_ignored_in_coverage(self):
+        result = get_label_requirements(request(packaging_type="can"), self.baseline, "v001", [self.rule], NOW,
+                                        reviewers=REVIEWERS)
+        self.assertEqual(result["coverage"]["ignored_request_fields"], ["packaging_type"])
+        result = get_label_requirements(request(), self.baseline, "v001", [self.rule], NOW, reviewers=REVIEWERS)
+        self.assertEqual(result["coverage"]["ignored_request_fields"], [])
 
     def test_rule_carrying_its_own_date_fails_validation(self):
         rule = copy.deepcopy(self.rule)

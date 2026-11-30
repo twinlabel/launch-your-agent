@@ -23,14 +23,12 @@ from rule_layer import (
     UnsupportedRequest,
     baseline_categories,
     get_label_requirements,
-    load_reviewers,
     rule_file_category,
     schema_errors,
 )
 
 BASELINE_BLOB = re.compile(r"^baseline/([^/]+)/([^/]+)/(v\d{3})\.json$")
 RULE_BLOB = re.compile(r"^([^/]+)/([^/]+)/(v\d{3})\.json$")
-REVIEWERS_BLOB = "reviewers.json"
 LISTING_TTL_SECONDS = 300
 
 
@@ -187,13 +185,6 @@ class Registry:
             raise AssessmentUnavailable(f"rule layer {version} failed validation: {problems}")
         return version, rules
 
-    def _reviewers(self) -> dict[str, dict[str, Any]]:
-        # Not cached: reviewer changes take effect without a new rule-layer version.
-        try:
-            return load_reviewers(self._rules.read_json(REVIEWERS_BLOB))
-        except MissingBlob:
-            return {}
-
     def baseline_status(self) -> dict[str, Any]:
         latest = self._latest_baseline_cells(None)
         cells = []
@@ -282,8 +273,7 @@ class Registry:
             pin["baseline_version"] = baseline.version
         rl_version, rules = self._resolve_rule_layer(market, category, pin.get("rule_layer_version"), baseline)
         pin_set = {k: v for k, v in pin.items() if v}
-        return get_label_requirements({**request, "pin": pin_set}, baseline, rl_version, rules, _utc_now(),
-                                      reviewers=self._reviewers())
+        return get_label_requirements({**request, "pin": pin_set}, baseline, rl_version, rules, _utc_now())
 
     def get_rule(self, rule_id: str) -> dict[str, Any]:
         latest: dict[tuple[str, str], str] = {}
