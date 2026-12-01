@@ -1,0 +1,134 @@
+{
+ "version": 4,
+ "written_at": "2026-10-14",
+ "supersedes": "v003",
+ "change_summary": "Watch run 2026-10-14: added Commission guidance C/2026/3084 interpretation (PPWR Art. 12 full harmonisation) to FR-cross_category-triman-info-tri; national requirement itself unchanged. Other records unchanged.",
+ "records": [
+  {
+   "record_id": "FR-cross_category-triman-info-tri",
+   "market": "FR",
+   "tier": 1,
+   "product_category": "cross_category",
+   "product_subcategory": "household products and packaging under EPR (incl. textiles, EEE, household packaging)",
+   "requirement": "Products and packaging under an EPR scheme intended for households must carry the Triman logo plus the Info-tri sorting instruction. For household packaging it must be on the packaging (or a sticker), except glass beverage packaging. Dematerialisation is allowed only for very small surfaces: if the largest face is <10 cm2 both may be dematerialised; 10-20 cm2 Triman stays physical and Info-tri may be dematerialised (20/40 cm2 for cylindrical/spherical items).",
+   "regulation": "Code de l'environnement L.541-9-3, R.541-12-17 et seq. (Décret n° 2021-835)",
+   "authority": "Ministère de la Transition écologique / DGCCRF",
+   "authority_type": "national",
+   "physical_label_impact": "French-specific Triman + Info-tri artwork (non-compliance is subject to administrative sanctions under the Code de l'environnement; amounts not verified in this run).",
+   "digital_label_impact": "Digital only for very small items; QR may complement but not replace above size thresholds.",
+   "digital_presentation": "allowed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Above 20 cm2 (40 cm2 cylindrical) the printed Triman + Info-tri are mandatory.",
+   "fields_symbols_languages": "Triman logo; Info-tri cartouche (components + destination); 'FR' mention for multi-country packs",
+   "exceptions": "Glass beverage packaging; non-household products; WEEE crossed-bin may replace Triman for EEE. Commission guidance C/2026/3084 (OJ C 10.6.2026, section 13) states that PPWR Art. 12 labelling is fully harmonised: national rules adding sorting instructions are not allowed, national labels may not be kept next to the EU harmonised label after the Art. 12(1) date (later of 2028-08-12 or 24 months after the implementing act), and national measures should be repealed or adapted before then. This is a non-binding Commission interpretation; the national rule below remains in force until amended or repealed — keep complying (conservative).",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://www.ecologie.gouv.fr/sites/default/files/documents/FAQ%20Triman%20et%20frises.pdf",
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + pdftotext",
+    "note": "FAQ text on R.541-12-21 thresholds confirmed. Expected to be displaced by PPWR harmonised label (date pending); any EU infringement action concerning Triman was not verified from an official source — requires verification"
+   },
+   "supporting_sources": [
+    {
+     "url": "https://eur-lex.europa.eu/eli/C/2026/3084/oj/eng",
+     "full_text_url": "https://publications.europa.eu/resource/celex/52026XC03084",
+     "title": "Commission Notice – Guidance document for Regulation (EU) 2025/40 (C/2026/3084), OJ C 10.6.2026",
+     "source_type": "regulator_guidance",
+     "publication_date": "2026-06-10",
+     "source_status": "verified",
+     "verified": "2026-10-14",
+     "note": "Non-binding Commission interpretation; binding interpretation only by the CJEU."
+    }
+   ],
+   "change_note": "2026-10-14 watch run: Commission PPWR guidance on full harmonisation of packaging labels added; national obligation unchanged."
+  },
+  {
+   "record_id": "FR-cross_category-agec-product-environmental-sheet",
+   "market": "FR",
+   "tier": 1,
+   "product_category": "cross_category",
+   "product_subcategory": "waste-generating products under EPR (household packaging, textiles, EEE, batteries, toys etc.)",
+   "requirement": "Producers/importers with >EUR 10 million turnover and >=10,000 units placed on the French market must publish a dematerialised 'fiche produit relative aux qualités et caractéristiques environnementales' (recyclability, recycled content, reusability, presence of hazardous substances, traceability, etc.), free of charge, accessible at the time of purchase, on a dedicated web page titled 'Fiche produit relative aux qualités ou caractéristiques environnementales' in a machine-readable format (a non-selectable PDF is not compliant). Claims 'biodégradable' and 'respectueux de l'environnement' are banned on products and packaging.",
+   "regulation": "Code de l'environnement L.541-9-1 and R.541-220 et seq. (Décret n° 2022-748; articles renumbered — ministry FAQ cites R.541-228/229)",
+   "authority": "Ministère de la Transition écologique / DGCCRF",
+   "authority_type": "national",
+   "physical_label_impact": "Remove banned claims from packs; no on-pack sheet required.",
+   "digital_label_impact": "Digital disclosure is REQUIRED (web page per product) — natural fit for TwinLabel market-specific landing pages (FR variant) and structured, machine-readable data.",
+   "digital_presentation": "required",
+   "digital_insufficient": false,
+   "physical_change_required_note": "Banned claims must be removed from physical packs.",
+   "fields_symbols_languages": "Fiche produit QCE fields per product category; French",
+   "exceptions": "Thresholds phased in 2023-2025; final threshold >EUR 10m and >=10,000 units.",
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2025-01-01",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://www.ecologie.gouv.fr/sites/default/files/documents/FAQ_article_13-I_AGEC_version-novembre_2025_vF_FR.pdf",
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "legal_text_url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000045726094",
+   "verification": {
+    "method": "curl HTTP 200 + pdftotext (ministry FAQ, version November 2025)",
+    "note": "FAQ table: obligations since 1 Jan 2023 (>50 M€/25,000 units), 1 Jan 2024 (>20 M€), 1 Jan 2025 (>10 M€/10,000 units); dematerialised fiche produit, machine-readable (non-selectable PDF not compliant). Légifrance decree page not accessible to automated fetch."
+   }
+  },
+  {
+   "record_id": "FR-cross_category-loi-toubon-french-language",
+   "market": "FR",
+   "tier": 1,
+   "product_category": "cross_category",
+   "product_subcategory": "all goods and services offered to consumers in France",
+   "requirement": "French is mandatory (not exclusive) in the designation, offer, presentation, instructions for use, warranty terms and other consumer-facing documents of all goods and products sold in France, including labels, leaflets, catalogues and on-screen software instructions. Engraved/moulded/woven foreign inscriptions, common international terms and equivalent pictograms are tolerated; foreign-language claims linked to trademarks need an equally legible French translation.",
+   "regulation": "Loi n° 94-665 du 4 août 1994 relative à l'emploi de la langue française (loi Toubon), art. 2",
+   "authority": "DGCCRF (enforcement); DGDDI (customs)",
+   "authority_type": "national",
+   "physical_label_impact": "French text for all mandatory/consumer information on labels, packaging and inserts (FR variant or multilingual pack).",
+   "digital_label_impact": "French is also required for on-screen instructions; QR landing pages for French consumers should be in French, but do not replace French on-pack text.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "French on-pack text required; foreign-only claims need French translation of equal legibility.",
+   "fields_symbols_languages": "French; pictograms allowed if equivalent",
+   "exceptions": "Trademarks, typical product names (e.g. 'jeans', 'pizza'), engraved/moulded inscriptions.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; original effective date not restated in this run; no upcoming deadline.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/lemploi-de-la-langue-francaise",
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": "2020-10-12",
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "web_fetch (curl 403)",
+    "note": "DGCCRF fiche 'Écrit le 12/10/2020' quoted"
+   }
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline for ES x clothing_textiles (revision round of run 2026-10-14): 1 verified record(s).",
+ "records": [
+  {
+   "record_id": "ES-clothing_textiles-rd-928-1987-spanish-label",
+   "market": "ES",
+   "tier": 1,
+   "product_category": "clothing_textiles",
+   "product_subcategory": "textile products marketed in Spain",
+   "requirement": "Spanish national textile labelling decree requires all label inscriptions to appear at least in Spanish and identifies the manufacturer/trader/importer (name and address; tax ID for national manufacturers and importers), in addition to EU fibre-composition rules.",
+   "regulation": "Real Decreto 928/1987 (as amended), art. 6",
+   "authority": "Ministerio de Consumo / autonomous communities (enforcement)",
+   "authority_type": "national",
+   "physical_label_impact": "Spanish-language textile label with operator identification.",
+   "digital_label_impact": "No digital substitution.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Physical label in Spanish.",
+   "fields_symbols_languages": "Spanish; operator name/address; NIF",
+   "exceptions": "Interaction with Reg. (EU) 1007/2011 (which prevails on fibre names) — requires counsel check.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Consolidated decree verified on BOE; original date not restated; no upcoming deadline.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1987-16727",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "verification": {
+    "method": "curl HTTP 200 + text grep",
+    "note": "Consolidated text: 'deberán figurar obligatoriamente, al menos, en la lengua española oficial del Estado'; operator/NIF items from official BOE page search snippet"
+   }
+  }
+ ]
+}

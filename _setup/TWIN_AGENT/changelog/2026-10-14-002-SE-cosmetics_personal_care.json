@@ -1,0 +1,13 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "SE",
+ "product_category": "cosmetics_personal_care",
+ "record_id": "SE-cosmetics_personal_care-swedish-language-sfs-2013-413",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": "v002 records: SE-cosmetics_personal_care-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)",
+ "after": "v003: Replaced the placeholder (v002) with verified record SE-cosmetics_personal_care-swedish-language-sfs-2013-413 (Förordning 2013:413 om kosmetiska produkter § 4: Swedish for Art. 19(1)(b),(c),(d),(f) and 19(2)-(4) particulars, ingredient list excepted). New/revised record_ids: SE-cosmetics_personal_care-swedish-language-sfs-2013-413.",
+ "source_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-2013413-om-kosmetiska-produkter_sfs-2013-413/",
+ "confidence": "high",
+ "materiality_note": "Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions)."
+}

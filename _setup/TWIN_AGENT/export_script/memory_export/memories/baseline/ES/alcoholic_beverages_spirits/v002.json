@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "written_at": "2026-10-14",
+  "supersedes": "v001",
+  "change_summary": "Replaced the 'no national deviation verified' placeholder with verified record ES-alcoholic_beverages_spirits-spanish-language (RD 1334/1999 art. 18 Spanish-language rule; confidence medium).",
+  "records": [
+    {
+      "record_id": "ES-alcoholic_beverages_spirits-spanish-language",
+      "market": "ES",
+      "tier": 1,
+      "product_category": "alcoholic_beverages_spirits",
+      "product_subcategory": "alcoholic beverages marketed in Spain",
+      "requirement": "Mandatory labelling particulars of food products marketed in Spain, including alcoholic beverages, must be expressed at least in Spanish.",
+      "regulation": "Real Decreto 1334/1999, art. 18",
+      "authority": "AESAN / Ministerio de Consumo; autonomous communities",
+      "authority_type": "national",
+      "physical_label_impact": "National-language version of all mandatory particulars must be printed on the pack or a firmly attached label/sticker; multilingual packs allowed.",
+      "digital_label_impact": "A national-language QR/landing page does NOT replace on-pack national-language particulars; TwinLabel can serve the same language as a supplementary variant.",
+      "digital_presentation": "not_addressed",
+      "digital_insufficient": true,
+      "physical_change_required_note": "Market-specific language text (or sticker) on pack.",
+      "fields_symbols_languages": "Spanish",
+      "exceptions": null,
+      "status": "in_force",
+      "deadline_class": "unknown",
+      "effective_or_deadline_date": null,
+      "enforcement_date": null,
+      "date_not_confirmed": true,
+      "null_reasons": {
+        "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; original effective date not restated in this run; no upcoming deadline.",
+        "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+        "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+      },
+      "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-17996",
+      "source_type": "legislation",
+      "source_status": "verified",
+      "publication_date": null,
+      "last_verified_date": "2026-10-14",
+      "confidence": "medium",
+      "verification": {
+        "method": "curl HTTP 200 + text grep",
+        "note": "'se expresarán, al menos, en la lengua española oficial del Estado'"
+      }
+    }
+  ]
+}

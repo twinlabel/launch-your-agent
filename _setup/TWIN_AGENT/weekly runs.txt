@@ -1,0 +1,34 @@
+Run the weekly TwinLabel regulatory watch as of today's run date.
+
+Steps, in order:
+
+Read the existing baseline from the memory store: the highest version of every /baseline/<MARKET>/<category>/ and of /monitoring-plan/.
+Check the official sources in the monitoring plan (and any official source the baseline records cite) for changes published since each record's last_verified_date.
+Diff what you find against the stored baseline.
+Update only records with a verified change or new evidence: write a new /baseline/<MARKET>/<category>/v<N+1>.json (full record set, with "supersedes" and "change_summary"). Never modify or delete an existing version.
+Append every change, material or not, to /changelog/<run date>-<NNN>-<MARKET>-<category>.json. Never overwrite history.
+Generate alerts only for material changes. For each one write /mnt/session/outputs/outbox/NNN-email.json and NNN-event.json as specified in your instructions.
+Write 
+watch-report.md
+ and /runs/<run date>-watch.md: the changes found (table), the alerts raised, sources checked, sources unavailable, and "GAPS & REQUIRES VERIFICATION". If no material changes are found, write a short "No material changes" run report instead, and still list sources checked and gaps.
+
+Also write 
+changes.json
+: {"run_date", "changes": [changelog entries written this run]}.
+
+Rubric
+Rubric — TwinLabel weekly watch run
+
+Satisfied only when all hold:
+
+Baseline read. The report states which baseline versions were read (market × category → version) and which monitoring-plan version.
+Sources checked. Every monitoring-plan source checked this run is listed with its result (no change / change / source_unavailable). No secondary source is used as primary evidence.
+Additive memory. Every updated market × category has a new v<N+1>.json with "supersedes" and "change_summary". No existing version file was modified or deleted. Unchanged cells got no new version.
+Changelog. Every change written this run has a /changelog/ entry, also listed in 
+changes.json
+, with before/after, source_url, confidence, and material true/false.
+Alerts only for material changes. Each material change has exactly one email draft + one event in outbox/. The event validates against alert-event.schema.json. The email has the subject format "[SEVERITY] [Market] — [one-line change]" and all body sections. Non-material changes have no alert.
+No-change path. If nothing material was found, 
+watch-report.md
+ says "No material changes" plainly, and outbox/ is empty.
+Accuracy. No invented dates (uncertain → null + date_not_confirmed), no EU rule applied to a non-EU market without that market's own source, no digital-satisfies-physical claim without official support, confidence on everything, and a "GAPS & REQUIRES VERIFICATION" section.

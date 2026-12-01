@@ -1,0 +1,17 @@
+{
+  "content": "{\n  \"version\": 2,\n  \"written_at\": \"2026-10-14\",\n  \"supersedes\": \"v001\",\n  \"change_summary\": \"Replaced the 'no national deviation verified' placeholder with verified record FR-healthcare_adjacent-french-language (loi Toubon art. 2 via DGCCRF fiche; sector texts not re-read, confidence medium).\",\n  \"records\": [\n    {\n      \"record_id\": \"FR-healthcare_adjacent-french-language\",\n      \"market\": \"FR\",\n      \"tier\": 1,\n      \"product_category\": \"healthcare_adjacent\",\n      \"product_subcategory\": \"food supplements and other consumer health products sold in France\",\n      \"requirement\": \"Labels, instructions and warnings of consumer health products sold in France (food supplements, consumer medical devices) must be in French under the loi Toubon; MDR Art. 10(11) and FIC Art. 15 let France set French. Sector-specific French texts not re-read in this run.\",\n      \"regulation\": \"Loi n\u00b0 94-665 (loi Toubon) art. 2\",\n      \"authority\": \"DGCCRF; ANSM\",\n      \"authority_type\": \"national\",\n      \"physical_label_impact\": \"National-language version of all mandatory particulars must be printed on the pack or a firmly attached label/sticker; multilingual packs allowed.\",\n      \"digital_label_impact\": \"A national-language QR/landing page does NOT replace on-pack national-language particulars; TwinLabel can serve the same language as a supplementary variant.\",\n      \"digital_presentation\": \"not_addressed\",\n      \"digital_insufficient\": true,\n      \"physical_change_required_note\": \"Market-specific language text (or sticker) on pack.\",\n      \"fields_symbols_languages\": \"French\",\n      \"exceptions\": null,\n      \"status\": \"in_force\",\n      \"deadline_class\": \"unknown\",\n      \"effective_or_deadline_date\": null,\n      \"enforcement_date\": null,\n      \"date_not_confirmed\": true,\n      \"null_reasons\": {\n        \"effective_or_deadline_date\": \"Requirement verified as currently in force on the cited official source; original effective date not restated in this run; no upcoming deadline.\",\n        \"enforcement_date\": \"No separate enforcement date published by the source; enforcement follows the application/effective date.\",\n        \"publication_date\": \"The source page does not display a publication or last-updated date that could be confirmed.\"\n      },\n      \"source_url\": \"https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/lemploi-de-la-langue-francaise\",\n      \"source_type\": \"regulator_guidance\",\n      \"source_status\": \"verified\",\n      \"publication_date\": null,\n      \"last_verified_date\": \"2026-10-14\",\n      \"confidence\": \"medium\",\n      \"verification\": {\n        \"method\": \"web_fetch\",\n        \"note\": \"General French-language rule verified\"\n      }\n    }\n  ]\n}",
+  "content_sha256": "f1795ab17ee0c3489d027430befd980d51e241312fde111a2ce12c93bb61af60",
+  "content_size_bytes": 2681,
+  "created_at": "2026-10-14T14:15:19.715786Z",
+  "created_by": {
+    "session_id": "sesn_01HK8FjABfW2afEjpqXnxm6j",
+    "type": "session_actor"
+  },
+  "id": "memver_01DV6pd7Tq5Y3eqbKKWdbaVn",
+  "memory_id": "mem_01VufAQqj2g19a2D3Pb8SuPW",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/baseline/FR/healthcare_adjacent/v002.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

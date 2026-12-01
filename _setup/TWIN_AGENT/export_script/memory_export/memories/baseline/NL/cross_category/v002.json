@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "written_at": "2026-10-14",
+  "supersedes": "v001",
+  "change_summary": "Replaced the 'no national deviation verified' placeholder with verified record NL-cross_category-statiegeld-logo (ILT page: statiegeld on plastic bottles and (since 2023-04-01) cans; ILT checks the logo).",
+  "records": [
+    {
+      "record_id": "NL-cross_category-statiegeld-logo",
+      "market": "NL",
+      "tier": 1,
+      "product_category": "cross_category",
+      "product_subcategory": "plastic bottles (water, soft drinks) and drinks cans in the Dutch deposit system",
+      "requirement": "Dutch statutory deposit applies to plastic bottles for water and soft drinks and (since 1 April 2023) to drinks cans; deposit-bearing containers placed on the Dutch market must carry the Dutch statiegeld logo/marking. ILT supervises that the logo is on the bottles and cans.",
+      "regulation": "Besluit beheer verpakkingen 2014 and Regeling beheer verpakkingen (statiegeld)",
+      "authority": "Inspectie Leefomgeving en Transport (ILT); Ministerie van Infrastructuur en Waterstaat",
+      "authority_type": "national",
+      "physical_label_impact": "Dutch statiegeld logo printed (or stickered) on each in-scope bottle/can — NL-specific artwork.",
+      "digital_label_impact": "Not satisfiable digitally.",
+      "digital_presentation": "not_addressed",
+      "digital_insufficient": true,
+      "physical_change_required_note": "Physical logo required on in-scope containers sold in NL.",
+      "fields_symbols_languages": "Statiegeld logo / 'Statiegeld' marking",
+      "exceptions": "Scope limited to plastic water/soft-drink bottles and drinks cans; other containers (e.g. juice in PET) not statutorily covered — verify per product.",
+      "status": "in_force",
+      "deadline_class": "confirmed",
+      "effective_or_deadline_date": "2023-04-01",
+      "enforcement_date": null,
+      "date_not_confirmed": false,
+      "null_reasons": {
+        "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+        "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+      },
+      "source_url": "https://www.ilent.nl/onderwerpen/statiegeld-op-plastic-flesjes-en-blikjes",
+      "source_type": "regulator_guidance",
+      "source_status": "verified",
+      "publication_date": null,
+      "last_verified_date": "2026-10-14",
+      "confidence": "high",
+      "verification": {
+        "method": "curl HTTP 200 + text grep",
+        "note": "ILT: statiegeld regulated in Besluit beheer verpakkingen; cans from 1 April 2023; ILT checks the statiegeldlogo on bottles and cans"
+      }
+    }
+  ]
+}

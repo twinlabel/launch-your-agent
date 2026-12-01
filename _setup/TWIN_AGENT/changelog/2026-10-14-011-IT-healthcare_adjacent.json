@@ -1,0 +1,13 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "IT",
+ "product_category": "healthcare_adjacent",
+ "record_id": "IT-healthcare_adjacent-md-italian-dlgs-137-2022",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": "v002 records: IT-healthcare_adjacent-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)",
+ "after": "v003: Replaced the placeholder (v002) with two verified records: IT-healthcare_adjacent-md-italian-dlgs-137-2022 (device information in Italian at delivery, professional and lay) and IT-healthcare_adjacent-food-supplements-dlgs-169-2004 (national mandatory label statements incl. keep out of reach of children under 3). New/revised record_ids: IT-healthcare_adjacent-md-italian-dlgs-137-2022, IT-healthcare_adjacent-food-supplements-dlgs-169-2004.",
+ "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2022-08-05;137~art6",
+ "confidence": "high",
+ "materiality_note": "Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions)."
+}

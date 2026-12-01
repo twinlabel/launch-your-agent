@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"detected_at\": \"2026-10-14\",\n \"market\": \"US\",\n \"product_category\": \"food_nonalcoholic_beverages\",\n \"record_id\": \"US-food_nonalcoholic_beverages-fda-salt-substitutes-standardized-foods\",\n \"change_type\": \"new_evidence\",\n \"material\": false,\n \"before\": {\n  \"baseline_version\": \"v001\",\n  \"note\": \"Record did not exist in the baseline.\"\n },\n \"after\": {\n  \"baseline_version\": \"v002\",\n  \"requirement\": \"FDA final rule (91 FR 65040, 2026-10-13; Docket FDA-2022-N-2226; RIN 0910-AI72) amends standards of identity to permit safe and suitable salt substitutes to replace some or all added salt in standardized foods (new 21 CFR part 130 subpart C). FDA states the rule 'does not create new labeling requirements or change existing labeling requirements': salt substitutes must be declared in the ingredient statement by common or usual name under existing rules (21 CFR 101.4) and sodium/potassium per Nutrition Facts rules. Effective 2026-12-14; objections on dairy standards (parts 131, 133) due 2026-11-12.\",\n  \"physical_label_impact\": \"No new label element. If a standardized food is reformulated with salt substitutes, update the ingredient list and Nutrition Facts (sodium; potassium where declared) on pack.\",\n  \"digital_label_impact\": \"None; FDA ingredient and Nutrition Facts declarations remain on-pack (no FDA basis for digital substitution).\",\n  \"digital_presentation\": \"not_addressed\",\n  \"digital_insufficient\": true,\n  \"status\": \"upcoming\",\n  \"effective_or_deadline_date\": \"2026-12-14\",\n  \"deadline_class\": \"confirmed\",\n  \"exceptions\": \"Voluntary flexibility; no obligation to reformulate.\",\n  \"confidence\": \"high\"\n },\n \"source_url\": \"https://www.federalregister.gov/documents/2026/10/13/2026-20848/use-of-salt-substitutes-to-reduce-the-sodium-content-in-standardized-foods\",\n \"confidence\": \"high\",\n \"summary\": \"FDA final rule permits salt substitutes in standardized foods (eff. 2026-12-14); FDA: no new labeling requirements.\",\n \"alert_id\": null\n}",
+  "content_sha256": "c4c620027a02f2246c300729a3b60243f4b9ea4c1b6f4f9513faceeaf0a21baa",
+  "content_size_bytes": 1955,
+  "created_at": "2026-10-14T15:19:40.864163Z",
+  "created_by": {
+    "session_id": "sesn_01D7ccqqfpV3ZtHpCfdwBjJo",
+    "type": "session_actor"
+  },
+  "id": "memver_01FDNSHp1vAja9wdZpaWAqg1",
+  "memory_id": "mem_01UBPYkkkSh172QCBgPGmZ98",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/changelog/2026-10-14-032-US-food_nonalcoholic_beverages.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

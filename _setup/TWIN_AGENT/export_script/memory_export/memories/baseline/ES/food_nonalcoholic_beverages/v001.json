@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 1 record(s) for ES x food_nonalcoholic_beverages. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "ES-food_nonalcoholic_beverages-spanish-language",
+   "market": "ES",
+   "tier": 1,
+   "product_category": "food_nonalcoholic_beverages",
+   "product_subcategory": "prepacked food marketed in Spain",
+   "requirement": "Mandatory food labelling particulars for food marketed in Spain must be expressed at least in Spanish (the official State language).",
+   "regulation": "Real Decreto 1334/1999 (Norma general de etiquetado), art. 18 — in conjunction with Regulation (EU) 1169/2011 Art. 15",
+   "authority": "AESAN / Ministerio de Consumo; autonomous communities (enforcement)",
+   "authority_type": "national",
+   "physical_label_impact": "Spanish mandatory particulars on pack (other languages may be added).",
+   "digital_label_impact": "Spanish QR content does not replace on-pack Spanish particulars.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Spanish on-pack text required.",
+   "fields_symbols_languages": "Spanish (castellano)",
+   "exceptions": "Regional co-official languages may be added.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-17996",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": "1999-08-24",
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "verification": {
+    "method": "curl HTTP 200 + text grep",
+    "note": "Consolidated text: 'se expresarán, al menos, en la lengua española oficial del Estado'. Continued applicability of RD 1334/1999 provisions alongside FIC confirmed only via consolidated BOE text — counsel check advised"
+   }
+  }
+ ]
+}

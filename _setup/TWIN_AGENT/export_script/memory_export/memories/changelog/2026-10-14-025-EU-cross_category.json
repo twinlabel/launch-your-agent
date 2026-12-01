@@ -1,0 +1,29 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "EU",
+ "product_category": "cross_category",
+ "record_id": "EU-cross_category-dpp-harmonised-standards-2026-1736",
+ "change_type": "clarification",
+ "material": true,
+ "before": {
+  "baseline_version": "v004",
+  "note": "Record did not exist in the baseline."
+ },
+ "after": {
+  "baseline_version": "v005",
+  "requirement": "Commission Implementing Decision (EU) 2026/1736 (OJ L 15.7.2026, in force on publication) publishes the references of six harmonised standards for digital product passports: EN 18216:2026 (data exchange protocols), EN 18219:2026 (unique identifiers), EN 18220:2026 (data carriers), EN 18221:2026 (data storage, archiving, persistence), EN 18222:2026 (APIs for passport lifecycle management and searchability) and EN 18223:2026 (system interoperability). DPPs conforming to them are presumed to conform with ESPR Articles 10 and 11 (Art. 41(2) ESPR).",
+  "physical_label_impact": "Data carriers placed on products/packaging for ESPR DPPs should follow EN 18220 to benefit from presumption of conformity (exact carrier type/placement still set by each delegated act).",
+  "digital_label_impact": "Identifier scheme (EN 18219), resolver/API behaviour (EN 18222), persistence (EN 18221) now have harmonised references. TwinLabel's GS1 Digital Link QR + resolver should be mapped against EN 18219/18220/18222 (standards texts are paid CEN documents; mapping requires verification).",
+  "digital_presentation": "required",
+  "digital_insufficient": true,
+  "status": "in_force",
+  "effective_or_deadline_date": "2026-07-15",
+  "deadline_class": "confirmed",
+  "exceptions": "Standards are voluntary; other solutions must demonstrate conformity with ESPR Art. 10-11 directly. Applicability to battery passports not confirmed from this decision (it is 'in support of Regulation (EU) 2024/1781').",
+  "confidence": "high"
+ },
+ "source_url": "https://publications.europa.eu/resource/celex/32026D1736",
+ "confidence": "high",
+ "summary": "New record: harmonised DPP standards (incl. EN 18219 unique identifiers, EN 18220 data carriers) cited in OJ 2026-07-15 — presumption of conformity with ESPR Art. 10-11.",
+ "alert_id": "005"
+}

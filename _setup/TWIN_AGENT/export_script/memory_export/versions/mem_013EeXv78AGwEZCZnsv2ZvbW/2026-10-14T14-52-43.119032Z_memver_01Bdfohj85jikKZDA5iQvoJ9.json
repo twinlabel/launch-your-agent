@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"detected_at\": \"2026-10-14\",\n \"market\": \"NL\",\n \"product_category\": \"cosmetics_personal_care\",\n \"record_id\": \"NL-cosmetics_personal_care-warenwetbesluit-2011-dutch\",\n \"change_type\": \"new_evidence\",\n \"material\": false,\n \"before\": \"v002 records: NL-cosmetics_personal_care-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)\",\n \"after\": \"v003: Replaced the placeholder (v002) with verified record NL-cosmetics_personal_care-warenwetbesluit-2011-dutch (art. 3(2): Dutch for Art. 19(1)(b),(c),(d),(f) and 19(2)-(4); art. 3(3) non-prepacked products). New/revised record_ids: NL-cosmetics_personal_care-warenwetbesluit-2011-dutch.\",\n \"source_url\": \"https://wetten.overheid.nl/BWBR0029746/\",\n \"confidence\": \"high\",\n \"materiality_note\": \"Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions).\"\n}",
+  "content_sha256": "75561e57ad2b840c1f4bdda4bdfde504392d42198e5689a5057b9e0961b4e95d",
+  "content_size_bytes": 995,
+  "created_at": "2026-10-14T14:52:43.119032Z",
+  "created_by": {
+    "session_id": "sesn_01AGtPpkhqKqdVFXqUHHLFye",
+    "type": "session_actor"
+  },
+  "id": "memver_01Bdfohj85jikKZDA5iQvoJ9",
+  "memory_id": "mem_013EeXv78AGwEZCZnsv2ZvbW",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/changelog/2026-10-14-015-NL-cosmetics_personal_care.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

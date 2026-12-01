@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "written_at": "2026-10-14",
+  "supersedes": "v001",
+  "change_summary": "Replaced the 'no national deviation verified' placeholder with verified record ES-cosmetics_personal_care-rd-85-2018-spanish (Real Decreto 85/2018 arts. 6-7, BOE consolidated text).",
+  "records": [
+    {
+      "record_id": "ES-cosmetics_personal_care-rd-85-2018-spanish",
+      "market": "ES",
+      "tier": 1,
+      "product_category": "cosmetics_personal_care",
+      "product_subcategory": "cosmetic products made available to end users in Spain",
+      "requirement": "The Art. 19(1)(b), (c), (d) and (f) and 19(2)-(4) labelling information of cosmetics made available to end users in Spain (nominal content, durability/PAO, precautions, function, and leaflet/tag information) must appear in Spanish; unpackaged/point-of-sale-packed cosmetics need labels or leaflets meeting the same language rule.",
+      "regulation": "Real Decreto 85/2018, arts. 6 and 7",
+      "authority": "AEMPS (Agencia Española de Medicamentos y Productos Sanitarios)",
+      "authority_type": "national",
+      "physical_label_impact": "National-language version of all mandatory particulars must be printed on the pack or a firmly attached label/sticker; multilingual packs allowed.",
+      "digital_label_impact": "A national-language QR/landing page does NOT replace on-pack national-language particulars; TwinLabel can serve the same language as a supplementary variant.",
+      "digital_presentation": "not_addressed",
+      "digital_insufficient": true,
+      "physical_change_required_note": "Market-specific language text (or sticker) on pack.",
+      "fields_symbols_languages": "Spanish",
+      "exceptions": null,
+      "status": "in_force",
+      "deadline_class": "unknown",
+      "effective_or_deadline_date": null,
+      "enforcement_date": null,
+      "date_not_confirmed": true,
+      "null_reasons": {
+        "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; original effective date not restated in this run; no upcoming deadline.",
+        "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+        "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+      },
+      "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-2693",
+      "source_type": "legislation",
+      "source_status": "verified",
+      "publication_date": null,
+      "last_verified_date": "2026-10-14",
+      "confidence": "high",
+      "verification": {
+        "method": "curl HTTP 200 + text grep",
+        "note": "Art. 6(1)(a) text 'Deberá figurar en español' confirmed"
+      }
+    }
+  ]
+}

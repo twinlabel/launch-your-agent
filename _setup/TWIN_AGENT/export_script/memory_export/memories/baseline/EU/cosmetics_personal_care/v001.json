@@ -1,0 +1,119 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 3 record(s) for EU x cosmetics_personal_care. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "EU-cosmetics_personal_care-cpr-article-19-labelling",
+   "market": "EU",
+   "tier": 1,
+   "product_category": "cosmetics_personal_care",
+   "product_subcategory": "cosmetic products",
+   "requirement": "Cosmetic containers and packaging must bear, in indelible, easily legible and visible lettering: responsible person name/address, country of origin for imports, nominal content, date of minimum durability or PAO symbol, precautions, batch number, function, and the ingredient list (on packaging at least). Where impossible for practical reasons, precautions/ingredients may go on an enclosed or attached leaflet, label, tape, tag or card referenced by an abbreviated statement or the hand-in-book symbol. Language set by each Member State.",
+   "regulation": "Regulation (EC) No 1223/2009 (Cosmetic Products Regulation), Art. 19",
+   "authority": "European Commission (DG GROW) / national competent authorities",
+   "authority_type": "EU",
+   "physical_label_impact": "All Art. 19 particulars physical; small items use physical tag/leaflet fallback.",
+   "digital_label_impact": "No EU provision permits digital-only Art. 19 information; QR may supplement only. Omnibus VI (provisional) does not create a general cosmetics e-label.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Ingredient list and warnings must be physically available (pack or attached/enclosed leaflet).",
+   "fields_symbols_languages": "INCI list; PAO symbol; hand-in-book symbol; national language(s)",
+   "exceptions": "Small products: Art. 19(2) leaflet/tag; ingredient list near shop display for products not prepackaged.",
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2013-07-11",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://publications.europa.eu/resource/celex/32009R1223",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": "2009-12-22",
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "human_readable_url": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj/eng",
+   "verification": {
+    "method": "CELLAR full text (32009R1223)",
+    "note": "Art. 19 confirmed in OJ text"
+   }
+  },
+  {
+   "record_id": "EU-cosmetics_personal_care-fragrance-allergens-2023-1545",
+   "market": "EU",
+   "tier": 1,
+   "product_category": "cosmetics_personal_care",
+   "product_subcategory": "fragranced cosmetics",
+   "requirement": "Commission Regulation (EU) 2023/1545 expands individually-labelled fragrance allergens (to 80+ entries) above 0.001% leave-on / 0.01% rinse-off. Non-compliant products could be placed on the market only until 31 July 2026 and may be made available (sold through) only until 31 July 2028.",
+   "regulation": "Commission Regulation (EU) 2023/1545 amending Annex III to Regulation (EC) No 1223/2009",
+   "authority": "European Commission (DG GROW) / national competent authorities",
+   "authority_type": "EU",
+   "physical_label_impact": "Ingredient lists on all fragranced SKUs must name the additional allergens; old-label stock must be cleared from shelves by 2028-07-31.",
+   "digital_label_impact": "Digital ingredient pages should mirror the updated INCI list; digital does not replace the on-pack list.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Printed INCI list update required.",
+   "fields_symbols_languages": "INCI names of listed allergens",
+   "exceptions": null,
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2028-07-31",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://publications.europa.eu/resource/celex/32023R1545",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": "2023-07-27",
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "human_readable_url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj/eng",
+   "verification": {
+    "method": "CELLAR full text (32023R1545)",
+    "note": "Footnotes: placed until 31 July 2026, made available until 31 July 2028"
+   }
+  },
+  {
+   "record_id": "EU-cosmetics_personal_care-omnibus-vi-chemicals",
+   "market": "EU",
+   "tier": 1,
+   "product_category": "cosmetics_personal_care",
+   "product_subcategory": "cosmetics and CLP-labelled consumer chemicals",
+   "requirement": "Omnibus VI (chemicals simplification) provisional agreement reached 16-17 June 2026 amends the Cosmetics Regulation (CMR phase-out timelines, nanomaterial notification), CLP labelling (readability criteria, minimum font sizes for consumer products, digital labelling for small packages) and aligns application to 1 January 2030. Formal adoption and OJ publication pending.",
+   "regulation": "Proposal COM(2025) 531 (Omnibus VI) — provisional agreement",
+   "authority": "European Parliament and Council; European Commission",
+   "authority_type": "EU",
+   "physical_label_impact": "Potential CLP re-layout for small consumer packs; no confirmed change to cosmetic Art. 19 labelling identified.",
+   "digital_label_impact": "Expands CLP digital labelling for small inner packaging (<=10 ml) where outer packaging carries essential hazard info.",
+   "digital_presentation": "to_verify",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Hazard pictograms remain physical under the deal as reported.",
+   "fields_symbols_languages": null,
+   "exceptions": null,
+   "status": "proposed",
+   "deadline_class": "proposed",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Provisional agreement cites 2030-01-01 but the text is not formally adopted or published in the OJ; date not legally confirmed.",
+    "enforcement_date": "Not adopted."
+   },
+   "source_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/06/17/council-and-parliament-strike-deal-to-simplify-requirements-for-chemical-products/",
+   "source_type": "legislative_tracker",
+   "source_status": "verified",
+   "publication_date": "2026-06-17",
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "verification": {
+    "method": "web_fetch",
+    "note": "Council press release 17 June 2026 (updated 26 June): provisional agreement, application aligned to 1 January 2030, digital-only labels for small inner CLP containers; formal adoption 'in the course of 2026'"
+   }
+  }
+ ]
+}

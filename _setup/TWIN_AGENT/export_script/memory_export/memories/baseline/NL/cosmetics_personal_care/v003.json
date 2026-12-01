@@ -1,0 +1,46 @@
+{
+ "version": 3,
+ "written_at": "2026-10-14",
+ "supersedes": "v002",
+ "change_summary": "Replaced the placeholder (v002) with verified record NL-cosmetics_personal_care-warenwetbesluit-2011-dutch (art. 3(2): Dutch for Art. 19(1)(b),(c),(d),(f) and 19(2)-(4); art. 3(3) non-prepacked products).",
+ "records": [
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "Dutch variant/sticker before sale in NL.",
+   "fields_symbols_languages": "Dutch",
+   "exceptions": null,
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "record_id": "NL-cosmetics_personal_care-warenwetbesluit-2011-dutch",
+   "market": "NL",
+   "product_category": "cosmetics_personal_care",
+   "product_subcategory": "cosmetic products made available in the Netherlands",
+   "requirement": "The Art. 19(1)(b),(c),(d),(f) and 19(2)-(4) particulars of cosmetics must in any case be in Dutch; for non-prepacked or point-of-sale-packed cosmetics the Art. 19(1) particulars go on a notice in the immediate vicinity of the product or on an information sheet/leaflet given to the buyer. The product information file must be in Dutch or English.",
+   "regulation": "Warenwetbesluit cosmetische producten 2011 (BWBR0029746), art. 3",
+   "authority": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+   "physical_label_impact": "Dutch text for content, durability/PAO, precautions and function on pack/leaflet.",
+   "digital_label_impact": "No NL rule allows digital-only particulars; for non-prepacked products a shelf notice or paper leaflet is the stated route.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://wetten.overheid.nl/BWBR0029746/",
+   "null_reasons": {
+    "effective_or_deadline_date": "Version in force since 2014-03-01 (wetten.overheid.nl); no upcoming deadline.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + text grep (art. 3 verbatim)",
+    "note": "Geraadpleegd 2026-10-14; geldend van 2014-03-01 t/m heden."
+   }
+  }
+ ]
+}

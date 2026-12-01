@@ -1,0 +1,13 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "IT",
+ "product_category": "electronics",
+ "record_id": "IT-electronics-dlgs-49-2014-weee-marking",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": "v002 records: IT-electronics-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)",
+ "after": "v003: Replaced the placeholder (v002) with two verified records: IT-electronics-dlgs-49-2014-weee-marking (producer mark + crossed bin; size fallback to packaging/instructions/warranty 'anche se in formato digitale') and IT-electronics-codice-consumo-italian-digital-instructions (Italian; art. 7 lets instructions/precautions be given in accompanying documentation 'anche in formato digitale'). New/revised record_ids: IT-electronics-dlgs-49-2014-weee-marking, IT-electronics-codice-consumo-italian-digital-instructions.",
+ "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2014-03-14;49~art28",
+ "confidence": "medium",
+ "materiality_note": "Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions)."
+}

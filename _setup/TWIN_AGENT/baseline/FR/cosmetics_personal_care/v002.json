@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "written_at": "2026-10-14",
+  "supersedes": "v001",
+  "change_summary": "Replaced the 'no national deviation verified' placeholder with verified record FR-cosmetics_personal_care-french-language (loi Toubon art. 2 via DGCCRF fiche; French cosmetics-code provisions not re-read, confidence medium).",
+  "records": [
+    {
+      "record_id": "FR-cosmetics_personal_care-french-language",
+      "market": "FR",
+      "tier": 1,
+      "product_category": "cosmetics_personal_care",
+      "product_subcategory": "cosmetics sold in France",
+      "requirement": "Consumer-facing labelling and instructions of cosmetics sold in France (CPR Art. 19 particulars whose language Member States set, plus instructions/warnings) must be in French under the loi Toubon. Additional French cosmetics-code language provisions were not checked in this run.",
+      "regulation": "Loi n° 94-665 (loi Toubon) art. 2; Regulation (EC) 1223/2009 Art. 19(5)",
+      "authority": "DGCCRF; ANSM (cosmetics market surveillance)",
+      "authority_type": "national",
+      "physical_label_impact": "National-language version of all mandatory particulars must be printed on the pack or a firmly attached label/sticker; multilingual packs allowed.",
+      "digital_label_impact": "A national-language QR/landing page does NOT replace on-pack national-language particulars; TwinLabel can serve the same language as a supplementary variant.",
+      "digital_presentation": "not_addressed",
+      "digital_insufficient": true,
+      "physical_change_required_note": "Market-specific language text (or sticker) on pack.",
+      "fields_symbols_languages": "French",
+      "exceptions": null,
+      "status": "in_force",
+      "deadline_class": "unknown",
+      "effective_or_deadline_date": null,
+      "enforcement_date": null,
+      "date_not_confirmed": true,
+      "null_reasons": {
+        "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; original effective date not restated in this run; no upcoming deadline.",
+        "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+        "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+      },
+      "source_url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/lemploi-de-la-langue-francaise",
+      "source_type": "regulator_guidance",
+      "source_status": "verified",
+      "publication_date": null,
+      "last_verified_date": "2026-10-14",
+      "confidence": "medium",
+      "verification": {
+        "method": "web_fetch",
+        "note": "General French-language rule verified; Code de la santé publique cosmetics provisions not re-read"
+      }
+    }
+  ]
+}

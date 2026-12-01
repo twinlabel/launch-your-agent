@@ -1,0 +1,122 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 3 record(s) for US x healthcare_adjacent. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "US-healthcare_adjacent-otc-drug-facts",
+   "market": "US",
+   "tier": 1,
+   "product_category": "healthcare_adjacent",
+   "product_subcategory": "OTC drug products (incl. sunscreens, antiperspirants, anti-dandruff)",
+   "requirement": "OTC drug labels must carry the standardised 'Drug Facts' panel with prescribed headings, format and minimum type sizes on the outside container/wrapper.",
+   "regulation": "21 CFR 201.66",
+   "authority": "FDA (CDER)",
+   "authority_type": "FDA",
+   "physical_label_impact": "Physical Drug Facts panel.",
+   "digital_label_impact": "No digital substitution.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Physical panel required.",
+   "fields_symbols_languages": "Drug Facts headings; English",
+   "exceptions": "Small package modified format (201.66(d)(10)).",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://www.ecfr.gov/current/title-21/section-201.66",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 (eCFR)",
+    "note": "Effective date = 1999 final rule effective date (historical)"
+   }
+  },
+  {
+   "record_id": "US-healthcare_adjacent-dietary-supplement-facts",
+   "market": "US",
+   "tier": 1,
+   "product_category": "healthcare_adjacent",
+   "product_subcategory": "dietary supplements",
+   "requirement": "Dietary supplements must bear a 'Supplement Facts' panel (serving size, dietary ingredients, %DV, other ingredients) on the label, plus identity, net quantity, ingredients and manufacturer information; distinct from conventional-food Nutrition Facts.",
+   "regulation": "21 CFR 101.36; DSHEA",
+   "authority": "FDA (Human Foods Program — Office of Dietary Supplement Programs)",
+   "authority_type": "FDA",
+   "physical_label_impact": "Physical Supplement Facts panel.",
+   "digital_label_impact": "No digital substitution.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Physical panel required.",
+   "fields_symbols_languages": "Supplement Facts",
+   "exceptions": "Small-business/small-package provisions.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://www.ecfr.gov/current/title-21/section-101.36",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 (eCFR)",
+    "note": "Date = updated Supplement Facts compliance (large manufacturers)"
+   }
+  },
+  {
+   "record_id": "US-healthcare_adjacent-medical-device-udi",
+   "market": "US",
+   "tier": 1,
+   "product_category": "healthcare_adjacent",
+   "product_subcategory": "medical devices (incl. consumer devices)",
+   "requirement": "Device labels and packages must bear a unique device identifier (UDI) in plain-text and AIDC form unless excepted.",
+   "regulation": "21 CFR 801.20 (Unique Device Identification)",
+   "authority": "FDA (CDRH)",
+   "authority_type": "FDA",
+   "physical_label_impact": "Physical UDI (often GS1 barcode) on label/package.",
+   "digital_label_impact": "AIDC carrier is a data carrier but does not replace other labeling.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Physical UDI required.",
+   "fields_symbols_languages": "UDI (DI+PI); AIDC",
+   "exceptions": "Class I/unclassified exceptions and enforcement policies per FDA.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://www.ecfr.gov/current/title-21/section-801.20",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "verification": {
+    "method": "curl HTTP 200 (eCFR)",
+    "note": "Date = UDI rule effective date; class-specific compliance dates not re-verified"
+   }
+  }
+ ]
+}

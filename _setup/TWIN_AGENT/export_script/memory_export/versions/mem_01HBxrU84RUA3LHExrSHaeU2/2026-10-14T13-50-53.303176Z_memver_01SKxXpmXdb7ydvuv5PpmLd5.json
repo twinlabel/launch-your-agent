@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"version\": 1,\n \"written_at\": \"2026-10-14\",\n \"supersedes\": null,\n \"change_summary\": \"Initial baseline (run 2026-10-14): 1 record(s) for DE x food_nonalcoholic_beverages. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.\",\n \"records\": [\n  {\n   \"record_id\": \"DE-food_nonalcoholic_beverages-einwegpfand-marking\",\n   \"market\": \"DE\",\n   \"tier\": 1,\n   \"product_category\": \"food_nonalcoholic_beverages\",\n   \"product_subcategory\": \"single-use beverage containers subject to deposit (also covers in-scope alcoholic drinks such as beer and mixed drinks)\",\n   \"requirement\": \"First distributors of filled single-use beverage packaging subject to deposit must charge at least EUR 0.25, participate in the nationwide deposit system and mark the containers permanently, clearly legibly and in a clearly visible place as deposit-bearing before making them available in Germany.\",\n   \"regulation\": \"VerpackDG \u00a7 46(1) (continuing the former VerpackG \u00a7 31); PPWR Art. 12(1) 4th subpara and 12(10)\",\n   \"authority\": \"ZSVR / L\u00e4nder enforcement; deposit system operator (DPG)\",\n   \"authority_type\": \"national\",\n   \"physical_label_impact\": \"Deposit marking (in practice DPG logo + EAN) must be physically on the container.\",\n   \"digital_label_impact\": \"Digital marking cannot replace the physical deposit mark; QR may carry return-point info.\",\n   \"digital_presentation\": \"not_addressed\",\n   \"digital_insufficient\": true,\n   \"physical_change_required_note\": \"Physical deposit mark required; German-specific SKU/artwork variant needed.\",\n   \"fields_symbols_languages\": \"Deposit mark (DPG); EUR 0.25 minimum deposit\",\n   \"exceptions\": \"Exemptions for certain beverages (e.g. wine, spirits, milk) and container types per VerpackDG \u2014 verify per SKU.\",\n   \"status\": \"in_force\",\n   \"deadline_class\": \"confirmed\",\n   \"effective_or_deadline_date\": \"2026-08-12\",\n   \"enforcement_date\": null,\n   \"date_not_confirmed\": false,\n   \"null_reasons\": {\n    \"enforcement_date\": \"No separate enforcement date published by the source; enforcement follows the application/effective date.\"\n   },\n   \"source_url\": \"https://www.gesetze-im-internet.de/verpackdg/VerpackDG.pdf\",\n   \"source_type\": \"legislation\",\n   \"source_status\": \"verified\",\n   \"publication_date\": \"2026-07-17\",\n   \"last_verified_date\": \"2026-10-14\",\n   \"confidence\": \"high\",\n   \"verification\": {\n    \"method\": \"curl HTTP 200 + pdftotext\",\n    \"note\": \"\u00a7 46(1) wording confirmed; exemption list not re-checked\"\n   }\n  }\n ]\n}",
+  "content_sha256": "b1bb14842360fb75c373a8ba30deef54ef32d1ab9a917ed8405bf4f7a5bc755c",
+  "content_size_bytes": 2505,
+  "created_at": "2026-10-14T13:50:53.303176Z",
+  "created_by": {
+    "session_id": "sesn_01HK8FjABfW2afEjpqXnxm6j",
+    "type": "session_actor"
+  },
+  "id": "memver_01SKxXpmXdb7ydvuv5PpmLd5",
+  "memory_id": "mem_01HBxrU84RUA3LHExrSHaeU2",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/baseline/DE/food_nonalcoholic_beverages/v001.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "written_at": "2026-10-14",
+  "supersedes": "v001",
+  "change_summary": "New evidence: DE-food_nonalcoholic_beverages-einwegpfand-marking exceptions now list the full VerpackDG § 46(4) exemptions and the rule that beverage exemptions (juice, milk drinks, wine, spirits) do not apply to single-use plastic bottles or cans; verification note updated. Requirement and date unchanged.",
+  "records": [
+    {
+      "record_id": "DE-food_nonalcoholic_beverages-einwegpfand-marking",
+      "market": "DE",
+      "tier": 1,
+      "product_category": "food_nonalcoholic_beverages",
+      "product_subcategory": "single-use beverage containers subject to deposit (also covers in-scope alcoholic drinks such as beer and mixed drinks)",
+      "requirement": "First distributors of filled single-use beverage packaging subject to deposit must charge at least EUR 0.25, participate in the nationwide deposit system and mark the containers permanently, clearly legibly and in a clearly visible place as deposit-bearing before making them available in Germany.",
+      "regulation": "VerpackDG § 46(1) (continuing the former VerpackG § 31); PPWR Art. 12(1) 4th subpara and 12(10)",
+      "authority": "ZSVR / Länder enforcement; deposit system operator (DPG)",
+      "authority_type": "national",
+      "physical_label_impact": "Deposit marking (in practice DPG logo + EAN) must be physically on the container.",
+      "digital_label_impact": "Digital marking cannot replace the physical deposit mark; QR may carry return-point info.",
+      "digital_presentation": "not_addressed",
+      "digital_insufficient": true,
+      "physical_change_required_note": "Physical deposit mark required; German-specific SKU/artwork variant needed.",
+      "fields_symbols_languages": "Deposit mark (DPG); EUR 0.25 minimum deposit",
+      "exceptions": "§ 46(4): containers <0.1 L or >3.0 L, block/gable/cylinder cartons, PE tubular pouches, stand-up pouches; beverage exemptions (wine, Sekt, spirits, milk/milk drinks ≥50% milk, fruit/vegetable juices and still nectars, FSMP, etc.) do NOT apply to single-use plastic bottles or cans — juice and milk drinks in PET/cans are deposit-bearing.",
+      "status": "in_force",
+      "deadline_class": "confirmed",
+      "effective_or_deadline_date": "2026-08-12",
+      "enforcement_date": null,
+      "date_not_confirmed": false,
+      "null_reasons": {
+        "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+      },
+      "source_url": "https://www.gesetze-im-internet.de/verpackdg/VerpackDG.pdf",
+      "source_type": "legislation",
+      "source_status": "verified",
+      "publication_date": "2026-07-17",
+      "last_verified_date": "2026-10-14",
+      "confidence": "high",
+      "verification": {
+        "method": "curl HTTP 200 + pdftotext",
+        "note": "§ 46(1) wording and § 46(4) exemption list incl. final sentence (exemptions lapse for single-use plastic bottles/cans) read in full on 2026-10-14"
+      }
+    }
+  ]
+}

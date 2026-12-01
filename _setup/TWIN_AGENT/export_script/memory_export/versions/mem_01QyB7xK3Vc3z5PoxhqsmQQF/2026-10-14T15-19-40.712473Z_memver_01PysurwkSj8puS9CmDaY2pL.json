@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"detected_at\": \"2026-10-14\",\n \"market\": \"NL\",\n \"product_category\": \"food_nonalcoholic_beverages\",\n \"record_id\": \"NL-food_nonalcoholic_beverages-dutch-language-wil\",\n \"change_type\": \"clarification\",\n \"material\": false,\n \"before\": {\n  \"baseline_version\": \"v001\",\n  \"requirement\": \"Mandatory food information and label particulars under FIC Art. 15(2) must be given in at least the Dutch language.\",\n  \"physical_label_impact\": \"Dutch mandatory particulars on pack.\",\n  \"digital_label_impact\": \"Dutch QR content does not replace on-pack Dutch particulars.\",\n  \"digital_presentation\": \"not_addressed\",\n  \"digital_insufficient\": true,\n  \"status\": \"in_force\",\n  \"effective_or_deadline_date\": null,\n  \"deadline_class\": \"unknown\",\n  \"exceptions\": null,\n  \"confidence\": \"high\"\n },\n \"after\": {\n  \"baseline_version\": \"v002\",\n  \"requirement\": \"Mandatory food information and label particulars under FIC Art. 15(2) must be given in at least the Dutch language.\",\n  \"physical_label_impact\": \"Dutch mandatory particulars on pack.\",\n  \"digital_label_impact\": \"Dutch QR content does not replace on-pack Dutch particulars.\",\n  \"digital_presentation\": \"not_addressed\",\n  \"digital_insufficient\": true,\n  \"status\": \"in_force\",\n  \"effective_or_deadline_date\": null,\n  \"deadline_class\": \"unknown\",\n  \"exceptions\": null,\n  \"confidence\": \"high\"\n },\n \"source_url\": \"https://publications.europa.eu/resource/celex/32011R1169R%2826%29\",\n \"confidence\": \"high\",\n \"summary\": \"Dutch FIC corrigendum: Art. 25(2) 'uiterste consumptiedatum' -> 'consumptietermijn' (after-opening period). Terminology only.\",\n \"alert_id\": null\n}",
+  "content_sha256": "686a03d57b92577db1765fa550409fbd99ee765e970bf4f6aa32b7fc45ba0324",
+  "content_size_bytes": 1593,
+  "created_at": "2026-10-14T15:19:40.712473Z",
+  "created_by": {
+    "session_id": "sesn_01D7ccqqfpV3ZtHpCfdwBjJo",
+    "type": "session_actor"
+  },
+  "id": "memver_01PysurwkSj8puS9CmDaY2pL",
+  "memory_id": "mem_01QyB7xK3Vc3z5PoxhqsmQQF",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/changelog/2026-10-14-031-NL-food_nonalcoholic_beverages.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

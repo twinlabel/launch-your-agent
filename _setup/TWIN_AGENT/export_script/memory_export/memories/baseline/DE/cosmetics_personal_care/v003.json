@@ -1,0 +1,46 @@
+{
+ "version": 3,
+ "written_at": "2026-10-14",
+ "supersedes": "v002",
+ "change_summary": "Replaced the placeholder (v002) with verified record DE-cosmetics_personal_care-kosmetikv-german (Kosmetik-Verordnung § 4 German-language particulars; § 5 non-prepacked products) — BVL page verified; statute site unreachable.",
+ "records": [
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "German-language variant or over-sticker before sale in DE.",
+   "fields_symbols_languages": "German for Art. 19(1)(b),(c),(d),(f); INCI exempt",
+   "exceptions": null,
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "record_id": "DE-cosmetics_personal_care-kosmetikv-german",
+   "market": "DE",
+   "product_category": "cosmetics_personal_care",
+   "product_subcategory": "cosmetic products made available in Germany",
+   "requirement": "Under the German Kosmetik-Verordnung, cosmetic products may only be made available if the Art. 19(1)(b) content, (c) durability/PAO, (d) precautions (also with 19(2)) and (f) function particulars are in German — per BVL, labelling must be in German especially for use instructions and warnings, not for the INCI list. Non-prepacked cosmetics must carry the Art. 19(1) particulars on an attached/enclosed label, tag or card (§ 5); German manufacturers/importers must notify the place of manufacture/import (§ 3).",
+   "regulation": "Kosmetik-Verordnung (KosmetikV) of 2014-07-16, §§ 4-5 (last amended by Art. 2 V of 2025-12-19) — implementing Reg. (EC) 1223/2009 Art. 19(5)",
+   "authority": "Bundesamt für Verbraucherschutz und Lebensmittelsicherheit (BVL) / Länder surveillance authorities",
+   "physical_label_impact": "German text for content, durability/PAO, precautions/warnings and function on pack (or enclosed leaflet where Art. 19(2) applies).",
+   "digital_label_impact": "No German rule permits the German particulars to be digital-only; QR content can only supplement.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://www.bvl.bund.de/DE/Arbeitsbereiche/03_Verbraucherprodukte/03_AntragstellerUnternehmen/08_Rechtsvorschriften/01_Kosmetik/bgs_kosmetik_gesetzliche_grundlagen_node.html",
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + web_fetch (BVL page)",
+    "note": "Exact § 4 wording (Art. 19(1)(b),(c),(d),(f)) taken from search-indexed official text of https://www.gesetze-im-internet.de/kosmetikv_2014/KosmetikV_2014.pdf (curl 503, web_fetch url_not_allowed this run). Last-amendment reference (V 2025-12-19, BGBl. 2025 I Nr. 379) from the same indexed text — requires re-fetch."
+   },
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   }
+  }
+ ]
+}

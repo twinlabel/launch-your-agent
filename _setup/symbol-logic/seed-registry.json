@@ -1,0 +1,604 @@
+{
+  "_meta": {
+    "draft_shape": true,
+    "note": "DRAFT SHAPE, not the canonical schema. The real 'Symbol registry record' schema is in docs/data-contracts.md in the TwinLabel services repo, which was not reachable via the GitHub connector on 2026-11-30 (only twinlabel/launch-your-agent and TwinLabel-org/vn-foodlabel-mcp exist, and neither has services/symbols or docs/data-contracts.md). Map these fields once that file is available. No assets downloaded, no asset_hash, nothing verified.",
+    "generated_at": "2026-11-30",
+    "status_values_used": [
+      "researched"
+    ],
+    "recognition_reproduction_value_legend": "'stated: ...' = the official source says so (see citations); 'not stated — ask owner' = official sources are silent; 'n/a' = no owner or permission regime"
+  },
+  "records": [
+    {
+      "symbol_id": "eu-organic-logo",
+      "name": "EU organic production logo (Euro-leaf)",
+      "aliases": [
+        "EU organic logo",
+        "Euro-leaf",
+        "EU-Bio-Logo",
+        "Organic production logo of the European Union"
+      ],
+      "category": "legal_mark",
+      "owner": "European Union (European Commission, DG AGRI). Use rules set by regulation.",
+      "official_source_url": "https://agriculture.ec.europa.eu/farming/organic-farming/organic-logo_en",
+      "legal_basis": [
+        "Regulation (EU) 2018/848 (CELEX 32018R0848), Art. 30 (organic terms), Art. 32 (compulsory indications: control body code number + place of farming), Art. 33 (EU organic logo), Annex V (logo model, colours, sizes, code-number format AB-CDE-999)",
+        "EU organic logo user manual (DG AGRI working document, 25 July 2025), not legally binding"
+      ],
+      "usage_rules": "Only on products certified organic by an authorised control authority or body. Food must contain at least 95% organic agricultural ingredients. Compulsory on prepacked EU organic food; optional on imports, non-prepacked products and information campaigns. Not allowed on in-conversion products, mass catering, or out-of-scope products such as hunting and fishing products. Reference colour Pantone 376 (CMYK 50/0/100/0). Black and white only where colour is not practicable. Negative version allowed on dark backgrounds, single-colour version allowed where all indications are one colour. Minimum size 9 x 13.5 mm (6 mm high on very small packs), ratio 1:1.5. No stylising. The control body code (AB-CDE-999) must appear in the same visual field, with 'EU Agriculture' / 'non-EU Agriculture' / 'EU/non-EU Agriculture' or a country name directly below it.",
+      "recognition_permitted": "not stated — ask owner",
+      "reproduction_permitted": "stated: only by operators whose products meet Reg. 2018/848 (certified, 95% rule), and in information campaigns. The Commission's CC BY 4.0 reuse policy explicitly excludes logos and trade marks. Reproduction by a software vendor in label drafts is not addressed — ask owner.",
+      "license_verification": {
+        "method": "control_body_code + operator certificate lookup",
+        "registry_url": "https://webgate.ec.europa.eu/tracesnt/directory/publication/organic-operator/index",
+        "machine_readable": "partial: TRACES NT public directory of organic operator certificates, searchable by operator, certificate number and control body, with PDF and signed-PDF export. No public API documented. The code number itself can be checked against the official list of control bodies and authorities (list source to confirm with DG AGRI)."
+      },
+      "owner_contact": "DG AGRI, via the EU contact form https://european-union.europa.eu/contact-eu/write-us_en (DG AGRI's own contact page https://agriculture.ec.europa.eu/contact_en timed out on 2026-11-30, so recheck it for a dedicated organic mailbox)",
+      "variants_to_collect": [
+        "colour (Pantone 376) JPEG/PNG/GIF/PDF/EPS/AI from official page",
+        "black and white",
+        "negative (on dark background)",
+        "single-colour",
+        "with delimiting outer line",
+        "small-pack 6 mm version",
+        "code-number and place-of-farming layout examples (user manual, 24 language versions)"
+      ],
+      "source_retrieved_at": "2026-11-30",
+      "status": "researched",
+      "citations": [
+        "https://agriculture.ec.europa.eu/farming/organic-farming/organic-logo_en",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32018R0848",
+        "https://agriculture.ec.europa.eu/document/download/6dfbef46-cb5f-43fb-8b79-f0796059285e_en?filename=organic-logo-user-manual_en.pdf",
+        "https://webgate.ec.europa.eu/tracesnt/directory/publication/organic-operator/index",
+        "https://commission.europa.eu/legal-notice_en"
+      ]
+    },
+    {
+      "symbol_id": "eu-gi-pdo-pgi-tsg",
+      "name": "EU quality scheme symbols: PDO, PGI, TSG",
+      "aliases": [
+        "PDO",
+        "PGI",
+        "TSG",
+        "Protected Designation of Origin",
+        "Protected Geographical Indication",
+        "Traditional Speciality Guaranteed",
+        "AOP",
+        "IGP",
+        "STG",
+        "g.U.",
+        "g.g.A.",
+        "g.t.S."
+      ],
+      "category": "legal_mark",
+      "owner": "European Union (European Commission, DG AGRI). Since Reg. 2024/1143, EUIPO also has a role in running the GI system.",
+      "official_source_url": "https://agriculture.ec.europa.eu/farming/geographical-indications-and-quality-schemes/geographical-indications-and-quality-schemes-explained_en",
+      "legal_basis": [
+        "Regulation (EU) 2024/1143 (CELEX 32024R1143), Art. 37 (Union symbols, indications and abbreviations for GIs) and Art. 70 (TSG symbol)",
+        "Commission Implementing Regulation (EU) 2025/26 (CELEX 32025R0026), article on use of symbols, plus Annex XVII (reproduction of the Union symbols: colours, black and white, negative, minimum size, language versions)"
+      ],
+      "usage_rules": "Only on products that comply with the registered product specification, and only after the registration act is published. The PDO or PGI symbol is mandatory in labelling and advertising of EU-origin agricultural products sold under a GI (optional for spirit drinks and, per DG AGRI, for wine). The registered name must appear in the same field of vision as the symbol. The TSG symbol is mandatory for TSG products. On processed products where a GI is an ingredient, the indication goes next to the ingredient and the symbol must not be placed with the name of the food. Annex XVII of Reg. 2025/26 sets the reproduction rules: Pantone or four-colour, black and white only when those are the only print colours, negative version on dark backgrounds, minimum diameter 15 mm (10 mm on small packs), and the text inside the symbol may be in any official EU language.",
+      "recognition_permitted": "not stated — ask owner",
+      "reproduction_permitted": "stated: only for products complying with a registered specification, or for information and educational purposes that are not misleading (Art. 37(1)). Logos are excluded from the Commission's CC BY reuse policy. Use by a software tool in label drafts is not addressed — ask owner.",
+      "license_verification": {
+        "method": "registry_lookup (is the name registered, and its status) + manual review (operator compliance with the specification is checked by national control authorities, and there is no public operator list)",
+        "registry_url": "https://webgate.ec.europa.eu/eambrosia-api/api/geographical-indications",
+        "machine_readable": "yes, for the register of names: public eAmbrosia JSON API (all GIs, modifiedOnFrom/modifiedOnTo filters, single record by GI id such as PDO-FR-A0147), and the dataset is listed on data.europa.eu. Operator entitlement is not machine-readable. GIview (tmdn.org/giview) covers GIs protected under international agreements."
+      },
+      "owner_contact": "DG AGRI, via the EU contact form https://european-union.europa.eu/contact-eu/write-us_en (dedicated GI mailbox not confirmed)",
+      "variants_to_collect": [
+        "PDO / PGI / TSG colour (Pantone + CMYK)",
+        "black and white",
+        "negative",
+        "all EU language versions (official ZIP downloads on the DG AGRI page, e.g. PDO ZIP dated 26 April 2018)",
+        "old pre-2024 artwork, kept with effective_to, for assessing older labels"
+      ],
+      "source_retrieved_at": "2026-11-30",
+      "status": "researched",
+      "citations": [
+        "https://agriculture.ec.europa.eu/farming/geographical-indications-and-quality-schemes/geographical-indications-and-quality-schemes-explained_en",
+        "https://eur-lex.europa.eu/eli/reg/2024/1143/oj/eng",
+        "https://eur-lex.europa.eu/eli/reg_impl/2025/26/oj/eng",
+        "https://webgate.ec.europa.eu/eambrosia-api/",
+        "https://data.europa.eu/data/datasets/eambrosia-eu-geographical-indications-register?locale=en"
+      ]
+    },
+    {
+      "symbol_id": "ce-mark",
+      "name": "CE marking",
+      "aliases": [
+        "CE",
+        "CE marking",
+        "Conformité Européenne"
+      ],
+      "category": "legal_mark",
+      "owner": "European Union (European Commission, DG GROW). It is a conformity marking, not a trade mark licence.",
+      "official_source_url": "https://single-market-economy.ec.europa.eu/single-market/ce-marking_en",
+      "legal_basis": [
+        "Regulation (EC) No 765/2008 (CELEX 32008R0765), Art. 30 (general principles: affixed only by the manufacturer or its authorised representative, and only where Union harmonisation legislation provides for it) and Annex II (graphic form, proportions, 5 mm minimum unless sector law says otherwise)",
+        "Decision No 768/2008/EC (sector legislation framework)"
+      ],
+      "usage_rules": "Compulsory only for products covered by harmonisation legislation that requires it (toys, electrical equipment, machinery and so on). The Commission states that affixing it to other products is forbidden. Food is not a CE-marked product category, so on a food label it is normally out of place. It may legitimately appear on non-food items packed with food (for example a toy), or on an appliance. Proportions per Annex II grid, minimum height 5 mm, no distortion.",
+      "recognition_permitted": "not stated — ask owner (low risk: reproduction files are published openly for manufacturers)",
+      "reproduction_permitted": "stated: the Commission publishes the official artwork 'How to reproduce the CE mark' (GIF/PNG/JPG/AI/EPS ZIP, 25 Oct 2021) for manufacturers. Affixing is limited to products in scope of CE legislation. For TwinLabel, reproducing it on a food label draft should normally be blocked rather than offered.",
+      "license_verification": {
+        "method": "n/a (self-declaration by the manufacturer through an EU declaration of conformity; notified bodies listed in NANDO for some sectors)",
+        "registry_url": null,
+        "machine_readable": "no registry of entitled products"
+      },
+      "owner_contact": "DG GROW, via the EU contact form https://european-union.europa.eu/contact-eu/write-us_en (permission email optional and low priority)",
+      "variants_to_collect": [
+        "official CE mark ZIP (GIF/PNG/JPG/AI/EPS)",
+        "Annex II grid drawing for proportion checks"
+      ],
+      "source_retrieved_at": "2026-11-30",
+      "status": "researched",
+      "citations": [
+        "https://single-market-economy.ec.europa.eu/single-market/ce-marking_en",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32008R0765"
+      ]
+    },
+    {
+      "symbol_id": "estimated-sign-e",
+      "name": "Estimated sign ℮ (e-mark)",
+      "aliases": [
+        "℮",
+        "e-mark",
+        "estimated sign",
+        "EEC sign"
+      ],
+      "category": "legal_mark",
+      "owner": "No owner (a sign defined in EU metrology law). The packer or importer applies it as a self-guarantee.",
+      "official_source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?from=EN&uri=CELEX%3A31976L0211",
+      "legal_basis": [
+        "Council Directive 76/211/EEC (CELEX 31976L0211), Art. 3 and Annex I point 3.3 (small 'e' at least 3 mm high, same field of vision as the nominal quantity, form as drawn in section 3 of Annex II to Directive 71/316/EEC)",
+        "Directive 75/107/EEC (measuring-container bottles) where relevant",
+        "Form of the sign: Directive 71/316/EEC Annex II section 3, codified in Directive 2009/34/EC Annex II 3.3 per WELMEC Guide 6.4. Check whether 2009/34/EC is still in force or has been replaced."
+      ],
+      "usage_rules": "Optional. When used, the packer or importer guarantees the prepackage meets the average-quantity system of Directive 76/211/EEC. At least 3 mm high, in the same field of vision as the nominal quantity, indelible and legible. Must have the prescribed form (not a normal letter e). Must not appear on packs whose negative error is more than twice the tolerable negative error (Annex I 1.3). WELMEC guidance: repeat it next to each nominal-quantity declaration that sits in a separate field of vision.",
+      "recognition_permitted": "n/a: no owner, and no permission regime was found",
+      "reproduction_permitted": "stated: any packer or importer meeting Directive 76/211/EEC may apply it. No licence is involved. The glyph is Unicode U+212E, but the legal form is the drawing in the directive, so render from the official drawing rather than a font.",
+      "license_verification": {
+        "method": "n/a (packer self-guarantee, enforced by national legal metrology authorities)",
+        "registry_url": null,
+        "machine_readable": "no"
+      },
+      "owner_contact": "n/a. No permission request needed. For guidance questions, use national metrology authorities or WELMEC (https://www.welmec.org).",
+      "variants_to_collect": [
+        "official drawing from the directive annex (vector redraw only from the official drawing, with second-person review)"
+      ],
+      "source_retrieved_at": "2026-11-30",
+      "status": "researched",
+      "citations": [
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?from=EN&uri=CELEX%3A31976L0211",
+        "https://www.welmec.org/welmec/documents/guides/6.4/Guide_6.4_2015_Guide_for_packers_and_importers_of_e-marked_prepacked_products.pdf",
+        "https://www.welmec.org/welmec/documents/guides/6.3/2024/WELMEC_Guide_6.3_2024.pdf"
+      ]
+    },
+    {
+      "symbol_id": "fsc",
+      "name": "FSC on-product label and trademarks",
+      "aliases": [
+        "FSC",
+        "Forest Stewardship Council",
+        "FSC 100%",
+        "FSC MIX",
+        "FSC RECYCLED",
+        "FSC C######"
+      ],
+      "category": "certification",
+      "owner": "Forest Stewardship Council (FSC International, Bonn). Trade marks are licensed through certification bodies (certificate holders) and FSC national offices (promotional licences).",
+      "official_source_url": "https://fsc.org/en/businesses/fsc-certifications-and-licences/promotional",
+      "legal_basis": [
+        "FSC-STD-50-001 V3-0 'Use of the FSC Trademarks by Certificate Holders' (2026 version seen on us.fsc.org; check its effective and transition dates)",
+        "FSC-GUI-50-001 V1-1 guidance for V3-0",
+        "FSC Trademark Use Guide for Promotional Licence Holders"
+      ],
+      "usage_rules": "The on-product label must show the FSC logo, the label type (100% / MIX / RECYCLED), the product type, fsc.org, and the licence code FSC C######. The licence code must appear at least once on each product or promotional item. Label artwork comes from the FSC Trademark Portal / Brand Hub, accessed through a certificate (via the certification body) or a promotional licence. Certificate holders' artwork is approved by their certification body. Non-certified retailers and brands may only use the marks promotionally, under a promotional licence from the local FSC office.",
+      "recognition_permitted": "not stated — ask owner",
+      "reproduction_permitted": "stated: licence holders only (certificate holders for on-product use, promotional licence holders for promotional use, with artwork approval). A software vendor reproducing labels for customers is not addressed — ask owner.",
+      "license_verification": {
+        "method": "registry_lookup",
+        "registry_url": "https://search.fsc.org/",
+        "machine_readable": "yes, but gated: the FSC Certification Status API (GET https://fsc-dynamics-apm.azure-api.net/api/FSCCertificateStatusSearch/{FSC-Cxxxxxx}) returns JSON with status, expiry and scope, and needs a subscription key. Keys are limited to FSC stakeholders (certificate holders, certification bodies, network partners, members, promotional licence holders). Public channels: FSC Search (beta) and the Power BI Certificate Public Dashboard, also covering promotional licence holders."
+      },
+      "owner_contact": "info@fsc.org (FSC International) or the local FSC office for promotional licensing. Developer portal: https://api.fsc.org",
+      "variants_to_collect": [
+        "FSC 100% / MIX / RECYCLED on-product labels",
+        "portrait / landscape / horizontal panels",
+        "colour (green) / black / white / single colour",
+        "logo-only and promotional panel variants",
+        "language versions of the label text"
+      ],
+      "source_retrieved_at": "2026-11-30",
+      "status": "researched",
+      "citations": [
+        "https://fsc.org/en/businesses/fsc-certifications-and-licences/promotional",
+        "https://www.us.fsc.org/sites/default/files/2026-08/FSC-STD-50-001%20V3-0%20EN%20Use%20of%20the%20FSC%28R%29%20Trademarks%20by%20Certificate%20Holders%20%284%29.pdf",
+        "https://api.fsc.org/api-service-endpoints",
+        "https://connect.fsc.org/fsc-public-certificate-search"
+      ]
+    },
+    {
+      "symbol_id": "msc",
+      "name": "MSC blue fish ecolabel",
+      "aliases": [
+        "MSC",
+        "Marine Stewardship Council",
+        "blue fish label",
+        "Certified sustainable seafood MSC",
+        "MSC-C-xxxxx"
+      ],
+      "category": "certification",
+      "owner": "Marine Stewardship Council (UK registered charity 1066806). Licensing is run by MSCI, the MSC's licensing arm.",
+      "official_source_url": "https://www.msc.org/for-business/use-the-blue-msc-label/guidelines",
+      "legal_basis": [
+        "MSC Ecolabel User Guide (13 Apr 2023) and supporting label policies (for example ASC-MSC co-labelling, 1 May 2026)",
+        "MSC Ecolabel Licence Agreement"
+      ],
+      "usage_rules": "The product must be covered by Chain of Custody certification, registered and approved by MSCI under a licence, and the artwork approved before printing. The label has six inseparable elements. Every labelled product must carry the CoC code MSC-C-xxxxx and an approved MSC claim (claim wording is being revised to align with new EU law). The label goes on the front of pack. MSC blue Pantone 286 / #005DAA; solid monotone only in exceptional cases. Minimum 10 x 26.1 mm (horizontal) or 14 x 18.8 mm (vertical), with set clear space. Use only the supplied files: do not recreate, recolour or remove the TM or the keyline.",
+      "recognition_permitted": "not stated — ask owner",
+      "reproduction_permitted": "stated: licence holders only, using the supplied logo files with prior MSC/MSCI approval ('Do not ... attempt to create the MSC label yourself').",
+      "license_verification": {
+        "method": "registry_lookup",
+        "registry_url": "https://www.msc.org/for-business/msc-data-validation-api",
+        "machine_readable": "yes: the MSC Data Validation API checks fishery + species, CoC company + species, and products by barcode or MSC logo licence code. Needs a licence agreement (or an annex to an existing ELA); £200 a year for non-licensees with unlimited calls. Public manual sites: Track a Fishery (fisheries.msc.org) and Find a Supplier. ASC is not covered."
+      },
+      "owner_contact": "ecolabel@msc.org (artwork and licensing, per the MSC Ecolabel User Guide), or the regional MSC outreach team for the Data Validation API",
+      "variants_to_collect": [
+        "vertical (portrait) label",
+        "horizontal (landscape) label",
+        "blue-TM and white-TM versions",
+        "solid monotone",
+        "MSC oval (menus and lists), including black and white and inverted",
+        "claim translations"
+      ],
+      "source_retrieved_at": "2026-11-30",
+      "status": "researched",
+      "citations": [
+        "https://www.msc.org/for-business/use-the-blue-msc-label/guidelines",
+        "https://www.msc.org/docs/default-source/default-document-library/for-business/use-the-msc-label/msc-ecolabel-user-guide.pdf",
+        "https://www.msc.org/for-business/msc-data-validation-api"
+      ]
+    },
+    {
+      "symbol_id": "fairtrade",
+      "name": "FAIRTRADE Mark (and FSI Mark)",
+      "aliases": [
+        "Fairtrade",
+        "FAIRTRADE Mark",
+        "Fairtrade Sourced Ingredient",
+        "FSI",
+        "Max Havelaar",
+        "FLO ID"
+      ],
+      "category": "certification",
+      "owner": "Fairtrade International (Bonn). It owns the FAIRTRADE certification marks and sublicenses them to National Fairtrade Organizations (NFOs). Certification is done by FLOCERT.",
+      "official_source_url": "https://www.fairtrade.net/en/for-business/how-to-get-involved/licensee-resources/mark-use-guidelines-.html",
+      "legal_basis": [
+        "FAIRTRADE Mark Guidelines (© Fairtrade International 2026)",
+        "FSI Mark Guidelines",
+        "licence contract with Fairtrade International or an NFO"
+      ],
+      "usage_rules": "Only for products whose company has signed a licence contract with Fairtrade International or an NFO and whose products are approved. Every on-pack or promotional use needs prior written approval, in most markets through the 'Connect' system. Variants: the FAIRTRADE Mark (single ingredient, physically traceable), the Mark with arrow (multi-ingredient or mass balance), and the FSI Mark (one sourced ingredient), plus cotton, gold and textile marks. The Mark must always carry the matching on-pack claim. Colours Sky Blue Pantone 306 and Leaf Green; black and white when colour is restricted or brand colours clash. Minimum width guide is about 7 mm for print (pack-size matrix in the guidelines). FLO ID or NFO reference is compulsory in some markets.",
+      "recognition_permitted": "not stated — ask owner",
+      "reproduction_permitted": "stated: licensees only, with prior written approval of each artwork.",
+      "license_verification": {
+        "method": "registry_lookup (FLO ID) + licence or approval evidence from the customer",
+        "registry_url": "https://www.flocert.net/fairtrade-customer-search/",
+        "machine_readable": "no public API found. The FLOCERT Fairtrade Customer Search is public but not complete (the full list is on the Intact Platform, for customers only). Fairtrade Finder (fairtrade.net) also takes FLO IDs. Product licensing and approval status sits with the NFO or FI and is not public."
+      },
+      "owner_contact": "license@fairtrade.net (Fairtrade International, for countries without an NFO, per the Mark Guidelines), or the inquiry form linked on the Mark Use Guidelines page. For Sweden: Fairtrade Sverige (NFO), contact to confirm.",
+      "variants_to_collect": [
+        "FAIRTRADE Mark colour (CMYK/PMS)",
+        "black and white",
+        "black only / white only",
+        "Mark with arrow",
+        "FSI Mark (with ingredient tab: cocoa, sugar and so on)",
+        "Max Havelaar strapline versions",
+        "international / language versions + claim translations"
+      ],
+      "source_retrieved_at": "2026-11-30",
+      "status": "researched",
+      "citations": [
+        "https://www.fairtrade.net/en/for-business/how-to-get-involved/licensee-resources/mark-use-guidelines-.html",
+        "https://www.fairtrade.net/content/dam/fairtrade/fairtrade-international/fairtrade-marks/FM-Guidelines-current_FINAL.pdf",
+        "https://www.flocert.net/fairtrade-customer-search/"
+      ]
+    },
+    {
+      "symbol_id": "rainforest-alliance",
+      "name": "Rainforest Alliance certification seal",
+      "aliases": [
+        "Rainforest Alliance",
+        "RA seal",
+        "green frog seal",
+        "Rainforest Alliance Certified",
+        "UTZ (legacy)"
+      ],
+      "category": "certification",
+      "owner": "Rainforest Alliance (merged with UTZ in 2018).",
+      "official_source_url": "https://www.rainforest-alliance.org/business/marketing-sustainability/using-our-logo-and-seal/",
+      "legal_basis": [
+        "Rainforest Alliance Labeling and Claims Policy v1.2 (A-20-SRCL-B-SC, binding from 14 Oct 2026)",
+        "Rainforest Alliance Seal Graphic Guidelines",
+        "License Agreement 2020"
+      ],
+      "usage_rules": "Requires a valid License Agreement 2020 (own or as sublicensee) and approval of every public use through the Claims Platform before use. Approvals are valid for 2 years. Single-ingredient products: at least 90% certified content (segregated or identity preserved), or mass balance rules. Multi-ingredient products: the certified crop must be named under the seal. Herbs and spices have lower thresholds that are being phased up. The seal must not be confused with a brand. Third-party design agencies may submit approvals on behalf of an organisation. The legacy frog seal and the UTZ label are being phased out.",
+      "recognition_permitted": "not stated — ask owner",
+      "reproduction_permitted": "stated: licensees only, with Claims Platform approval. Agencies may request on behalf of a licensee. Journalists and academics ask communications@ra.org. Software-tool reproduction is not addressed — ask owner.",
+      "license_verification": {
+        "method": "registry_lookup + approval evidence from the customer",
+        "registry_url": "https://knowledge.rainforest-alliance.org/docs/list-of-certificate-holders",
+        "machine_readable": "no public API found. The List of Certificate Holders is a public interactive (Power BI) database of farms, groups and supply-chain certificates. There is a separate EUDR-aligned list. Claims Platform approvals are not public."
+      },
+      "owner_contact": "communications@ra.org (third-party trademark use); customersuccess@ra.org (Claims Platform)",
+      "variants_to_collect": [
+        "certification seal (Sustainable Agriculture)",
+        "Regenerative Agriculture seal",
+        "QR-code seal variant",
+        "seal with crop name / percentage",
+        "colour / one-colour / reversed per the graphic guidelines",
+        "legacy frog seal and UTZ label (recognition only, with effective_to)"
+      ],
+      "source_retrieved_at": "2026-11-30",
+      "status": "researched",
+      "citations": [
+        "https://www.rainforest-alliance.org/business/marketing-sustainability/using-our-logo-and-seal/",
+        "https://knowledge.rainforest-alliance.org/docs/labeling-and-claims-policy-v1-2",
+        "https://knowledge.rainforest-alliance.org/docs/list-of-certificate-holders"
+      ]
+    },
+    {
+      "symbol_id": "green-dot",
+      "name": "The Green Dot (Der Grüne Punkt)",
+      "aliases": [
+        "Green Dot",
+        "Der Grüne Punkt",
+        "Point Vert",
+        "Punto Verde",
+        "Grønt Punkt"
+      ],
+      "category": "packaging",
+      "owner": "Der Grüne Punkt – Duales System Deutschland GmbH (DSD) owns the trademark worldwide. PRO Europe s.r.l. (Brussels) is the general licensor for Europe except Germany. National Green Dot schemes sign the trademark contracts.",
+      "official_source_url": "https://www.pro-e.org/the-green-dot-trademark",
+      "legal_basis": [
+        "Trademark law (DSD registrations in about 170 countries)",
+        "PPWR Regulation (EU) 2025/40 (CELEX 32025R0040) Art. 12(9): by 12 Feb 2027, packaging in an EPR scheme may be identified only by a symbol in a QR code or other standardised, open digital marking",
+        "Art. 12(8): no labels that mislead or confuse about harmonised sorting information"
+      ],
+      "usage_rules": "A financing symbol for EPR, not an environmental or recyclability claim. Use only under an effective trademark contract with the national Green Dot organisation of each country where the pack is sold, with a separate contract per country. A royalty-free worldwide licence exists for countries without a scheme. Strict artwork guidelines apply. Under PPWR Art. 12(9), from 12 Feb 2027 EPR identification is to be by QR or digital marking only, which is widely read as ending the stand-alone printed Green Dot. Confirm the interpretation with PRO Europe and the Commission FAQ.",
+      "recognition_permitted": "not stated — ask owner",
+      "reproduction_permitted": "stated: only on the basis of an effective trademark contract ('may in principle only be used on the basis of an effective contract').",
+      "license_verification": {
+        "method": "PRO membership / trademark contract evidence from the customer",
+        "registry_url": "https://www.pro-e.org/about-us/who-we-are",
+        "machine_readable": "no public registry found (PRO Europe lists member organisations only)"
+      },
+      "owner_contact": "PRO Europe s.r.l., Avenue de Cortenbergh 71, 1000 Brussels (no public email found on pro-e.org; use the member list / national scheme). For Germany: DSD.",
+      "variants_to_collect": [
+        "standard two-colour Green Dot",
+        "monochrome / negative",
+        "QR-embedded EPR symbol, once PRO Europe publishes its PPWR-compliant version"
+      ],
+      "source_retrieved_at": "2026-11-30",
+      "status": "researched",
+      "citations": [
+        "https://www.pro-e.org/the-green-dot-trademark",
+        "https://www.pro-e.org/about-us/contact",
+        "https://eur-lex.europa.eu/eli/reg/2025/40/oj/eng"
+      ]
+    },
+    {
+      "symbol_id": "resin-identification-codes",
+      "name": "Packaging material identification codes (plastic resin codes 1–7 and EU 97/129 codes)",
+      "aliases": [
+        "RIC",
+        "resin code",
+        "PET 1",
+        "HDPE 2",
+        "PVC 3",
+        "LDPE 4",
+        "PP 5",
+        "PS 6",
+        "PAP 20",
+        "ALU 41",
+        "GL 70",
+        "C/PAP 81"
+      ],
+      "category": "packaging",
+      "owner": "No trademark owner. The EU system is set by Commission Decision 97/129/EC. The US-origin Resin Identification Code is the ASTM International standard D7611/D7611M (copyrighted standard; based on the 1988 SPI system). Material abbreviations come from ISO 1043-1.",
+      "official_source_url": "https://eur-lex.europa.eu/eli/dec/1997/129/oj/eng",
+      "legal_basis": [
+        "Commission Decision 97/129/EC (CELEX 31997D0129), Annexes I–VII (numbers and abbreviations: plastics 1–19, paper 20–39, metals 40–49, wood 50–59, textiles 60–69, glass 70–79, composites 80–99), voluntary unless made binding",
+        "ASTM D7611/D7611M-21 (solid equilateral triangle; codes are not 'recycle codes', and 'recyclable' must not be placed near the code)",
+        "PPWR 2025/40 Art. 12: harmonised material-composition label from 12 Aug 2028 or 24 months after the implementing act, whichever is later"
+      ],
+      "usage_rules": "Identifies material only, not recyclability. In the EU: number and/or abbreviation per Decision 97/129/EC (voluntary use). ASTM D7611 prescribes a solid triangle rather than chasing arrows for new tooling. Will be overlaid or replaced by the PPWR harmonised label once that applies.",
+      "recognition_permitted": "n/a: no owner, and no permission regime was found",
+      "reproduction_permitted": "not stated by an owner. No licence regime was found for the codes themselves. The ASTM figure is in a copyrighted paid standard (US$81), so draw from the official EU Decision annex and the ASTM spec under licence. Treat as free to apply.",
+      "license_verification": {
+        "method": "n/a",
+        "registry_url": null,
+        "machine_readable": "n/a"
+      },
+      "owner_contact": "n/a (optional: ASTM International for the D7611 figure, https://www.astm.org)",
+      "variants_to_collect": [
+        "EU 97/129 number + abbreviation sets",
+        "ASTM D7611 triangle codes 1–7",
+        "legacy SPI chasing-arrows versions (recognition only)"
+      ],
+      "source_retrieved_at": "2026-11-30",
+      "status": "researched",
+      "citations": [
+        "https://eur-lex.europa.eu/eli/dec/1997/129/oj/eng",
+        "https://www.astm.org/d7611_d7611m-21.html",
+        "https://eur-lex.europa.eu/eli/reg/2025/40/oj/eng"
+      ]
+    },
+    {
+      "symbol_id": "triman-info-tri",
+      "name": "Triman + Info-tri (France)",
+      "aliases": [
+        "Triman",
+        "Info-tri",
+        "signalétique Triman",
+        "consignes de tri"
+      ],
+      "category": "packaging",
+      "owner": "French State (Ministère de la Transition écologique; Triman signage defined in regulation, guide by ADEME). Info-tri for household packaging is run by the approved PROs (éco-organismes) Citeo and Adelphe.",
+      "official_source_url": "https://www.citeo.com/telecharger-info-tri-et-fichiers-graphiques/",
+      "legal_basis": [
+        "Code de l'environnement Art. L.541-9-3 (Triman + sorting information mandatory)",
+        "Art. R.541-12-17 to R.541-12-22 (format and placement; R.541-12-21: Triman and Info-tri must be placed together, with small-pack derogations below 20 cm² and 10 cm²)",
+        "Ministry FAQ 'signalétique TRIMAN et l'information précisant les modalités de tri' (4 Jul 2023)",
+        "PPWR 2025/40 Art. 12 (harmonised EU label will supersede national sorting labels once applicable)"
+      ],
+      "usage_rules": "Mandatory in France for household packaging (and other EPR products): Triman next to Info-tri on the packaging or a sticker (glass beverage packaging is an exception). If the largest face is 10–20 cm², Triman alone (Info-tri may go digital). Below 10 cm², both may go digital (doubled for cylindrical packs). Citeo: the producer must join an approved éco-organisme before using Info-tri. Triman minimum size 10 mm (standard) or 6 mm (compact), black on a colour Info-tri, and unmodified.",
+      "recognition_permitted": "not stated — ask owner",
+      "reproduction_permitted": "stated: Info-tri files are for producers who are members of an approved éco-organisme ('Cette adhésion doit être réalisée avant d'utiliser l'Info-tri'). Triman is a regulatory sign required by law, with no licence stated. Software reproduction is not addressed — ask.",
+      "license_verification": {
+        "method": "PRO membership (Citeo/Adelphe) evidence from the customer",
+        "registry_url": null,
+        "machine_readable": "no public registry found"
+      },
+      "owner_contact": "Citeo contact form https://www.citeo.com/contacts/ (Info-tri); Ministry contact form https://www.ecologie.gouv.fr/contact (Triman)",
+      "variants_to_collect": [
+        "Triman standard and compact",
+        "Info-tri banner families by material or instruction (colour and monochrome)",
+        "the 2023 simplified Info-tri guide (FR/EN)",
+        "pre-2022 Triman/Info-tri versions (recognition only)"
+      ],
+      "source_retrieved_at": "2026-11-30",
+      "status": "researched",
+      "citations": [
+        "https://www.ecologie.gouv.fr/sites/default/files/documents/FAQ%20Triman%20et%20frises.pdf",
+        "https://www.citeo.com/telecharger-info-tri-et-fichiers-graphiques/",
+        "https://bo.citeo.com/sites/default/files/2023-11/2023_CITEO_Guide%20info-tri%20simpli%C3%A9_OCT2023_EN_0.pdf"
+      ]
+    },
+    {
+      "symbol_id": "nutri-score",
+      "name": "Nutri-Score",
+      "aliases": [
+        "Nutri-Score",
+        "Nutriscore",
+        "5-Colour Nutrition Label"
+      ],
+      "category": "nutrition",
+      "owner": "Santé publique France (French public health agency), owner of the collective trademarks. National 'Regulators' hold exclusive territorial rights: BE FPS Health, CH FSVO, DE (RAL), LU ALVA, NL, FR = SpF. An international Steering Committee of participating countries governs the scheme.",
+      "official_source_url": "https://www.santepubliquefrance.fr/nutrition-et-activite-physique/nutri-score",
+      "legal_basis": [
+        "Santé publique France, 'Conditions of Use of the trademark Nutri-Score', version 17 March 2025 (Exhibit 1 Specifications/algorithm, Exhibit 2 Logo Guidelines, Exhibits 3–8 country terms, Exhibit 9 rights and regulators)",
+        "Voluntary FOP scheme under Reg. (EU) 1169/2011 Art. 35"
+      ],
+      "usage_rules": "Operators (manufacturers or distributors) must register to get the right of use, with the national Regulator or through the SpF international procedure. The Classifying Logo (A–E) must be computed with the Original or Updated Algorithm (updated algorithm in force in France from 16 Mar 2025, with transition rules). The Neutral Logo is for generic communication only. Follow the Logo Guidelines and graphic charter. Software and application editors may use the trademark 'to assist Operators or to inform the public' after an exceptional-use request by email to the competent Regulator (CoU Art. 4.1).",
+      "recognition_permitted": "not stated — ask owner (the software-editor clause covers use to assist operators, so ask specifically)",
+      "reproduction_permitted": "stated: registered operators only on products. Software and application editors have a right of use to assist operators, after an exceptional-use request email to the competent Regulator (CoU Art. 4.1).",
+      "license_verification": {
+        "method": "registration (operator registered with a Regulator or SpF)",
+        "registry_url": "https://www.santepubliquefrance.fr/sites/default/files/rdd/document/Entreprises-et-marques-engagees-en-faveur-de-nutri-score-France-20260224_0.pdf",
+        "machine_readable": "no: SpF publishes a PDF list of committed companies and brands (France). No API found. Score correctness can be recomputed from the published algorithm."
+      },
+      "owner_contact": "nutriscore@santepubliquefrance.fr (SpF, international procedure). Others: BE nutri-score@health.fgov.be, CH nutri-score@blv.admin.ch, DE nutri-score@ral.de, LU nutriscore@alva.etat.lu",
+      "variants_to_collect": [
+        "Classifying Logo A, B, C, D, E ('logos packaging')",
+        "Neutral Logo ('logo communication')",
+        "print (AI/PDF) and digital (JPG/PNG) toolbox files from the charte graphique",
+        "transition-period logo / algorithm-version metadata",
+        "country-specific language versions if any"
+      ],
+      "source_retrieved_at": "2026-11-30",
+      "status": "researched",
+      "citations": [
+        "https://www.santepubliquefrance.fr/sites/default/files/rdd/document/march2025CoU_EN.pdf",
+        "https://www.santepubliquefrance.fr/sites/default/files/rdd/document/SPF-CharteNutriscore-FR-mars_2024.pdf",
+        "https://demarche.numerique.gouv.fr/commencer/ns_international_registration_procedure",
+        "https://www.santepubliquefrance.fr/sites/default/files/rdd/document/Entreprises-et-marques-engagees-en-faveur-de-nutri-score-France-20260224_0.pdf"
+      ]
+    },
+    {
+      "symbol_id": "vegan-society-trademark",
+      "name": "The Vegan Society Vegan Trademark (sunflower)",
+      "aliases": [
+        "Vegan Trademark",
+        "Vegan Society",
+        "sunflower logo",
+        "Registered with The Vegan Society"
+      ],
+      "category": "certification",
+      "owner": "The Vegan Society (UK registered charity)",
+      "official_source_url": "https://www.vegansociety.com/about-us/further-information/brand-guidelines",
+      "legal_basis": [
+        "The Vegan Trademark Usage Guidelines",
+        "Vegan Trademark Standards",
+        "Trademark Misuse Policy 2026",
+        "per-product Licence Agreement"
+      ],
+      "usage_rules": "Only for products registered with The Vegan Society under a current licence, not while an application is pending or after expiry. The charity logo is never usable by others. One solid colour, any colour. Minimum width 12 mm (print) or 70 px (online), with an exclusion zone. Do not fill, distort, add effects, use multiple colours, or put it in your own logo. Use ® in the listed registered territories (including the EU, UK, CH, US, JP, KR) and ™ elsewhere. Wording: 'registered with / verified by / certified by', not 'approved' or 'endorsed'.",
+      "recognition_permitted": "not stated — ask owner",
+      "reproduction_permitted": "stated: only in connection with products registered with The Vegan Society ('our trademark symbol can only be used in connection with products registered with The Vegan Society').",
+      "license_verification": {
+        "method": "registry_lookup (product / holder search)",
+        "registry_url": "https://www.vegansociety.com/resources/lifestyle/shopping/trademark-search",
+        "machine_readable": "no API found: a public web search of more than 70,000 trademarked products and trademark holders"
+      },
+      "owner_contact": "trademark@vegansociety.com (Vegan Trademark enquiries); TM-Marketing@vegansociety.com (marketing, per the usage guidelines)",
+      "variants_to_collect": [
+        "sunflower mark with ®",
+        "sunflower mark with ™",
+        "solid-colour versions (brand palette green #008275 and others)",
+        "with holding device"
+      ],
+      "source_retrieved_at": "2026-11-30",
+      "status": "researched",
+      "citations": [
+        "https://www.vegansociety.com/about-us/further-information/brand-guidelines",
+        "https://www.vegansociety.com/sites/default/files/uploads/downloads/The_Vegan_Trademark_Usage_Guidelines.pdf",
+        "https://www.vegansociety.com/resources/lifestyle/shopping/trademark-search"
+      ]
+    },
+    {
+      "symbol_id": "v-label",
+      "name": "V-Label (vegan / vegetarian)",
+      "aliases": [
+        "V-Label",
+        "V-Label vegan",
+        "V-Label vegetarian",
+        "V with leaf"
+      ],
+      "category": "certification",
+      "owner": "V-Label GmbH (Winterthur, CH) and V Label Italia srl, joint owners of the trademark rights. Labels are issued by local licensors (for example ProVeg Deutschland).",
+      "official_source_url": "https://www.v-label.com/wp-content/uploads/2024/11/int-v-label-style-guide-v0401-en.pdf",
+      "legal_basis": [
+        "V-Label Style Guide 2026 v04.01",
+        "V-Label manual for licensees",
+        "licence agreement + licence certificate"
+      ],
+      "usage_rules": "Only products checked and approved by a V-Label licensor, with a valid licence certificate. The packaging layout must be approved before print. Use the correct category label (vegan or vegetarian). Graphic files are supplied by the local licensor after the licence is granted. Colours Sea Green Pantone 356C and Canary yellow. Monochrome is allowed with restrictions, and inversion is not allowed. Minimum label size 14 mm, with a 1/4-width exclusion zone. Category text in the local language, or local language plus English. The 'V with leaf' must not be used outside the label.",
+      "recognition_permitted": "not stated — ask owner",
+      "reproduction_permitted": "stated: licensees only, using licensor-supplied files and approved layouts. Third-party (NGO, private or press) use of the 'V with leaf' is on request to the local licensor.",
+      "license_verification": {
+        "method": "licence certificate (customer upload) + manual check with the licensor",
+        "registry_url": "https://www.v-label.com/general-information/licensed-products/",
+        "machine_readable": "no: only a selected list of licensed products is public. Licence certificates carry licence numbers but there is no public lookup."
+      },
+      "owner_contact": "info@v-label.com (V-Label GmbH, Niederfeldstrasse 92, 8408 Winterthur)",
+      "variants_to_collect": [
+        "Vegan Label",
+        "Vegetarian Label",
+        "coloured / monochrome",
+        "with border / without border",
+        "international language versions (from licensors)",
+        "logo-only (not for product use, recognition only)"
+      ],
+      "source_retrieved_at": "2026-11-30",
+      "status": "researched",
+      "citations": [
+        "https://www.v-label.com/wp-content/uploads/2024/11/int-v-label-style-guide-v0401-en.pdf",
+        "https://www.v-label.com/de/news-de/geschichte-und-transparenz-des-v-labels/",
+        "https://www.v-label.com/general-information/licensed-products/"
+      ]
+    }
+  ]
+}

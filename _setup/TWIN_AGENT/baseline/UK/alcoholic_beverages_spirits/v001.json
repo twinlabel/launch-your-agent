@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline for UK x alcoholic_beverages_spirits (revision round of run 2026-10-14): 1 verified record(s).",
+ "records": [
+  {
+   "record_id": "UK-alcoholic_beverages_spirits-retained-fic-alcohol-labelling",
+   "market": "UK",
+   "tier": 1,
+   "product_category": "alcoholic_beverages_spirits",
+   "product_subcategory": "beverages >1.2% ABV sold in Great Britain (wine, beer, spirits)",
+   "requirement": "In Great Britain, assimilated Regulation 1169/2011 Art. 16(4) still exempts beverages over 1.2% ABV from the mandatory ingredient list and nutrition declaration; all other mandatory particulars (name, allergens, ABV, net quantity, FBO name and UK address, etc.) must be on the label. GB has not adopted the EU wine e-label rules of Reg. (EU) 2021/2117 (EU wine rules continue to apply in Northern Ireland under the Windsor Framework). In-scope single-use drinks containers in England/NI will need DRS scheme labelling from 2027-10-01 (see UK DRS record).",
+   "regulation": "Assimilated Regulation (EU) No 1169/2011 as it applies in GB, Art. 16(4); Food Information Regulations 2014",
+   "authority": "Food Standards Agency (FSA) / local authority trading standards; Defra (DRS)",
+   "authority_type": "national",
+   "physical_label_impact": "Allergens, ABV and other compulsory particulars physical; GB-specific FBO address; separate NI/EU wine labels where EU e-label rules are used.",
+   "digital_label_impact": "No GB legal basis for moving mandatory particulars to a QR/e-label; voluntary digital ingredient/nutrition pages only.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "EU-style wine e-labels (energy 'E' + QR) do not by themselves meet GB rules — keep GB mandatory particulars printed.",
+   "fields_symbols_languages": "English; allergen emphasis; ABV",
+   "exceptions": "NI follows EU rules under the Windsor Framework.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force (assimilated text on legislation.gov.uk); no upcoming deadline; original application date not restated here.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://www.legislation.gov.uk/eur/2011/1169/article/16",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "verification": {
+    "method": "curl HTTP 200 + text grep",
+    "note": "Assimilated Art. 16(4) text confirmed ('shall not be mandatory for beverages containing more than 1,2 %'); statement that GB has not adopted the EU wine e-label regime is an inference from the assimilated text — requires verification against GB wine regulations"
+   }
+  }
+ ]
+}

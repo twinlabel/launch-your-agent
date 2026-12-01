@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"detected_at\": \"2026-10-14\",\n \"market\": \"US\",\n \"product_category\": \"cosmetics_personal_care\",\n \"record_id\": \"US-cosmetics_personal_care-mocra-adverse-event-contact\",\n \"change_type\": \"new_evidence\",\n \"material\": false,\n \"before\": \"Nonev001 records: US-cosmetics_personal_care-fda-ingredient-labeling\",\n \"after\": \"v002: Added three MoCRA records (FD&C Act \u00a7 609 / 21 U.S.C. 364e): adverse-event contact on label incl. electronic contact/website (in force 2024-12-29), professional-use labelling statement, and fragrance-allergen disclosure rule (NPRM not yet published; Unified Agenda shows NPRM 11/2026). Existing 21 CFR 701.3 record text updated to point to the MoCRA records (no change in obligation). New/revised record_ids: US-cosmetics_personal_care-mocra-adverse-event-contact, US-cosmetics_personal_care-mocra-professional-use-label, US-cosmetics_personal_care-mocra-fragrance-allergen-rule.\",\n \"source_url\": \"https://www.govinfo.gov/content/pkg/USCODE-2024-title21/html/USCODE-2024-title21-chap9-subchapVI-sec364e.htm\",\n \"confidence\": \"medium\",\n \"materiality_note\": \"Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions).\"\n}",
+  "content_sha256": "6331b82b332c03d9067015c8c1267a1439596e5aa428f34073ed6821ea5a8800",
+  "content_size_bytes": 1288,
+  "created_at": "2026-10-14T14:52:43.591606Z",
+  "created_by": {
+    "session_id": "sesn_01AGtPpkhqKqdVFXqUHHLFye",
+    "type": "session_actor"
+  },
+  "id": "memver_017vomrbmmtJ1HPVs3vg965S",
+  "memory_id": "mem_016pMAW4Zqu1f8ZoHcmsfxue",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/changelog/2026-10-14-018-US-cosmetics_personal_care.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

@@ -1,0 +1,13 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "DE",
+ "product_category": "cosmetics_personal_care",
+ "record_id": "DE-cosmetics_personal_care-kosmetikv-german",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": "v002 records: DE-cosmetics_personal_care-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)",
+ "after": "v003: Replaced the placeholder (v002) with verified record DE-cosmetics_personal_care-kosmetikv-german (Kosmetik-Verordnung § 4 German-language particulars; § 5 non-prepacked products) — BVL page verified; statute site unreachable. New/revised record_ids: DE-cosmetics_personal_care-kosmetikv-german.",
+ "source_url": "https://www.bvl.bund.de/DE/Arbeitsbereiche/03_Verbraucherprodukte/03_AntragstellerUnternehmen/08_Rechtsvorschriften/01_Kosmetik/bgs_kosmetik_gesetzliche_grundlagen_node.html",
+ "confidence": "high",
+ "materiality_note": "Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions)."
+}

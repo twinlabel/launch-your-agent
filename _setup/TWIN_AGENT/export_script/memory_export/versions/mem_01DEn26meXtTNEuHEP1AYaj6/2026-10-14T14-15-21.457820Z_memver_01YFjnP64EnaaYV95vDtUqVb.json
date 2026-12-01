@@ -1,0 +1,17 @@
+{
+  "content": "{\n  \"version\": 2,\n  \"written_at\": \"2026-10-14\",\n  \"supersedes\": \"v001\",\n  \"change_summary\": \"Replaced the 'no national deviation verified' placeholder with verified record NL-cross_category-statiegeld-logo (ILT page: statiegeld on plastic bottles and (since 2023-04-01) cans; ILT checks the logo).\",\n  \"records\": [\n    {\n      \"record_id\": \"NL-cross_category-statiegeld-logo\",\n      \"market\": \"NL\",\n      \"tier\": 1,\n      \"product_category\": \"cross_category\",\n      \"product_subcategory\": \"plastic bottles (water, soft drinks) and drinks cans in the Dutch deposit system\",\n      \"requirement\": \"Dutch statutory deposit applies to plastic bottles for water and soft drinks and (since 1 April 2023) to drinks cans; deposit-bearing containers placed on the Dutch market must carry the Dutch statiegeld logo/marking. ILT supervises that the logo is on the bottles and cans.\",\n      \"regulation\": \"Besluit beheer verpakkingen 2014 and Regeling beheer verpakkingen (statiegeld)\",\n      \"authority\": \"Inspectie Leefomgeving en Transport (ILT); Ministerie van Infrastructuur en Waterstaat\",\n      \"authority_type\": \"national\",\n      \"physical_label_impact\": \"Dutch statiegeld logo printed (or stickered) on each in-scope bottle/can \u2014 NL-specific artwork.\",\n      \"digital_label_impact\": \"Not satisfiable digitally.\",\n      \"digital_presentation\": \"not_addressed\",\n      \"digital_insufficient\": true,\n      \"physical_change_required_note\": \"Physical logo required on in-scope containers sold in NL.\",\n      \"fields_symbols_languages\": \"Statiegeld logo / 'Statiegeld' marking\",\n      \"exceptions\": \"Scope limited to plastic water/soft-drink bottles and drinks cans; other containers (e.g. juice in PET) not statutorily covered \u2014 verify per product.\",\n      \"status\": \"in_force\",\n      \"deadline_class\": \"confirmed\",\n      \"effective_or_deadline_date\": \"2023-04-01\",\n      \"enforcement_date\": null,\n      \"date_not_confirmed\": false,\n      \"null_reasons\": {\n        \"enforcement_date\": \"No separate enforcement date published by the source; enforcement follows the application/effective date.\",\n        \"publication_date\": \"The source page does not display a publication or last-updated date that could be confirmed.\"\n      },\n      \"source_url\": \"https://www.ilent.nl/onderwerpen/statiegeld-op-plastic-flesjes-en-blikjes\",\n      \"source_type\": \"regulator_guidance\",\n      \"source_status\": \"verified\",\n      \"publication_date\": null,\n      \"last_verified_date\": \"2026-10-14\",\n      \"confidence\": \"high\",\n      \"verification\": {\n        \"method\": \"curl HTTP 200 + text grep\",\n        \"note\": \"ILT: statiegeld regulated in Besluit beheer verpakkingen; cans from 1 April 2023; ILT checks the statiegeldlogo on bottles and cans\"\n      }\n    }\n  ]\n}",
+  "content_sha256": "bd3a70c7ad6ad297b860556c7fe6131699a45e0ffc5e93aa19587e8af3d33501",
+  "content_size_bytes": 2737,
+  "created_at": "2026-10-14T14:15:21.457820Z",
+  "created_by": {
+    "session_id": "sesn_01HK8FjABfW2afEjpqXnxm6j",
+    "type": "session_actor"
+  },
+  "id": "memver_01YFjnP64EnaaYV95vDtUqVb",
+  "memory_id": "mem_01DEn26meXtTNEuHEP1AYaj6",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/baseline/NL/cross_category/v002.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

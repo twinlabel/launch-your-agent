@@ -1,0 +1,13 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "NL",
+ "product_category": "electronics",
+ "record_id": "NL-electronics-regeling-aeea-marking",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": "v002 records: NL-electronics-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)",
+ "after": "v003: Replaced the placeholder (v002) with verified record NL-electronics-regeling-aeea-marking (Regeling AEEA arts. 15-17: crossed bin, post-2005 placement statement, battery-removal information in instructions — art. 17 lapses 2027-02-19). New/revised record_ids: NL-electronics-regeling-aeea-marking.",
+ "source_url": "https://wetten.overheid.nl/BWBR0034782/",
+ "confidence": "high",
+ "materiality_note": "Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions)."
+}

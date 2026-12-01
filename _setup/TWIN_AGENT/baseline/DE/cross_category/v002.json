@@ -1,0 +1,57 @@
+{
+ "version": 2,
+ "written_at": "2026-10-14",
+ "supersedes": "v001",
+ "change_summary": "Watch run 2026-10-14: added Commission guidance C/2026/3084 interpretation (PPWR Art. 12 full harmonisation) to DE-cross_category-verpackdg-ppwr-implementation; national requirement itself unchanged. Other records unchanged.",
+ "records": [
+  {
+   "record_id": "DE-cross_category-verpackdg-ppwr-implementation",
+   "market": "DE",
+   "tier": 1,
+   "product_category": "cross_category",
+   "product_subcategory": "all packaging placed on the German market",
+   "requirement": "The Verpackungsrecht-Durchführungsgesetz (VerpackDG, BGBl. 2026 I Nr. 207) replaced the VerpackG on 12 August 2026 to implement PPWR: LUCID registration before first making packaging available, system participation (dual systems) for household-type packaging, data reporting. Material identification codes are voluntary, but if used only the numbers/abbreviations of Annex 2 may be used (§ 4). No separate national consumer sorting label is required.",
+   "regulation": "Verpackungsrecht-Durchführungsgesetz (VerpackDG) of 13 July 2026, §§ 4, 6, 7; Regulation (EU) 2025/40",
+   "authority": "Bundesministerium für Umwelt (BMUKN) / Zentrale Stelle Verpackungsregister (ZSVR) / Länder enforcement",
+   "authority_type": "national",
+   "physical_label_impact": "Optional material codes must follow Annex 2; PPWR identification/manufacturer details apply; no German sorting pictogram mandated.",
+   "digital_label_impact": "PPWR rules on QR/data carriers apply; LUCID registration number not required on pack.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "If printing material codes, use Annex 2 codes only.",
+   "fields_symbols_languages": "Annex 2 material numbers/abbreviations (voluntary)",
+   "exceptions": "Commission guidance C/2026/3084 (OJ C 10.6.2026, section 13) states that PPWR Art. 12 labelling is fully harmonised: national rules adding sorting instructions are not allowed, national labels may not be kept next to the EU harmonised label after the Art. 12(1) date (later of 2028-08-12 or 24 months after the implementing act), and national measures should be repealed or adapted before then. This is a non-binding Commission interpretation; the national rule below remains in force until amended or repealed — keep complying (conservative). Guidance: Decision 97/129/EC abbreviations 'will be no longer allowed after 12 August 2028' — voluntary VerpackDG Annex 2 material codes should be phased out of artwork by then unless the harmonised label rules provide otherwise (requires verification).",
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2026-08-12",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://www.gesetze-im-internet.de/verpackdg/VerpackDG.pdf",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": "2026-07-17",
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + pdftotext",
+    "note": "§ 4 and § 46 text confirmed; BGBl. publication 17 July 2026 (recht.bund.de PDF also HTTP 200)"
+   },
+   "supporting_sources": [
+    {
+     "url": "https://eur-lex.europa.eu/eli/C/2026/3084/oj/eng",
+     "full_text_url": "https://publications.europa.eu/resource/celex/52026XC03084",
+     "title": "Commission Notice – Guidance document for Regulation (EU) 2025/40 (C/2026/3084), OJ C 10.6.2026",
+     "source_type": "regulator_guidance",
+     "publication_date": "2026-06-10",
+     "source_status": "verified",
+     "verified": "2026-10-14",
+     "note": "Non-binding Commission interpretation; binding interpretation only by the CJEU."
+    }
+   ],
+   "change_note": "2026-10-14 watch run: Commission PPWR guidance on full harmonisation of packaging labels added; national obligation unchanged."
+  }
+ ]
+}

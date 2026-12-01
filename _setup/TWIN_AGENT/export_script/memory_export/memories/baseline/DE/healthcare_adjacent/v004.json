@@ -1,0 +1,45 @@
+{
+ "version": 4,
+ "written_at": "2026-10-14",
+ "supersedes": "v003",
+ "change_summary": "Re-sourced DE-healthcare_adjacent-mpdg-german-language to the national primary text: MPDG § 8 as promulgated in BGBl. I 2020 Nr. 23 (PDF hosted by the Federal Ministry of Health), replacing the EC DG SANTE compilation as source_url. source_type regulator_guidance→official_journal; publication_date 2020-05-22; confidence medium→high. Obligation unchanged.",
+ "records": [
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "German label/IFU for DE-bound devices.",
+   "fields_symbols_languages": "German (lay); German or English (professional, justified cases)",
+   "exceptions": "Professional-use derogation in § 8(2) sentence 2.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "official_journal",
+   "source_status": "verified",
+   "publication_date": "2020-05-22",
+   "last_verified_date": "2026-10-14",
+   "record_id": "DE-healthcare_adjacent-mpdg-german-language",
+   "market": "DE",
+   "product_category": "healthcare_adjacent",
+   "product_subcategory": "medical devices (MDR) supplied to users/patients in Germany",
+   "requirement": "Medical devices may only be supplied to users and patients in Germany if the information intended for users and patients is provided in German (MPDG § 8(2) sentence 1). In justified cases the information may also be in English or another language readily understood by the user, but only where it is intended exclusively for professional users and the safety-related information is also provided in German or in the user's language (§ 8(2) sentence 2). Manufacturers of implantable devices must provide the implant-card information (MDR Art. 18(1)) in German (§ 8(3)). The EU declaration of conformity must be available in German or English (§ 8(1)).",
+   "regulation": "Medizinprodukterecht-Durchführungsgesetz (MPDG), § 8(2)-(3) — Art. 1 of the Medizinprodukte-EU-Anpassungsgesetz (MPEUAnpG) of 2020-04-28, BGBl. I 2020 Nr. 23 S. 960 (issued 2020-05-22); implementing Reg. (EU) 2017/745 Art. 10(11)",
+   "authority": "Bundesministerium für Gesundheit (legislation); Länder competent authorities (market surveillance, § 85 MPDG); BfArM (federal authority)",
+   "physical_label_impact": "German label and IFU for lay users; professional-only devices may use English with German safety information.",
+   "digital_label_impact": "MDR permits electronic IFU only for limited professional-use devices (Reg. (EU) 2021/2226); lay-user devices need German label/IFU on paper. The EC table marks GUI requirements for DE as 'N/A'.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/Gesetze_und_Verordnungen/GuV/M/Anpassung_des_Medizinprodukterechts.pdf",
+   "null_reasons": {
+    "effective_or_deadline_date": "MPDG applies since 2021-05-26 (MDR date of application); no upcoming deadline — field records the next deadline.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + pdftotext of the Bundesgesetzblatt Jahrgang 2020 Teil I Nr. 23 (ausgegeben 2020-05-22) as hosted by the Federal Ministry of Health; § 8 (Sprachenregelung für die EU-Konformitätserklärung und für Produktinformationen) read verbatim",
+    "note": "Primary national text replaces the EC DG SANTE language table used in v003 (kept as corroborating secondary reference: https://health.ec.europa.eu/document/download/aa9760e3-c864-4173-8b16-d790dac66d74_en?filename=md_sector_lang-req-table-mdr.pdf). § 8(2)-(3) wording in the 2020 BGBl matches the current consolidated text as indexed from gesetze-im-internet.de (site unreachable this run: HTTP 503); later amendments (MPEUAnpG Art. 3, in force 2022-05-26) only extended § 8(1) to IVDR declarations of conformity. Consolidated-version re-check pending."
+   }
+  }
+ ]
+}

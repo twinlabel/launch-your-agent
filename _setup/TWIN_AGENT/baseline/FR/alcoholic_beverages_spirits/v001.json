@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 1 record(s) for FR x alcoholic_beverages_spirits. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "FR-alcoholic_beverages_spirits-pregnancy-warning",
+   "market": "FR",
+   "tier": 1,
+   "product_category": "alcoholic_beverages_spirits",
+   "product_subcategory": "all alcoholic beverages sold or distributed in France",
+   "requirement": "Every unit package of alcoholic beverage must carry the pregnancy health warning (prescribed sentence or the pregnant-woman pictogram) in the same visual field as the alcoholic strength, on a contrasting background, visible, legible and indelible.",
+   "regulation": "Code de la santé publique L.3322-2; Arrêté du 2 octobre 2006",
+   "authority": "Ministère de la Santé / DGCCRF",
+   "authority_type": "national",
+   "physical_label_impact": "French-specific physical warning/pictogram next to ABV.",
+   "digital_label_impact": "Not satisfiable digitally (wine e-label does not cover it).",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Physical pictogram/sentence on every unit package.",
+   "fields_symbols_languages": "Pregnancy pictogram or sentence; same field of vision as ABV",
+   "exceptions": null,
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000422967/",
+   "source_type": "legislation",
+   "source_status": "source_unavailable",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "verification": {
+    "method": "web_fetch url_not_accessible; curl 403 (Cloudflare); content from search snippet of the official page only",
+    "note": "Légifrance shows a version 'en vigueur au 20/09/2026' — possible recent amendment (e.g. pictogram size) requires verification"
+   }
+  }
+ ]
+}

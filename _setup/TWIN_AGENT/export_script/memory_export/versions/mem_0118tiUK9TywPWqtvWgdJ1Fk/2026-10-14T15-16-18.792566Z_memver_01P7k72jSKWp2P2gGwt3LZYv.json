@@ -1,0 +1,17 @@
+{
+  "content": "# Run report \u2014 2026-10-14 \u2014 watch (IN PROGRESS \u2014 draft written early; final version replaces this)\n\nFindings so far (verified on official sources, to be written as v-next + changelog 020+):\n- Commission Guidance C/2026/3084 (OJ C 2026-06-10; CELLAR 52026XC03084) \u2014 not in baseline. \u00a713: PPWR Art. 12 labelling exhaustive/fully harmonised (except DRS); national sorting-instruction rules not allowed; national labels may not coexist after Art. 12(1) date; 97/129 abbreviations not allowed after 2028-08-12; EPR: \"PPWR bans physical labels\" \u2014 digital only (Art. 12(9)); professional-only medicinal/MD packaging out of Art. 12(1).\n- DG ENV PPWR FAQ 2nd ed. (published 2026-08-03; cellar ad14cb8f-8d4f-11f1-9262-01aa75ed71a1.0001.01/DOC_1 PDF): Art. 15(5)/(6) \u2014 pre-2026-08-12 stock may use accompanying document; batch-level ID OK; one component enough; FIC FBO info \u2260 PPWR manufacturer info; XVI enforcement: warning + corrective action first (Art. 62). VIII.4: SoC labelling via digital labelling IA (ECHA study).\n- COM(2026) 565 (2026-06-24, 2026/0169(COD)): energy/tyre label omnibus \u2014 removes default printed label per unit (no digital-only), dealers may show labels on digital screens, PIS fully digital, EPREL number/QR along supply chain. Not in baseline.\n- Reg (EU) 2026/1778 (OJ 2026-07-17): DPP registry implementing rules (covers ESPR DAs, batteries, CPR, toys Reg 2025/2509, detergents). Not in baseline.\n- PPWR corrigenda R(05) ES/CS 2026-07-21, R(06) DE 2026-08-04, R(07) IT 2026-09-18 \u2014 none touch labelling articles.\n- COM(2026) 590 Public Procurement Act deletes PPWR Art. 63 (GPP) \u2014 no labelling impact.\n- FIC NL corrigendum R(26) 2026-07-21: Art. 25(2) Dutch 'uiterste consumptiedatum' \u2192 'consumptietermijn'.\n- FDA final rule 2026-20848 salt substitutes in standardized foods (FR 2026-10-13, eff. 2026-12-14) \u2014 \"does not create new labeling requirements\".\n- No change: HYS 19243 (still Q4 2026, draft not published), Omnibus VI (not in OJ), USDA BE (no vacatur order found), FDA FOP, TTB, UK PRaM, UK DRS, NIRMS, MHRA, CA plastics.\n\n## Fetch tips found this run\n- CELLAR SPARQL (https://publications.europa.eu/webapi/rdf/sparql, POST query, Accept text/csv) with `?w ?rel ?t` on cdm:resource_legal_id_celex finds new amendments/corrigenda/implementing acts per CELEX \u2014 best way to detect EU changes. Corrigenda often single-language: fetch with Accept-Language of that language.\n- Federal Register API needs `curl -g` for bracket params.\n- GOV.UK content API change_history gives dated change notes.\n",
+  "content_sha256": "9b999b4aa06dd3609cab8b942c00d5582ae0c93fbf178e457fd2d834dd685774",
+  "content_size_bytes": 2544,
+  "created_at": "2026-10-14T15:16:18.792566Z",
+  "created_by": {
+    "session_id": "sesn_01D7ccqqfpV3ZtHpCfdwBjJo",
+    "type": "session_actor"
+  },
+  "id": "memver_01P7k72jSKWp2P2gGwt3LZYv",
+  "memory_id": "mem_0118tiUK9TywPWqtvWgdJ1Fk",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/runs/2026-10-14-watch.md",
+  "redacted_by": null,
+  "type": "memory_version"
+}

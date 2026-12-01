@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 1 record(s) for US x alcoholic_beverages_spirits. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "US-alcoholic_beverages_spirits-ttb-alcohol-facts-allergens-proposed",
+   "market": "US",
+   "tier": 1,
+   "product_category": "alcoholic_beverages_spirits",
+   "product_subcategory": "wine >=7% ABV, distilled spirits, malt beverages (FAA Act)",
+   "requirement": "TTB proposed (17 January 2025) mandatory 'Alcohol Facts' statements (serving size, servings, ABV, fl oz alcohol, calories, carbs, fat, protein) (Notice 237) and mandatory major food allergen labeling (Notice 238), each with a compliance date 5 years after a final rule. Comments closed 15 August 2025; still proposals on TTB's site.",
+   "regulation": "TTB Notices No. 237 and 238 (Dockets TTB-2025-0002 / -0003)",
+   "authority": "TTB (Alcohol and Tobacco Tax and Trade Bureau)",
+   "authority_type": "TTB",
+   "physical_label_impact": "If finalised: new on-label Alcohol Facts panel and allergen declaration.",
+   "digital_label_impact": "Proposals are for label disclosures; a QR-only option is not part of the proposals as reviewed — requires verification.",
+   "digital_presentation": "to_verify",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Expect physical label changes if finalised.",
+   "fields_symbols_languages": "Alcohol Facts panel; 9 major allergens",
+   "exceptions": null,
+   "status": "proposed",
+   "deadline_class": "proposed",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "No final rule; compliance would be 5 years after final rule publication.",
+    "enforcement_date": "Not applicable.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/notices-of-proposed-rulemaking",
+   "source_type": "legislative_tracker",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + search snippet; Federal Register notice https://www.federalregister.gov/documents/2025/01/17/2025-00955/major-food-allergen-labeling-for-wines-distilled-spirits-and-malt-beverages (HTTP 200)",
+    "note": null
+   }
+  }
+ ]
+}

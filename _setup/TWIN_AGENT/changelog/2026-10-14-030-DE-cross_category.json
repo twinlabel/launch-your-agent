@@ -1,0 +1,38 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "DE",
+ "product_category": "cross_category",
+ "record_id": "DE-cross_category-verpackdg-ppwr-implementation",
+ "change_type": "clarification",
+ "material": false,
+ "before": {
+  "baseline_version": "v001",
+  "requirement": "The Verpackungsrecht-Durchführungsgesetz (VerpackDG, BGBl. 2026 I Nr. 207) replaced the VerpackG on 12 August 2026 to implement PPWR: LUCID registration before first making packaging available, system participation (dual systems) for household-type packaging, data reporting. Material identification codes are voluntary, but if used only the numbers/abbreviations of Annex 2 may be used (§ 4). No separate national consumer sorting label is required.",
+  "physical_label_impact": "Optional material codes must follow Annex 2; PPWR identification/manufacturer details apply; no German sorting pictogram mandated.",
+  "digital_label_impact": "PPWR rules on QR/data carriers apply; LUCID registration number not required on pack.",
+  "digital_presentation": "not_addressed",
+  "digital_insufficient": true,
+  "status": "in_force",
+  "effective_or_deadline_date": "2026-08-12",
+  "deadline_class": "confirmed",
+  "exceptions": null,
+  "confidence": "high"
+ },
+ "after": {
+  "baseline_version": "v002",
+  "requirement": "The Verpackungsrecht-Durchführungsgesetz (VerpackDG, BGBl. 2026 I Nr. 207) replaced the VerpackG on 12 August 2026 to implement PPWR: LUCID registration before first making packaging available, system participation (dual systems) for household-type packaging, data reporting. Material identification codes are voluntary, but if used only the numbers/abbreviations of Annex 2 may be used (§ 4). No separate national consumer sorting label is required.",
+  "physical_label_impact": "Optional material codes must follow Annex 2; PPWR identification/manufacturer details apply; no German sorting pictogram mandated.",
+  "digital_label_impact": "PPWR rules on QR/data carriers apply; LUCID registration number not required on pack.",
+  "digital_presentation": "not_addressed",
+  "digital_insufficient": true,
+  "status": "in_force",
+  "effective_or_deadline_date": "2026-08-12",
+  "deadline_class": "confirmed",
+  "exceptions": "Commission guidance C/2026/3084 (OJ C 10.6.2026, section 13) states that PPWR Art. 12 labelling is fully harmonised: national rules adding sorting instructions are not allowed, national labels may not be kept next to the EU harmonised label after the Art. 12(1) date (later of 2028-08-12 or 24 months after the implementing act), and national measures should be repealed or adapted before then. This is a non-binding Commission interpretation; the national rule below remains in force until amended or repealed — keep complying (conservative). Guidance: Decision 97/129/EC abbreviations 'will be no longer allowed after 12 August 2028' — voluntary VerpackDG Annex 2 material codes should be phased out of artwork by then unless the harmonised label rules provide otherwise (requires verification).",
+  "confidence": "high"
+ },
+ "source_url": "https://eur-lex.europa.eu/eli/C/2026/3084/oj/eng",
+ "confidence": "high",
+ "summary": "DE: Commission says national sorting/marking labels must give way to the PPWR harmonised label by the Art. 12(1) date; national rule still in force — no immediate change.",
+ "alert_id": null
+}

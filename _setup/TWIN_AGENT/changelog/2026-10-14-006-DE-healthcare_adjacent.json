@@ -1,0 +1,13 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "DE",
+ "product_category": "healthcare_adjacent",
+ "record_id": "DE-healthcare_adjacent-mpdg-german-language",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": "v002 records: DE-healthcare_adjacent-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)",
+ "after": "v003: Replaced the placeholder (v002) with record DE-healthcare_adjacent-mpdg-german-language (MPDG § 8(2): device information for users/patients in German) sourced from the European Commission MDR language-requirements table Rev. 3 (August 2025). German food-supplement rules (NemV) not verified — see GAPS. New/revised record_ids: DE-healthcare_adjacent-mpdg-german-language.",
+ "source_url": "https://health.ec.europa.eu/document/download/aa9760e3-c864-4173-8b16-d790dac66d74_en?filename=md_sector_lang-req-table-mdr.pdf",
+ "confidence": "medium",
+ "materiality_note": "Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions)."
+}

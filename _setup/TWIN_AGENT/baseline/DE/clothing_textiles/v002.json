@@ -1,0 +1,51 @@
+{
+  "version": 2,
+  "written_at": "2026-10-14",
+  "supersedes": "v001",
+  "change_summary": "Correction (round 3): cell-status placeholder now sets digital_presentation 'to_verify' (previously copied the EU-level value, which overstated national digital eligibility) and digital_label_impact states national digital eligibility is unverified. No national deviation verified yet; EU records still apply.",
+  "records": [
+    {
+      "record_id": "DE-clothing_textiles-national-deviation-status",
+      "market": "DE",
+      "tier": 1,
+      "product_category": "clothing_textiles",
+      "product_subcategory": "cell status: EU baseline applies; national deviations not verified",
+      "requirement": "NO Germany-specific consumer-labelling deviation for clothing_textiles was verified in this run. The EU-level requirements apply in Germany (directly, or via national transposition for directives): see records EU-clothing_textiles-textile-fibre-labelling-1007-2011, EU-clothing_textiles-espr-textile-dpp-delegated-act. Still to verify for Germany: national language rules for fibre labels and any national textile EPR/sorting marks. Requires verification — absence of a record is not evidence that no national rule exists.",
+      "regulation": "Regulation (EU) No 1007/2011 (textile fibre names and labelling) — as applicable in Germany",
+      "authority": "European Commission (EU rules); Germany national competent authorities (not individually verified in this run)",
+      "authority_type": "EU",
+      "physical_label_impact": "Physical requirements as in the referenced EU records; national-language versions of mandatory particulars are expected where the EU act lets Member States set the language — requires verification.",
+      "digital_label_impact": "Digital eligibility at national level NOT verified (to_verify). The referenced EU records state the EU-level position (EU-level value for this category: not_addressed); no Germany rule widening or restricting digital presentation was checked. Treat physical labelling as required until verified.",
+      "digital_presentation": "to_verify",
+      "digital_insufficient": true,
+      "physical_change_required_note": "Assume the EU physical-label requirements apply in full until national rules are verified.",
+      "fields_symbols_languages": "National language for Germany — not verified in this run",
+      "exceptions": null,
+      "status": "uncertain",
+      "deadline_class": "unknown",
+      "effective_or_deadline_date": null,
+      "enforcement_date": null,
+      "date_not_confirmed": true,
+      "null_reasons": {
+        "effective_or_deadline_date": "Cell-status record: no national deviation verified, so no national date exists to report; EU dates are in the referenced EU records.",
+        "publication_date": "Cell-status record (source is the applicable EU act; see EU records for publication dates).",
+        "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+      },
+      "source_url": "https://publications.europa.eu/resource/celex/32011R1007",
+      "source_type": "legislation",
+      "source_status": "verified",
+      "publication_date": null,
+      "last_verified_date": "2026-10-14",
+      "confidence": "low",
+      "cell_status": "no_national_deviation_verified",
+      "applies_eu_records": [
+        "EU-clothing_textiles-textile-fibre-labelling-1007-2011",
+        "EU-clothing_textiles-espr-textile-dpp-delegated-act"
+      ],
+      "verification": {
+        "method": "EU act verified (see referenced EU records); national sources not researched for this cell in this run",
+        "note": "Explicit per-cell statement that no national deviation was verified"
+      }
+    }
+  ]
+}

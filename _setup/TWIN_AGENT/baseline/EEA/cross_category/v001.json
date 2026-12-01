@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 1 record(s) for EEA x cross_category. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "EEA-cross_category-ppwr-eea-incorporation",
+   "market": "EEA",
+   "tier": 1,
+   "product_category": "cross_category",
+   "product_subcategory": "Iceland, Liechtenstein, Norway",
+   "requirement": "PPWR (Regulation (EU) 2025/40) is marked EEA-relevant but is NOT yet incorporated into the EEA Agreement: EFTA's EEA-Lex lists it as 'under scrutiny for incorporation' by Iceland, Liechtenstein and Norway. Until a Joint Committee Decision enters into force, PPWR labelling obligations do not apply as EEA law in IS/LI/NO; existing national packaging rules continue.",
+   "regulation": "EEA Agreement Annex II (XVII Environment) — incorporation of Regulation (EU) 2025/40 pending",
+   "authority": "EFTA Secretariat / EEA Joint Committee",
+   "authority_type": "other",
+   "physical_label_impact": "Do not assume PPWR label requirements apply in NO/IS/LI yet; keep national marking rules.",
+   "digital_label_impact": "Same as physical — status-dependent; maintain separate market variants for NO/IS/LI.",
+   "digital_presentation": "to_verify",
+   "digital_insufficient": true,
+   "physical_change_required_note": null,
+   "fields_symbols_languages": null,
+   "exceptions": null,
+   "status": "uncertain",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "No EEA Joint Committee Decision adopted; date of application in the EEA EFTA States unknown.",
+    "enforcement_date": "Not applicable until incorporation.",
+    "publication_date": "EEA-Lex factsheet shows no page date."
+   },
+   "source_url": "https://www.efta.int/eea-lex/32025r0040",
+   "source_type": "legislative_tracker",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "web_fetch",
+    "note": "Legal status: 'under scrutiny for incorporation into the EEA Agreement' (checked 2026-10-14)"
+   }
+  }
+ ]
+}

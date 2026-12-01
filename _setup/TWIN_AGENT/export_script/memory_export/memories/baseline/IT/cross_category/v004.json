@@ -1,0 +1,57 @@
+{
+ "version": 4,
+ "written_at": "2026-10-14",
+ "supersedes": "v003",
+ "change_summary": "Watch run 2026-10-14: added Commission guidance C/2026/3084 interpretation (PPWR Art. 12 full harmonisation) to IT-cross_category-etichettatura-ambientale-imballaggi; national requirement itself unchanged. Other records unchanged.",
+ "records": [
+  {
+   "record_id": "IT-cross_category-etichettatura-ambientale-imballaggi",
+   "market": "IT",
+   "tier": 1,
+   "product_category": "cross_category",
+   "product_subcategory": "all packaging placed on the Italian market (B2C and B2B)",
+   "requirement": "All packaging (primary, secondary, tertiary) must be labelled to facilitate collection, reuse, recovery and recycling and to inform consumers of final destinations; producers must indicate packaging material per Decision 97/129/EC (D.Lgs. 152/2006 art. 219(5), obligations running from 2023-01-01 per art. 219(5.2)). Consumer packaging must also carry wording supporting separate collection. MASE guidelines adopted by DM 360/2022: recourse to digital channels (app, QR code, website) is 'always permitted' and they 'may fully replace or supplement' on-pack information; for consumer packaging the obligated party must give instructions to reach the digital information on the pack or at the physical or virtual point of sale (or via company/association campaigns); the digital page must be specific to the packaging, easy and direct to access.",
+   "regulation": "D.Lgs. 3 aprile 2006, n. 152, art. 219(5)-(5.2) as amended by D.Lgs. 116/2020; DM MASE n. 360 del 28/09/2022 (Linee guida sull'etichettatura degli imballaggi)",
+   "authority": "Ministero dell'Ambiente e della Sicurezza Energetica (MASE)",
+   "authority_type": "national",
+   "physical_label_impact": "Either on-pack 97/129/EC codes + disposal wording, or an on-pack/point-of-sale pointer to the digital label (QR/URL/app). Multilingual/imported/small packs are explicitly steered to digital solutions.",
+   "digital_label_impact": "Digital-only environmental label ALLOWED and may fully replace on-pack info — strong TwinLabel use case (IT-specific page per SKU/packaging component, GS1 Digital Link QR). Conditions: packaging-specific content, easy and direct access, instructions to reach it on pack or at the physical/online point of sale.",
+   "digital_presentation": "allowed",
+   "digital_insufficient": false,
+   "physical_change_required_note": "A physical pointer (QR/URL or point-of-sale instruction) is still needed.",
+   "fields_symbols_languages": "97/129/EC alphanumeric codes; 'Raccolta [material]' disposal wording; Italian",
+   "exceptions": "Decision 97/129/EC and national schemes are expected to give way to the PPWR harmonised label (PPWR Art. 12, see EU records); Normattiva shows art. 219 text in force since 2023-06-16 with no PPWR-adaptation amendment as of 2026-10-14. Sanction amounts not verified in this run. Commission guidance C/2026/3084 (OJ C 10.6.2026, section 13) states that PPWR Art. 12 labelling is fully harmonised: national rules adding sorting instructions are not allowed, national labels may not be kept next to the EU harmonised label after the Art. 12(1) date (later of 2028-08-12 or 24 months after the implementing act), and national measures should be repealed or adapted before then. This is a non-binding Commission interpretation; the national rule below remains in force until amended or repealed — keep complying (conservative). Guidance also says Decision 97/129/EC abbreviations 'will be no longer allowed after 12 August 2028' — the art. 219(5) 97/129 coding obligation is therefore expected to end/change by then (no Italian amendment verified as of 2026-10-14).",
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2023-01-01",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published; obligations apply from 2023-01-01 (art. 219(5.2)); stock placed on the market or labelled before 2023-01-01 could be sold until exhausted."
+   },
+   "source_url": "https://www.mase.gov.it/portale/documents/d/guest/linee_guida_etichettatura_ambientale_27-09-2022-pdf",
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": "2022-09-27",
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "Guidelines PDF fetched via curl with full browser User-Agent + Accept-Language (HTTP 200, 48 pages, PDF dated 2022-09-27; first attempts returned an HTML bot page); art. 219 text via Normattiva (curl HTTP 200)",
+    "note": "Previous run: source_unavailable (web_fetch url_not_accessible, curl 403). Digital provisions quoted from guidelines pp. 5-6 and 'Ricorso al digitale' box. DM 360/2022 decree text itself (art. 1(3): information 'rese con modalità tecniche, anche digitali') seen only via secondary reproductions; MASE decree PDF URL not located."
+   },
+   "supporting_sources": [
+    {
+     "url": "https://eur-lex.europa.eu/eli/C/2026/3084/oj/eng",
+     "full_text_url": "https://publications.europa.eu/resource/celex/52026XC03084",
+     "title": "Commission Notice – Guidance document for Regulation (EU) 2025/40 (C/2026/3084), OJ C 10.6.2026",
+     "source_type": "regulator_guidance",
+     "publication_date": "2026-06-10",
+     "source_status": "verified",
+     "verified": "2026-10-14",
+     "note": "Non-binding Commission interpretation; binding interpretation only by the CJEU."
+    }
+   ],
+   "change_note": "2026-10-14 watch run: Commission PPWR guidance on full harmonisation of packaging labels added; national obligation unchanged."
+  }
+ ]
+}

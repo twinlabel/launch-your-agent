@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"version\": 1,\n \"written_at\": \"2026-10-14\",\n \"supersedes\": null,\n \"change_summary\": \"Initial baseline (run 2026-10-14): 1 record(s) for DE x cross_category. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.\",\n \"records\": [\n  {\n   \"record_id\": \"DE-cross_category-verpackdg-ppwr-implementation\",\n   \"market\": \"DE\",\n   \"tier\": 1,\n   \"product_category\": \"cross_category\",\n   \"product_subcategory\": \"all packaging placed on the German market\",\n   \"requirement\": \"The Verpackungsrecht-Durchf\u00fchrungsgesetz (VerpackDG, BGBl. 2026 I Nr. 207) replaced the VerpackG on 12 August 2026 to implement PPWR: LUCID registration before first making packaging available, system participation (dual systems) for household-type packaging, data reporting. Material identification codes are voluntary, but if used only the numbers/abbreviations of Annex 2 may be used (\u00a7 4). No separate national consumer sorting label is required.\",\n   \"regulation\": \"Verpackungsrecht-Durchf\u00fchrungsgesetz (VerpackDG) of 13 July 2026, \u00a7\u00a7 4, 6, 7; Regulation (EU) 2025/40\",\n   \"authority\": \"Bundesministerium f\u00fcr Umwelt (BMUKN) / Zentrale Stelle Verpackungsregister (ZSVR) / L\u00e4nder enforcement\",\n   \"authority_type\": \"national\",\n   \"physical_label_impact\": \"Optional material codes must follow Annex 2; PPWR identification/manufacturer details apply; no German sorting pictogram mandated.\",\n   \"digital_label_impact\": \"PPWR rules on QR/data carriers apply; LUCID registration number not required on pack.\",\n   \"digital_presentation\": \"not_addressed\",\n   \"digital_insufficient\": true,\n   \"physical_change_required_note\": \"If printing material codes, use Annex 2 codes only.\",\n   \"fields_symbols_languages\": \"Annex 2 material numbers/abbreviations (voluntary)\",\n   \"exceptions\": null,\n   \"status\": \"in_force\",\n   \"deadline_class\": \"confirmed\",\n   \"effective_or_deadline_date\": \"2026-08-12\",\n   \"enforcement_date\": null,\n   \"date_not_confirmed\": false,\n   \"null_reasons\": {\n    \"enforcement_date\": \"No separate enforcement date published by the source; enforcement follows the application/effective date.\"\n   },\n   \"source_url\": \"https://www.gesetze-im-internet.de/verpackdg/VerpackDG.pdf\",\n   \"source_type\": \"legislation\",\n   \"source_status\": \"verified\",\n   \"publication_date\": \"2026-07-17\",\n   \"last_verified_date\": \"2026-10-14\",\n   \"confidence\": \"high\",\n   \"verification\": {\n    \"method\": \"curl HTTP 200 + pdftotext\",\n    \"note\": \"\u00a7 4 and \u00a7 46 text confirmed; BGBl. publication 17 July 2026 (recht.bund.de PDF also HTTP 200)\"\n   }\n  }\n ]\n}",
+  "content_sha256": "ff82a8b2ae1a969bec55583234a526ea8cead18b37cc6ea644b969a55db15134",
+  "content_size_bytes": 2561,
+  "created_at": "2026-10-14T13:50:53.136282Z",
+  "created_by": {
+    "session_id": "sesn_01HK8FjABfW2afEjpqXnxm6j",
+    "type": "session_actor"
+  },
+  "id": "memver_01Y1QyrdU7fHE84nkJ1xGhH3",
+  "memory_id": "mem_0165Nkvk14cjucmFVqibnBoV",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/baseline/DE/cross_category/v001.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

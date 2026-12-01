@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TwinLabel regulatory record",
+  "type": "object",
+  "required": [
+    "record_id", "market", "tier", "product_category", "requirement", "regulation", "authority",
+    "physical_label_impact", "digital_label_impact", "digital_presentation", "digital_insufficient",
+    "status", "deadline_class", "effective_or_deadline_date", "date_not_confirmed",
+    "source_url", "source_type", "source_status", "publication_date", "last_verified_date", "confidence"
+  ],
+  "properties": {
+    "record_id": {"type": "string", "description": "Stable slug, e.g. EU-cross_category-ppwr-labelling"},
+    "market": {"type": "string", "pattern": "^[A-Z]{2,3}$"},
+    "tier": {"enum": [1, 2]},
+    "product_category": {"enum": ["food_nonalcoholic_beverages", "alcoholic_beverages_spirits", "cosmetics_personal_care", "clothing_textiles", "electronics", "healthcare_adjacent", "toys", "cross_category"]},
+    "product_subcategory": {"type": ["string", "null"]},
+    "requirement": {"type": "string", "minLength": 10},
+    "regulation": {"type": "string"},
+    "authority": {"type": "string"},
+    "authority_type": {"enum": ["EU", "national", "FDA", "FTC", "CPSC", "USDA", "TTB", "state", "standards_body", "other", null]},
+    "physical_label_impact": {"type": "string", "minLength": 3},
+    "digital_label_impact": {"type": "string", "minLength": 3},
+    "digital_presentation": {"enum": ["allowed", "optional", "required", "prohibited", "not_addressed", "to_verify"]},
+    "digital_insufficient": {"type": "boolean", "description": "true if digital presentation alone does NOT satisfy the requirement and printed packaging must carry it"},
+    "physical_change_required_note": {"type": ["string", "null"]},
+    "fields_symbols_languages": {"type": ["string", "null"]},
+    "exceptions": {"type": ["string", "null"]},
+    "status": {"enum": ["in_force", "upcoming", "proposed", "under_consultation", "amended", "repealed", "uncertain"]},
+    "deadline_class": {"enum": ["confirmed", "expected", "proposed", "unknown"]},
+    "effective_or_deadline_date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "enforcement_date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "date_not_confirmed": {"type": "boolean"},
+    "null_reasons": {"type": "object", "additionalProperties": {"type": "string"}, "description": "field name -> why it is null"},
+    "source_url": {"type": "string", "pattern": "^https?://"},
+    "source_type": {"enum": ["legislation", "official_journal", "regulator_guidance", "official_consultation", "legislative_tracker", "enforcement_notice", "standards_body"]},
+    "source_status": {"enum": ["verified", "source_unavailable"]},
+    "publication_date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "last_verified_date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "confidence": {"enum": ["high", "medium", "low"]}
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"detected_at\": \"2026-10-14\",\n \"market\": \"NL\",\n \"product_category\": \"electronics\",\n \"record_id\": \"NL-electronics-regeling-aeea-marking\",\n \"change_type\": \"new_evidence\",\n \"material\": false,\n \"before\": \"v002 records: NL-electronics-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)\",\n \"after\": \"v003: Replaced the placeholder (v002) with verified record NL-electronics-regeling-aeea-marking (Regeling AEEA arts. 15-17: crossed bin, post-2005 placement statement, battery-removal information in instructions \u2014 art. 17 lapses 2027-02-19). New/revised record_ids: NL-electronics-regeling-aeea-marking.\",\n \"source_url\": \"https://wetten.overheid.nl/BWBR0034782/\",\n \"confidence\": \"high\",\n \"materiality_note\": \"Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions).\"\n}",
+  "content_sha256": "1ea53394d4029ad0d5c241d4a8954665743abd79cd77f6b5bce9ac565e80900d",
+  "content_size_bytes": 970,
+  "created_at": "2026-10-14T14:52:43.299764Z",
+  "created_by": {
+    "session_id": "sesn_01AGtPpkhqKqdVFXqUHHLFye",
+    "type": "session_actor"
+  },
+  "id": "memver_011khin4Bdgpe9XD66te9gU8",
+  "memory_id": "mem_015LQMN1dBsPewVhxV8MZkvN",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/changelog/2026-10-14-016-NL-electronics.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

@@ -1,0 +1,38 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "EU",
+ "product_category": "cross_category",
+ "record_id": "EU-cross_category-ppwr-epr-symbol-digital-only",
+ "change_type": "clarification",
+ "material": true,
+ "before": {
+  "baseline_version": "v004",
+  "requirement": "By 12 February 2027 packaging in an EPR scheme may be identified as such only by means of a corresponding symbol in a QR code or other standardised, open digital-marking technology; the symbol must not mislead about recyclability or reusability. Spain's MITECO interpretative note (2026-03-10) restates this as identification 'only' via a QR/digital marking; this baseline applies the conservative reading that stand-alone printed PRO/EPR logos should be removed (Commission guidance text not verified in this run).",
+  "physical_label_impact": "Remove stand-alone printed PRO/EPR participation logos (e.g. Green Dot-type marks) from artwork for packaging placed on the market from the cut-off; plan artwork changes now.",
+  "digital_label_impact": "EPR participation symbol may be carried inside the QR/digital data carrier experience — a direct TwinLabel use case (market-specific EPR symbol per destination).",
+  "digital_presentation": "required",
+  "digital_insufficient": false,
+  "status": "upcoming",
+  "effective_or_deadline_date": "2027-02-12",
+  "deadline_class": "confirmed",
+  "exceptions": "Interpretation of 'by 12 February 2027' (cut-off vs permission) is not settled in a binding text; Spain's MITECO note (2026-03-10) restates the digital-only rule.",
+  "confidence": "medium"
+ },
+ "after": {
+  "baseline_version": "v005",
+  "requirement": "By 12 February 2027 packaging in an EPR scheme may be identified as such only by means of a corresponding symbol in a QR code or other standardised, open digital-marking technology; the symbol must not mislead about recyclability or reusability (PPWR Art. 12(9)). The Commission's official guidance (C/2026/3084, OJ C 10.6.2026, section 13) now confirms the reading: as regards EPR labels 'the PPWR bans physical labels' and allows such information or labels 'only in a digital format'. Printed stand-alone PRO/EPR participation logos (Green Dot-type marks) should therefore be removed from packaging artwork.",
+  "physical_label_impact": "Remove stand-alone printed PRO/EPR participation logos (e.g. Green Dot-type marks) from artwork; plan artwork changes now for packaging placed on the market from 2027-02-12 (conservative reading).",
+  "digital_label_impact": "EPR participation symbol may be carried inside the QR/digital data carrier experience — a direct TwinLabel use case (market-specific EPR symbol per destination).",
+  "digital_presentation": "required",
+  "digital_insufficient": false,
+  "status": "upcoming",
+  "effective_or_deadline_date": "2027-02-12",
+  "deadline_class": "confirmed",
+  "exceptions": "Commission guidance is non-binding (only the CJEU interprets EU law bindingly). The guidance does not address whether packaging printed before 2027-02-12 may still be sold afterwards; conservative reading: no printed EPR logos on packaging placed on the market from 2027-02-12. Spain's MITECO interpretative note (2026-03-10) also restates the digital-only rule.",
+  "confidence": "high"
+ },
+ "source_url": "https://eur-lex.europa.eu/eli/C/2026/3084/oj/eng",
+ "confidence": "high",
+ "summary": "Commission guidance C/2026/3084 confirms PPWR bans physical EPR labels; EPR symbol only in digital format (QR/open data carrier).",
+ "alert_id": "001"
+}

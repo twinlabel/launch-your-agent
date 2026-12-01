@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"detected_at\": \"2026-10-14\",\n \"market\": \"EU\",\n \"product_category\": \"cross_category\",\n \"record_id\": \"EU-cross_category-dpp-registry-2026-1778\",\n \"change_type\": \"new_evidence\",\n \"material\": false,\n \"before\": {\n  \"baseline_version\": \"v004\",\n  \"note\": \"Record did not exist in the baseline.\"\n },\n \"after\": {\n  \"baseline_version\": \"v005\",\n  \"requirement\": \"Commission Implementing Regulation (EU) 2026/1778 (OJ L 17.7.2026; in force on the twentieth day after publication) sets the operating rules of the central DPP registry: only 'verified economic operators' (identity verification, valid max. 3 years) may register DPPs; registration of unique identifiers (and commodity codes for goods released for free circulation) at the granularity set by the product legislation (model, batch or item; most granular level where several laws apply); proof of registration; statuses; Member States appoint national administrators by 18 February 2027. The registry stores identifiers and registration data; passport content stays with the operator or DPP service provider.\",\n  \"physical_label_impact\": \"None directly; data carriers on product/packaging are set by each product law.\",\n  \"digital_label_impact\": \"Registered unique identifiers must match the identifiers encoded in the product's data carrier; GS1 Digital Link identifiers managed in TwinLabel should be registrable at the required granularity (model/batch/item).\",\n  \"digital_presentation\": \"not_addressed\",\n  \"digital_insufficient\": false,\n  \"status\": \"in_force\",\n  \"effective_or_deadline_date\": \"2026-08-06\",\n  \"deadline_class\": \"confirmed\",\n  \"exceptions\": \"Registration duty applies only where product legislation requires a registered DPP (first: batteries from 2027-02-18).\",\n  \"confidence\": \"high\"\n },\n \"source_url\": \"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AL_202601778\",\n \"confidence\": \"high\",\n \"summary\": \"New record: DPP registry implementing rules (Reg. 2026/1778) in force; back-end registration rules, no consumer-label change.\",\n \"alert_id\": null\n}",
+  "content_sha256": "7e985df83ff9115259c86cd6e460034ae2d8ef047f93d77eb24e1bbd9b623c1d",
+  "content_size_bytes": 2031,
+  "created_at": "2026-10-14T15:19:39.668505Z",
+  "created_by": {
+    "session_id": "sesn_01D7ccqqfpV3ZtHpCfdwBjJo",
+    "type": "session_actor"
+  },
+  "id": "memver_012jzvsYvbjaNNSeq23BwNxR",
+  "memory_id": "mem_018v6yx6WfDoSbYK1uL5ijDr",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/changelog/2026-10-14-024-EU-cross_category.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

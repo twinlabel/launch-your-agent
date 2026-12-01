@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"version\": 1,\n \"written_at\": \"2026-10-14\",\n \"supersedes\": null,\n \"change_summary\": \"Initial baseline (run 2026-10-14): 1 record(s) for ES x food_nonalcoholic_beverages. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.\",\n \"records\": [\n  {\n   \"record_id\": \"ES-food_nonalcoholic_beverages-spanish-language\",\n   \"market\": \"ES\",\n   \"tier\": 1,\n   \"product_category\": \"food_nonalcoholic_beverages\",\n   \"product_subcategory\": \"prepacked food marketed in Spain\",\n   \"requirement\": \"Mandatory food labelling particulars for food marketed in Spain must be expressed at least in Spanish (the official State language).\",\n   \"regulation\": \"Real Decreto 1334/1999 (Norma general de etiquetado), art. 18 \u2014 in conjunction with Regulation (EU) 1169/2011 Art. 15\",\n   \"authority\": \"AESAN / Ministerio de Consumo; autonomous communities (enforcement)\",\n   \"authority_type\": \"national\",\n   \"physical_label_impact\": \"Spanish mandatory particulars on pack (other languages may be added).\",\n   \"digital_label_impact\": \"Spanish QR content does not replace on-pack Spanish particulars.\",\n   \"digital_presentation\": \"not_addressed\",\n   \"digital_insufficient\": true,\n   \"physical_change_required_note\": \"Spanish on-pack text required.\",\n   \"fields_symbols_languages\": \"Spanish (castellano)\",\n   \"exceptions\": \"Regional co-official languages may be added.\",\n   \"status\": \"in_force\",\n   \"deadline_class\": \"unknown\",\n   \"effective_or_deadline_date\": null,\n   \"enforcement_date\": null,\n   \"date_not_confirmed\": true,\n   \"null_reasons\": {\n    \"effective_or_deadline_date\": \"Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.\",\n    \"enforcement_date\": \"No separate enforcement date published by the source; enforcement follows the application/effective date.\"\n   },\n   \"source_url\": \"https://www.boe.es/buscar/act.php?id=BOE-A-1999-17996\",\n   \"source_type\": \"legislation\",\n   \"source_status\": \"verified\",\n   \"publication_date\": \"1999-08-24\",\n   \"last_verified_date\": \"2026-10-14\",\n   \"confidence\": \"medium\",\n   \"verification\": {\n    \"method\": \"curl HTTP 200 + text grep\",\n    \"note\": \"Consolidated text: 'se expresar\u00e1n, al menos, en la lengua espa\u00f1ola oficial del Estado'. Continued applicability of RD 1334/1999 provisions alongside FIC confirmed only via consolidated BOE text \u2014 counsel check advised\"\n   }\n  }\n ]\n}",
+  "content_sha256": "6c54a7c668d218c9500c7b6900c396b2776afd75c668f9587fb710d88b58b720",
+  "content_size_bytes": 2449,
+  "created_at": "2026-10-14T13:50:53.780835Z",
+  "created_by": {
+    "session_id": "sesn_01HK8FjABfW2afEjpqXnxm6j",
+    "type": "session_actor"
+  },
+  "id": "memver_01D7ccqUyU3Ch6ucMNsc1fvk",
+  "memory_id": "mem_015aj9t4MiLyCUvgmkp73tyv",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/baseline/ES/food_nonalcoholic_beverages/v001.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

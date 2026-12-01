@@ -1,0 +1,82 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline for UK x healthcare_adjacent (revision round of run 2026-10-14): 2 verified record(s).",
+ "records": [
+  {
+   "record_id": "UK-healthcare_adjacent-food-supplements-labelling",
+   "market": "UK",
+   "tier": 1,
+   "product_category": "healthcare_adjacent",
+   "product_subcategory": "food supplements (England; parallel regulations in Scotland, Wales, NI)",
+   "requirement": "Food supplements sold to the ultimate consumer must be sold under the name 'food supplement' and labelled with the categories/nature of characterising nutrients or substances, recommended daily portion, warning not to exceed it, statement that supplements should not replace a varied diet, storage out of reach of young children, and the amount of each vitamin/mineral/substance — in addition to the general food information rules.",
+   "regulation": "The Food Supplements (England) Regulations 2003 (SI 2003/1387), reg. 6",
+   "authority": "Department of Health and Social Care / FSA; local authorities (enforcement)",
+   "authority_type": "national",
+   "physical_label_impact": "Physical label particulars on supplement packs.",
+   "digital_label_impact": "No digital substitution.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Physical label required.",
+   "fields_symbols_languages": "'food supplement'; daily dose; warnings; English",
+   "exceptions": null,
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on legislation.gov.uk; original effective date not restated; no upcoming deadline.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://www.legislation.gov.uk/uksi/2003/1387/regulation/6",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + text grep",
+    "note": "Reg. 6(1)-(2) text confirmed"
+   }
+  },
+  {
+   "record_id": "UK-healthcare_adjacent-medical-devices-ce-recognition-ukca",
+   "market": "UK",
+   "tier": 1,
+   "product_category": "healthcare_adjacent",
+   "product_subcategory": "medical devices and IVDs placed on the Great Britain market",
+   "requirement": "Devices on the GB market must bear UKCA or a valid CE marking and be registered with the MHRA (non-UK manufacturers via a single UK Responsible Person). CE-marked devices under the old EU Directives (MDD/AIMDD) may be placed on the GB market until the sooner of certificate expiry or 30 June 2028; IVDD devices and EU MDR/IVDR-compliant devices until 30 June 2030 (government has announced it will consult on indefinite CE recognition).",
+   "regulation": "UK Medical Devices Regulations 2002 (as amended); MHRA guidance 'Regulating medical devices in the UK'",
+   "authority": "Medicines and Healthcare products Regulatory Agency (MHRA)",
+   "authority_type": "national",
+   "physical_label_impact": "Conformity marking (UKCA or CE) on device/label; GB vs NI (EU MDR applies in NI) variants.",
+   "digital_label_impact": "No digital substitution of marking; eIFU rules follow UK MDR (not re-verified).",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "MDD/AIMDD CE-marked devices need UKCA or EU MDR CE by 2028-06-30 for new GB placements.",
+   "fields_symbols_languages": "UKCA / CE marking; UK Responsible Person (registration)",
+   "exceptions": "Different dates by device type; class I specifics in guidance.",
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2028-06-30",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://www.gov.uk/guidance/regulating-medical-devices-in-the-uk",
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": "2026-02-20",
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "GOV.UK content API (HTTP 200)",
+    "note": "Dates 30 June 2028 / 30 June 2030 and UK Responsible Person requirement quoted from guidance updated 2026-02-20"
+   }
+  }
+ ]
+}

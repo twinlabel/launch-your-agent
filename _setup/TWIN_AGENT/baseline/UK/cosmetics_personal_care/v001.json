@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 1 record(s) for UK x cosmetics_personal_care. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "UK-cosmetics_personal_care-gb-cosmetics-labelling",
+   "market": "UK",
+   "tier": 1,
+   "product_category": "cosmetics_personal_care",
+   "product_subcategory": "cosmetics in Great Britain",
+   "requirement": "Cosmetics made available in GB must be labelled (container and packaging) with the name and UK address of the Responsible Person, country of origin if imported, weight/volume, durability date/PAO, precautions, batch number, function and ingredients; products must be notified to OPSS (SCPN).",
+   "regulation": "Schedule 34 to the Product Safety and Metrology etc. (Amendment etc.) (EU Exit) Regulations 2019 (UK Cosmetics Regulation)",
+   "authority": "Office for Product Safety and Standards (OPSS)",
+   "authority_type": "national",
+   "physical_label_impact": "GB variant with UK Responsible Person address (NI follows EU CPR).",
+   "digital_label_impact": "No digital substitution under current law; PRaM digital-by-default proposals may change this.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Separate GB/EU RP details on pack.",
+   "fields_symbols_languages": "UK RP address; INCI; English",
+   "exceptions": null,
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://www.gov.uk/guidance/making-cosmetic-products-available-to-consumers-in-great-britain",
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": "2021-10-04",
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "GOV.UK content API (HTTP 200)",
+    "note": "Labelling list quoted from guidance"
+   }
+  }
+ ]
+}

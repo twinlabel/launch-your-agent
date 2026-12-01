@@ -1,0 +1,46 @@
+{
+ "version": 3,
+ "written_at": "2026-10-14",
+ "supersedes": "v002",
+ "change_summary": "Replaced the placeholder (v002) with verified record SE-cosmetics_personal_care-swedish-language-sfs-2013-413 (Förordning 2013:413 om kosmetiska produkter § 4: Swedish for Art. 19(1)(b),(c),(d),(f) and 19(2)-(4) particulars, ingredient list excepted).",
+ "records": [
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "Swedish-language variant (or multilingual pack including Swedish) / over-sticker before sale in Sweden.",
+   "fields_symbols_languages": "Swedish for Art. 19(1)(b),(c),(d),(f) and 19(2)-(4); INCI names exempt",
+   "exceptions": "Ingredient list (Art. 19(1)(g)) excepted from the Swedish-language rule.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "record_id": "SE-cosmetics_personal_care-swedish-language-sfs-2013-413",
+   "market": "SE",
+   "product_category": "cosmetics_personal_care",
+   "product_subcategory": "cosmetic products made available to end users in Sweden",
+   "requirement": "When a cosmetic product is made available to the end user in Sweden, the Art. 19(1)(b) nominal content, (c) date of minimum durability / period-after-opening, (d) particular precautions and (f) function, plus the Art. 19(2)-(4) information (leaflet/tag/card text, non-prepacked products), must be given in Swedish. The ingredient list (Art. 19(1)(g)) is excepted. Läkemedelsverket is the competent authority.",
+   "regulation": "Förordning (2013:413) om kosmetiska produkter, 4 § (as amended by SFS 2014:241) — implementing Reg. (EC) 1223/2009 Art. 19(5)",
+   "authority": "Läkemedelsverket (Swedish Medical Products Agency); municipal environment committees (distributor supervision)",
+   "physical_label_impact": "Swedish text for content, durability/PAO, precautions/warnings and function on the container/outer packaging (or enclosed leaflet/tag where Art. 19(2) applies); INCI list unchanged.",
+   "digital_label_impact": "No Swedish rule allows the Swedish particulars to be provided only digitally; a QR page may supplement (e.g. longer usage text) but cannot replace on-pack Swedish particulars.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-2013413-om-kosmetiska-produkter_sfs-2013-413/",
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + text grep (Riksdagen SFS full text)",
+    "note": "4 § text confirmed verbatim; SFS 2013:413 shown as amended up to SFS 2020:652."
+   },
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   }
+  }
+ ]
+}

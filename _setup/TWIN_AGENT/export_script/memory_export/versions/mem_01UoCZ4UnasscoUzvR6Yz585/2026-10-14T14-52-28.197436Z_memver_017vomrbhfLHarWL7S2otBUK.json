@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"version\": 3,\n \"written_at\": \"2026-10-14\",\n \"supersedes\": \"v002\",\n \"change_summary\": \"Replaced the placeholder (v002) with verified record NL-cosmetics_personal_care-warenwetbesluit-2011-dutch (art. 3(2): Dutch for Art. 19(1)(b),(c),(d),(f) and 19(2)-(4); art. 3(3) non-prepacked products).\",\n \"records\": [\n  {\n   \"tier\": 1,\n   \"authority_type\": \"national\",\n   \"physical_change_required_note\": \"Dutch variant/sticker before sale in NL.\",\n   \"fields_symbols_languages\": \"Dutch\",\n   \"exceptions\": null,\n   \"status\": \"in_force\",\n   \"deadline_class\": \"unknown\",\n   \"effective_or_deadline_date\": null,\n   \"enforcement_date\": null,\n   \"date_not_confirmed\": true,\n   \"source_type\": \"legislation\",\n   \"source_status\": \"verified\",\n   \"publication_date\": null,\n   \"last_verified_date\": \"2026-10-14\",\n   \"record_id\": \"NL-cosmetics_personal_care-warenwetbesluit-2011-dutch\",\n   \"market\": \"NL\",\n   \"product_category\": \"cosmetics_personal_care\",\n   \"product_subcategory\": \"cosmetic products made available in the Netherlands\",\n   \"requirement\": \"The Art. 19(1)(b),(c),(d),(f) and 19(2)-(4) particulars of cosmetics must in any case be in Dutch; for non-prepacked or point-of-sale-packed cosmetics the Art. 19(1) particulars go on a notice in the immediate vicinity of the product or on an information sheet/leaflet given to the buyer. The product information file must be in Dutch or English.\",\n   \"regulation\": \"Warenwetbesluit cosmetische producten 2011 (BWBR0029746), art. 3\",\n   \"authority\": \"Nederlandse Voedsel- en Warenautoriteit (NVWA)\",\n   \"physical_label_impact\": \"Dutch text for content, durability/PAO, precautions and function on pack/leaflet.\",\n   \"digital_label_impact\": \"No NL rule allows digital-only particulars; for non-prepacked products a shelf notice or paper leaflet is the stated route.\",\n   \"digital_presentation\": \"not_addressed\",\n   \"digital_insufficient\": true,\n   \"source_url\": \"https://wetten.overheid.nl/BWBR0029746/\",\n   \"null_reasons\": {\n    \"effective_or_deadline_date\": \"Version in force since 2014-03-01 (wetten.overheid.nl); no upcoming deadline.\",\n    \"enforcement_date\": \"No separate enforcement date published by the source; enforcement follows the application/effective date.\",\n    \"publication_date\": \"The source page does not display a publication or last-updated date that could be confirmed.\"\n   },\n   \"confidence\": \"high\",\n   \"verification\": {\n    \"method\": \"curl HTTP 200 + text grep (art. 3 verbatim)\",\n    \"note\": \"Geraadpleegd 2026-10-14; geldend van 2014-03-01 t/m heden.\"\n   }\n  }\n ]\n}",
+  "content_sha256": "e01bcc10b0e85e544044b262e10d273de7670c4d7a12d5b10b8b782e390e34ca",
+  "content_size_bytes": 2526,
+  "created_at": "2026-10-14T14:52:28.197436Z",
+  "created_by": {
+    "session_id": "sesn_01AGtPpkhqKqdVFXqUHHLFye",
+    "type": "session_actor"
+  },
+  "id": "memver_017vomrbhfLHarWL7S2otBUK",
+  "memory_id": "mem_01UoCZ4UnasscoUzvR6Yz585",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/baseline/NL/cosmetics_personal_care/v003.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

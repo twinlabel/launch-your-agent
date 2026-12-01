@@ -1,0 +1,122 @@
+{
+ "version": 2,
+ "written_at": "2026-10-14",
+ "supersedes": "v001",
+ "change_summary": "Same-run correction (new_evidence/methodology, not a regulatory change): removed an inferred 'earliest_possible_date' derived from planning statements and replaced it with 'planned_period' quoting the official plan (affects: EU-clothing_textiles-espr-textile-dpp-delegated-act). Regulatory content unchanged from v001.",
+ "records": [
+  {
+   "record_id": "EU-clothing_textiles-textile-fibre-labelling-1007-2011",
+   "market": "EU",
+   "tier": 1,
+   "product_category": "clothing_textiles",
+   "product_subcategory": "textile products >=80% textile fibre",
+   "requirement": "Textile products must be labelled or marked with fibre composition using EU fibre names (and 'contains non-textile parts of animal origin' where relevant); labels must be durable, easily legible, visible and accessible, in the official language(s) of the Member State where made available.",
+   "regulation": "Regulation (EU) No 1007/2011, Art. 5, 9, 11, 14, 16",
+   "authority": "European Commission (DG GROW) / national market surveillance authorities",
+   "authority_type": "EU",
+   "physical_label_impact": "Sewn-in/attached physical fibre-composition label required on the product.",
+   "digital_label_impact": "No provision allows digital-only fibre labels today; digital labelling is a stated objective of the planned revision.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "QR cannot replace the fibre-composition label.",
+   "fields_symbols_languages": "EU fibre names; percentages; animal-origin statement; national languages",
+   "exceptions": "Annex V/VI products with exemptions or inclusive labelling.",
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2012-05-08",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://publications.europa.eu/resource/celex/32011R1007",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": "2011-10-18",
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "human_readable_url": "https://eur-lex.europa.eu/eli/reg/2011/1007/oj/eng",
+   "verification": {
+    "method": "CELLAR full text (32011R1007)",
+    "note": "OJ L 272, 18.10.2011"
+   }
+  },
+  {
+   "record_id": "EU-clothing_textiles-textile-labelling-revision",
+   "market": "EU",
+   "tier": 1,
+   "product_category": "clothing_textiles",
+   "product_subcategory": "textiles, apparel and related products",
+   "requirement": "Planned revision of Regulation (EU) 1007/2011 to introduce a single set of textile labelling rules covering physical AND digital labels and additional information (e.g. origin, size/care, sustainability). Commission page indicates a planned proposal by Q2 2026; no adopted proposal was identified in this run.",
+   "regulation": "Review of Regulation (EU) 1007/2011 (planned Commission proposal)",
+   "authority": "European Commission (DG GROW)",
+   "authority_type": "EU",
+   "physical_label_impact": "Could change content of sewn-in labels; impact unknown until proposal published.",
+   "digital_label_impact": "Expected to permit or require digital textile labels — high relevance for TwinLabel; not yet law.",
+   "digital_presentation": "to_verify",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Current physical label rules continue until a revision is adopted and applies.",
+   "fields_symbols_languages": null,
+   "exceptions": null,
+   "status": "proposed",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "No Commission proposal identified as of 2026-10-14 (planned Q2 2026 per Commission page); any application date is unknown.",
+    "enforcement_date": "Not applicable.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://single-market-economy.ec.europa.eu/sectors/textiles-ecosystem/review-regulation-eu-10072011_en",
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "low",
+   "verification": {
+    "method": "curl HTTP 200 + search snippet",
+    "note": "Status of proposal after Q2 2026 requires verification"
+   }
+  },
+  {
+   "record_id": "EU-clothing_textiles-espr-textile-dpp-delegated-act",
+   "market": "EU",
+   "tier": 1,
+   "product_category": "clothing_textiles",
+   "product_subcategory": "textile apparel",
+   "requirement": "Textile apparel is a priority group in the ESPR Working Plan 2025-2030; textile ecodesign and DPP requirements will be set by one delegated act. The Commission's DPP textile page shows planned adoption of the delegated act in Q4 2027, with application after a transition period set in the act.",
+   "regulation": "Regulation (EU) 2024/1781 (ESPR) — planned textiles delegated act",
+   "authority": "European Commission (DG GROW / JRC)",
+   "authority_type": "EU",
+   "physical_label_impact": "A DPP data carrier on garment/label/packaging will be required once the act applies; placement rules unknown.",
+   "digital_label_impact": "DPP mandatory (digital) once applicable — core TwinLabel use case (serialised GS1 Digital Link, role-based access).",
+   "digital_presentation": "required",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Physical data carrier needed; existing fibre label stays.",
+   "fields_symbols_languages": "Expected: identification, producer info, product info (fibre, recycled content), compliance docs (JRC study, not final)",
+   "exceptions": "Footwear handled separately.",
+   "status": "upcoming",
+   "deadline_class": "expected",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Commission shows 'Q4 2027: planned adoption' only (no day, and timelines 'may evolve'); application date will be set in the act.",
+    "enforcement_date": "Not yet set.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/textile-apparel_en",
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "planned_period": "Q4 2027 (Commission planned adoption of the delegated act, not an application date)",
+   "verification": {
+    "method": "web_search snippet + curl HTTP 200 (title 'Textile apparel - European Commission')",
+    "note": "Q4 2027 planned adoption"
+   }
+  }
+ ]
+}

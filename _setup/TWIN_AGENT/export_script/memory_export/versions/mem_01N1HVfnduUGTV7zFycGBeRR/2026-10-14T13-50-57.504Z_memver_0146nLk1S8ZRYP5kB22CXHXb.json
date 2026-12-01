@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"version\": 1,\n \"written_at\": \"2026-10-14\",\n \"supersedes\": null,\n \"change_summary\": \"Initial baseline (run 2026-10-14): 1 record(s) for US x cosmetics_personal_care. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.\",\n \"records\": [\n  {\n   \"record_id\": \"US-cosmetics_personal_care-fda-ingredient-labeling\",\n   \"market\": \"US\",\n   \"tier\": 1,\n   \"product_category\": \"cosmetics_personal_care\",\n   \"product_subcategory\": \"cosmetics (FD&C Act / FPLA)\",\n   \"requirement\": \"Cosmetic labels must declare ingredients in descending order of predominance on the package (fragrance/flavor may be listed as such); MoCRA additionally requires a domestic contact for adverse-event reporting and will require fragrance-allergen labeling once FDA issues its rule (MoCRA items not re-verified in this run).\",\n   \"regulation\": \"21 CFR 701.3; Fair Packaging and Labeling Act; Modernization of Cosmetics Regulation Act of 2022 (MoCRA)\",\n   \"authority\": \"FDA (Office of Cosmetics and Colors)\",\n   \"authority_type\": \"FDA\",\n   \"physical_label_impact\": \"Ingredient declaration on the outer package label (off-package options for small packages per 21 CFR 701.3).\",\n   \"digital_label_impact\": \"No FDA rule allows a QR/website to replace the ingredient declaration.\",\n   \"digital_presentation\": \"not_addressed\",\n   \"digital_insufficient\": true,\n   \"physical_change_required_note\": \"Physical ingredient list required.\",\n   \"fields_symbols_languages\": \"Ingredient names per 21 CFR 701.3; English\",\n   \"exceptions\": \"Small package / display panel provisions in 701.3.\",\n   \"status\": \"in_force\",\n   \"deadline_class\": \"unknown\",\n   \"effective_or_deadline_date\": null,\n   \"enforcement_date\": null,\n   \"date_not_confirmed\": true,\n   \"null_reasons\": {\n    \"effective_or_deadline_date\": \"Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.\",\n    \"enforcement_date\": \"No separate enforcement date published by the source; enforcement follows the application/effective date.\",\n    \"publication_date\": \"The source page does not display a publication or last-updated date that could be confirmed.\"\n   },\n   \"source_url\": \"https://www.ecfr.gov/current/title-21/section-701.3\",\n   \"source_type\": \"legislation\",\n   \"source_status\": \"verified\",\n   \"publication_date\": null,\n   \"last_verified_date\": \"2026-10-14\",\n   \"confidence\": \"medium\",\n   \"verification\": {\n    \"method\": \"eCFR versioner API (HTTP 200) text\",\n    \"note\": \"Effective date shown is historical; MoCRA label provisions and fragrance allergen rule status require verification (FDA site blocks automated fetch)\"\n   }\n  }\n ]\n}",
+  "content_sha256": "2899dd1e8bac60a30072319206be4d2c0a7b388963cd3ab69e898b792ebc9767",
+  "content_size_bytes": 2700,
+  "created_at": "2026-10-14T13:50:57.504Z",
+  "created_by": {
+    "session_id": "sesn_01HK8FjABfW2afEjpqXnxm6j",
+    "type": "session_actor"
+  },
+  "id": "memver_0146nLk1S8ZRYP5kB22CXHXb",
+  "memory_id": "mem_01N1HVfnduUGTV7zFycGBeRR",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/baseline/US/cosmetics_personal_care/v001.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

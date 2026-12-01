@@ -1,0 +1,13 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "NL",
+ "product_category": "clothing_textiles",
+ "record_id": "NL-clothing_textiles-warenwetbesluit-textielproducten",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": "v002 records: NL-clothing_textiles-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)",
+ "after": "v003: Replaced the placeholder (v002) with verified record NL-clothing_textiles-warenwetbesluit-textielproducten (national enforcement decree; no NL language deviation, so Reg. 1007/2011 Art. 16(3) default — Dutch — applies). New/revised record_ids: NL-clothing_textiles-warenwetbesluit-textielproducten.",
+ "source_url": "https://wetten.overheid.nl/BWBR0031521/",
+ "confidence": "medium",
+ "materiality_note": "Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions)."
+}
