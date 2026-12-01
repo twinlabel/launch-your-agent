@@ -2,6 +2,8 @@
 
 Baseline cells come from the watch's `memory` container (baseline/MARKET/category/vNNN.json).
 Rule-layer files come from the `rule-layer` container (MARKET/category/vNNN.json).
+Dev-only approvals (review_class dev_unreviewed) live under dev/MARKET/category/vNNN.json and
+are read only when ENVIRONMENT=dev. Every response states its environment.
 The server never writes and makes no model calls. See ../regulations-mcp.md.
 """
 
@@ -20,6 +22,7 @@ from mcp.server.fastmcp import FastMCP
 from rule_layer import (
     AssessmentUnavailable,
     Baseline,
+    ENVIRONMENTS,
     UnsupportedRequest,
     baseline_categories,
     get_label_requirements,
@@ -29,6 +32,9 @@ from rule_layer import (
 
 BASELINE_BLOB = re.compile(r"^baseline/([^/]+)/([^/]+)/(v\d{3})\.json$")
 RULE_BLOB = re.compile(r"^([^/]+)/([^/]+)/(v\d{3})\.json$")
+DEV_RULE_BLOB = re.compile(r"^dev/([^/]+)/([^/]+)/(v\d{3})\.json$")
+RULE_VERSION = re.compile(r"^v\d{3}$")
+DEV_PIN = re.compile(r"^dev-(v\d{3})$")
 LISTING_TTL_SECONDS = 300
 
 
@@ -104,6 +110,15 @@ def parse_pin(pin: str) -> dict[str, str]:
     return cells
 
 
+def parse_rule_pin(pin: str) -> tuple[str | None, str | None]:
+    """Parse "v001", "none", "v001+dev-v001" or "none+dev-v001" into (top-level version, dev version)."""
+    base, sep, dev_part = pin.partition("+")
+    top = None if base == "none" else base
+    if (top is not None and not RULE_VERSION.match(top)) or (sep and not DEV_PIN.match(dev_part)):
+        raise AssessmentUnavailable(f"malformed rule_layer_version: {pin}")
+    return top, DEV_PIN.match(dev_part).group(1) if sep else None
+
+
 def _utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -111,7 +126,11 @@ def _utc_now() -> str:
 class Registry:
     """Resolves versions and loads documents. Raises AssessmentUnavailable, SourceError or UnsupportedRequest."""
 
-    def __init__(self, baseline_store: Store, rule_store: Store, clock: Callable[[], float] = time.monotonic):
+    def __init__(self, baseline_store: Store, rule_store: Store, clock: Callable[[], float] = time.monotonic,
+                 environment: str = "prod"):
+        if environment not in ENVIRONMENTS:
+            raise ValueError(f"unknown ENVIRONMENT: {environment}")
+        self.environment = environment
         self._baseline = baseline_store
         self._rules = rule_store
         self._clock = clock
@@ -163,21 +182,44 @@ class Registry:
         scope = {f"{market}/{c}" for c in baseline_categories(category)}
         return self._baseline_for(self._latest_baseline_cells(scope))
 
+    def _latest_version(self, prefix: str, pattern: re.Pattern[str]) -> str | None:
+        versions = [m.group(3) for n in self._names("rules", self._rules, prefix) if (m := pattern.match(n))]
+        return max(versions) if versions else None
+
+    def _load_rule_doc(self, name: str, version: str) -> dict[str, Any]:
+        doc = self._document("rules", self._rules, name)
+        if doc.get("rule_layer_version") != version:
+            raise AssessmentUnavailable(f"{name} declares rule_layer_version {doc.get('rule_layer_version')}")
+        return doc
+
     def _resolve_rule_layer(self, market: str, category: str, pinned: str | None,
                             baseline: Baseline) -> tuple[str, list[dict[str, Any]]]:
         folder = f"{market}/{rule_file_category(category)}"
         if pinned:
-            name = f"{folder}/{pinned}.json"
-            if not RULE_BLOB.match(name):
-                raise AssessmentUnavailable(f"malformed rule_layer_version: {pinned}")
-            doc = self._document("rules", self._rules, name)
+            top_version, dev_version = parse_rule_pin(pinned)
+            if dev_version and self.environment == "prod":
+                raise AssessmentUnavailable("rule_layer_version includes dev-only rules, which prod does not serve")
         else:
-            names = [n for n in self._names("rules", self._rules, f"{folder}/") if RULE_BLOB.match(n)]
-            if not names:
-                return "none", []
-            doc = self._document("rules", self._rules, max(names))
-        version = doc["rule_layer_version"]
-        rules = doc["rules"]
+            top_version = self._latest_version(f"{folder}/", RULE_BLOB)
+            dev_version = None
+            if self.environment == "dev":
+                dev_version = self._latest_version(f"dev/{folder}/", DEV_RULE_BLOB)
+
+        rules: list[dict[str, Any]] = []
+        if top_version:
+            rules += self._load_rule_doc(f"{folder}/{top_version}.json", top_version)["rules"]
+        if dev_version:
+            rules += self._load_rule_doc(f"dev/{folder}/{dev_version}.json", dev_version)["rules"]
+        if not top_version and not dev_version:
+            return "none", []
+        version = top_version or "none"
+        if dev_version:
+            version = f"{version}+dev-{dev_version}"
+
+        ids = [r.get("rule_id") for r in rules]
+        duplicates = sorted({i for i in ids if ids.count(i) > 1})
+        if duplicates:
+            raise AssessmentUnavailable(f"rule_id appears in more than one rule layer document: {duplicates}")
         # Only structural errors fail the load. Review and evaluator problems are decided per rule
         # at request time, so an unregistered evaluator becomes needs_review, not a failed assessment.
         problems = [f"{r.get('rule_id')}: {p}" for r in rules for p in schema_errors(r, baseline)]
@@ -273,18 +315,19 @@ class Registry:
             pin["baseline_version"] = baseline.version
         rl_version, rules = self._resolve_rule_layer(market, category, pin.get("rule_layer_version"), baseline)
         pin_set = {k: v for k, v in pin.items() if v}
-        return get_label_requirements({**request, "pin": pin_set}, baseline, rl_version, rules, _utc_now())
+        return get_label_requirements({**request, "pin": pin_set}, baseline, rl_version, rules, _utc_now(),
+                                      environment=self.environment)
 
     def get_rule(self, rule_id: str) -> dict[str, Any]:
-        latest: dict[tuple[str, str], str] = {}
+        # Latest file per folder: "MARKET/category" for top-level docs, "dev/MARKET/category" in dev only.
+        latest: dict[str, str] = {}
         for name in self._names("rules", self._rules, ""):
-            match = RULE_BLOB.match(name)
-            if match:
-                market, category, version = match.groups()
-                if version > latest.get((market, category), ""):
-                    latest[(market, category)] = version
-        for (market, category), version in sorted(latest.items()):
-            doc = self._document("rules", self._rules, f"{market}/{category}/{version}.json")
+            if RULE_BLOB.match(name) or (self.environment == "dev" and DEV_RULE_BLOB.match(name)):
+                folder = name.rsplit("/", 1)[0]
+                if name > latest.get(folder, ""):
+                    latest[folder] = name
+        for folder, name in sorted(latest.items()):
+            doc = self._document("rules", self._rules, name)
             for rule in doc["rules"]:
                 if rule["rule_id"] == rule_id:
                     baseline = self._baseline_for(self._latest_baseline_cells(None))
@@ -297,16 +340,17 @@ class Registry:
         return {"status": "not_found", "rule_id": rule_id}
 
 
-def _run(call: Callable[[], dict[str, Any]]) -> dict[str, Any]:
-    """Map registry errors to the response statuses in regulations-mcp.md."""
+def _run(registry: Registry, call: Callable[[], dict[str, Any]]) -> dict[str, Any]:
+    """Map registry errors to the response statuses in regulations-mcp.md. Every response names its environment."""
     try:
-        return call()
+        result = call()
     except (AssessmentUnavailable, SourceError) as exc:
-        return {"status": "assessment_unavailable", "reason": str(exc), "retrieved_at": _utc_now()}
+        result = {"status": "assessment_unavailable", "reason": str(exc), "retrieved_at": _utc_now()}
     except UnsupportedRequest as exc:
-        return {"status": "unsupported_request", "reason": str(exc)}
+        result = {"status": "unsupported_request", "reason": str(exc)}
     except KeyError as exc:
-        return {"status": "invalid_request", "reason": f"missing field: {exc.args[0]}"}
+        result = {"status": "invalid_request", "reason": f"missing field: {exc.args[0]}"}
+    return {**result, "environment": registry.environment}
 
 
 def build_server(registry: Registry, **settings: Any) -> FastMCP:
@@ -315,38 +359,40 @@ def build_server(registry: Registry, **settings: Any) -> FastMCP:
     @server.tool()
     def baseline_status() -> dict[str, Any]:
         """Baseline and rule-layer versions, record counts and change summaries."""
-        return _run(registry.baseline_status)
+        return _run(registry, registry.baseline_status)
 
     @server.tool()
     def search_requirements(query: str = "", market: str | None = None,
                             product_category: str | None = None, status: str | None = None,
                             limit: int = 50) -> dict[str, Any]:
         """Search baseline records by free text and filters."""
-        return _run(lambda: registry.search_requirements(query, market, product_category, status, limit))
+        return _run(registry, lambda: registry.search_requirements(query, market, product_category, status, limit))
 
     @server.tool()
     def get_record(record_id: str) -> dict[str, Any]:
         """Full baseline parent record by record_id."""
-        return _run(lambda: registry.get_record(record_id))
+        return _run(registry, lambda: registry.get_record(record_id))
 
     @server.tool()
     def get_label_requirements(request: dict[str, Any]) -> dict[str, Any]:
         """Approved rules applicable to a label request, with forthcoming records and coverage."""
-        return _run(lambda: registry.get_label_requirements(request))
+        return _run(registry, lambda: registry.get_label_requirements(request))
 
     @server.tool()
     def get_rule(rule_id: str) -> dict[str, Any]:
         """One rule with its review metadata and parent record."""
-        return _run(lambda: registry.get_rule(rule_id))
+        return _run(registry, lambda: registry.get_rule(rule_id))
 
     return server
 
 
 def main() -> None:
     account_url = os.environ["REG_STORAGE_ACCOUNT_URL"]
+    # ENVIRONMENT comes only from deployment config. An unknown value fails startup, never defaults to dev.
     registry = Registry(
         blob_store(account_url, os.environ.get("REG_BASELINE_CONTAINER", "memory")),
         blob_store(account_url, os.environ.get("REG_RULE_CONTAINER", "rule-layer")),
+        environment=os.environ.get("ENVIRONMENT", "prod"),
     )
     server = build_server(
         registry,

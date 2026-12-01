@@ -133,6 +133,7 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
             { name: 'REG_STORAGE_ACCOUNT_URL', value: storageHost }
             { name: 'REG_BASELINE_CONTAINER', value: 'memory' }
             { name: 'REG_RULE_CONTAINER', value: 'rule-layer' }
+            { name: 'ENVIRONMENT', value: 'dev' }
             { name: 'AZURE_CLIENT_ID', value: identity.properties.clientId }
             { name: 'PORT', value: string(targetPort) }
           ]

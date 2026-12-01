@@ -19,9 +19,14 @@ PPWR_UPCOMING = "EU-cross_category-ppwr-harmonised-material-label"
 CROSS_RECORD = "EU-cross_category-ppwr-misleading-labels-environmental-claims"
 NOW = "2026-12-01T00:00:00Z"
 REVIEWERS = {
-    "r1": {"reviewer_id": "r1", "role": "regulatory_reviewer",
+    "r1": {"reviewer_id": "r1", "reviewer_class": "regulatory_reviewer",
            "scope": {"markets": ["EU"], "baseline_categories": ["food_nonalcoholic_beverages"]},
            "active_from": "2026-01-01", "active_to": None},
+}
+DEV_REVIEWERS = {
+    "dev1": {"reviewer_id": "dev1", "reviewer_class": "dev_unreviewed",
+             "scope": {"markets": ["EU"], "baseline_categories": ["food_nonalcoholic_beverages"]},
+             "active_from": "2026-01-01", "active_to": None},
 }
 
 
@@ -78,8 +83,8 @@ class ApplicabilityTests(unittest.TestCase):
             "severity": "blocking", "severity_basis": "reviewed", "required_action": "add_element",
             "citation": {"regulation": "x", "article": "1", "source_url": "https://example.org/x"},
             "conditions": [], "exemptions": [],
-            "review": {"state": "approved", "author_id": "a1", "reviewer_id": "r1", "reviewed_at": "2026-11-01",
-                       "verified_against": "text v1"},
+            "review": {"state": "approved", "review_class": "regulatory_reviewer", "author_id": "a1",
+                       "reviewer_id": "r1", "reviewed_at": "2026-11-01", "verified_against": "text v1"},
             "confidence": "high", "supersedes": None,
         }
 
@@ -184,7 +189,7 @@ class ApplicabilityTests(unittest.TestCase):
         bad["severity_basis"] = "proposed"
         errors = validate_rule(bad, self.baseline)
         self.assertIn("approved rule missing review.reviewer_id", errors)
-        self.assertIn("approved rule must have severity_basis 'reviewed'", errors)
+        self.assertIn("approved regulatory_reviewer rule must have severity_basis 'reviewed'", errors)
 
     def test_pinned_version_mismatch_is_unavailable(self):
         with self.assertRaises(AssessmentUnavailable):
@@ -213,6 +218,75 @@ class ApplicabilityTests(unittest.TestCase):
             self.baseline, "v001", [self.rule], NOW, reviewers=REVIEWERS)
         self.assertEqual(result["rules"][0]["flags"], ["product_type_unknown"])
         self.assertIn("member_state_rules:SE", result["coverage"]["not_covered"])
+
+
+class DevSelfReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.baseline = load_baseline()
+        self.rule = {
+            "rule_id": "EU_TEST_DEV", "parent_record_id": FIC_RECORD,
+            "market": "EU", "member_states": [], "product_category": "prepacked_food",
+            "product_types": ["solid_food"], "requirement": "test", "applies_to": ["claims"],
+            "check": {"type": "presence", "evaluator": "element_present", "params": {}},
+            "severity": "major", "severity_basis": "proposed", "required_action": "add_element",
+            "citation": {"regulation": "x", "article": "1", "source_url": "https://example.org/x"},
+            "conditions": [], "exemptions": [],
+            "review": {"state": "approved", "review_class": "dev_unreviewed", "author_id": "dev1",
+                       "reviewer_id": "dev1", "reviewed_at": "2026-11-01", "verified_against": "text v1"},
+            "confidence": "high", "supersedes": None,
+        }
+
+    def test_dev_self_approval_passes_the_review_gate(self):
+        self.assertEqual(validate_rule(self.rule, self.baseline, DEV_REVIEWERS), [])
+
+    def test_dev_approval_must_keep_proposed_severity(self):
+        rule = copy.deepcopy(self.rule)
+        rule["severity_basis"] = "reviewed"
+        self.assertIn("approved dev_unreviewed rule must have severity_basis 'proposed'",
+                      validate_rule(rule, self.baseline, DEV_REVIEWERS))
+
+    def test_reviewer_class_must_match_the_review_class(self):
+        rule = copy.deepcopy(self.rule)
+        rule["review"]["review_class"] = "regulatory_reviewer"
+        rule["review"]["author_id"] = "a1"
+        rule["severity_basis"] = "reviewed"
+        self.assertIn("reviewer dev1 is dev_unreviewed, but the rule is approved as regulatory_reviewer",
+                      validate_rule(rule, self.baseline, DEV_REVIEWERS))
+
+    def test_prod_never_serves_or_lists_dev_approvals(self):
+        result = get_label_requirements(request(include_drafts=True), self.baseline, "v001", [self.rule], NOW,
+                                        reviewers=DEV_REVIEWERS, environment="prod")
+        self.assertEqual(result["rules"], [])
+        self.assertEqual(result["draft_rules"], [])
+        self.assertEqual(result["environment"], "prod")
+        self.assertFalse(result["unreviewed_rules_served"])
+
+    def test_dev_serves_dev_approval_with_banner_and_proposed_severity(self):
+        result = get_label_requirements(request(), self.baseline, "v001", [self.rule], NOW,
+                                        reviewers=DEV_REVIEWERS, environment="dev")
+        (served,) = result["rules"]
+        self.assertEqual(served["banner"], "Unreviewed rules — development only")
+        self.assertEqual(served["review_class"], "dev_unreviewed")
+        self.assertEqual(served["severity_basis"], "proposed")
+        self.assertIn("unreviewed_dev_only", served["flags"])
+        self.assertEqual(result["environment"], "dev")
+        self.assertTrue(result["unreviewed_rules_served"])
+        self.assertEqual(result["coverage"]["rules_by_review_class"],
+                         {"regulatory_reviewer": 0, "dev_unreviewed": 1})
+
+    def test_regulatory_rules_carry_no_banner(self):
+        rule = copy.deepcopy(self.rule)
+        rule["review"] = {"state": "approved", "review_class": "regulatory_reviewer", "author_id": "a1",
+                          "reviewer_id": "r1", "reviewed_at": "2026-11-01", "verified_against": "text v1"}
+        rule["severity_basis"] = "reviewed"
+        result = get_label_requirements(request(), self.baseline, "v001", [rule], NOW,
+                                        reviewers=REVIEWERS | DEV_REVIEWERS, environment="dev")
+        self.assertNotIn("banner", result["rules"][0])
+        self.assertFalse(result["unreviewed_rules_served"])
+
+    def test_unknown_environment_is_rejected(self):
+        with self.assertRaises(ValueError):
+            get_label_requirements(request(), self.baseline, "v001", [self.rule], NOW, environment="staging")
 
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
-from rule_layer import Baseline, load_reviewers, validate_rule
+from rule_layer import DEV_FOLDER, DEV_UNREVIEWED, Baseline, load_reviewers, validate_rule
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_RULE_DIR = HERE
@@ -56,7 +56,8 @@ def approved_logins(reviews: Iterable[Mapping[str, Any]]) -> set[str]:
 def pr_approval_errors(rule: Mapping[str, Any], reviewers: Mapping[str, Mapping[str, Any]],
                        logins: set[str]) -> list[str]:
     review = rule.get("review", {})
-    if review.get("state") != "approved":
+    # A dev_unreviewed approval is self-approved by its developer, who cannot approve their own PR on GitHub.
+    if review.get("state") != "approved" or review.get("review_class") == DEV_UNREVIEWED:
         return []
     reviewer = reviewers.get(review.get("reviewer_id"))
     if reviewer is None:
@@ -68,18 +69,35 @@ def pr_approval_errors(rule: Mapping[str, Any], reviewers: Mapping[str, Mapping[
 
 
 def check_rule_files(rule_dir: Path, baseline: Baseline, reviewers: Mapping[str, Mapping[str, Any]],
-                     changed: set[Path] | None = None, logins: set[str] | None = None) -> list[str]:
-    """Returns one message per problem. `changed` and `logins` together enable the PR approval check."""
+                     changed: set[Path] | None = None, logins: set[str] | None = None,
+                     production: bool = False) -> list[str]:
+    """Returns one message per problem. `changed` and `logins` together enable the PR approval check.
+
+    Files live at MARKET/category/vNNN.json (regulatory_reviewer only) or dev/MARKET/category/vNNN.json
+    (dev_unreviewed only). `production` also fails any approved dev_unreviewed rule, wherever it sits.
+    """
     problems: list[str] = []
-    for path in sorted(rule_dir.glob("*/*/v*.json")):
+    for path in sorted(rule_dir.rglob("v*.json")):
+        rel = path.relative_to(rule_dir)
+        in_dev = rel.parts[0] == DEV_FOLDER
+        if len(rel.parts) != (4 if in_dev else 3):
+            problems.append(f"{rel}: rule file is outside MARKET/category or dev/MARKET/category")
+            continue
         doc = json.loads(path.read_text(encoding="utf-8"))
         for rule in doc["rules"]:
             rid = rule.get("rule_id")
+            review_class = rule.get("review", {}).get("review_class")
+            if in_dev and review_class != DEV_UNREVIEWED:
+                problems.append(f"{rel}: {rid}: dev folder may only hold dev_unreviewed rules")
+            if not in_dev and review_class == DEV_UNREVIEWED:
+                problems.append(f"{rel}: {rid}: dev_unreviewed rule outside the dev folder")
+            if production and rule.get("review", {}).get("state") == "approved" and review_class == DEV_UNREVIEWED:
+                problems.append(f"{rel}: {rid}: dev_unreviewed approval cannot be part of a production release")
             for error in validate_rule(rule, baseline, reviewers):
-                problems.append(f"{path.relative_to(rule_dir)}: {rid}: {error}")
+                problems.append(f"{rel}: {rid}: {error}")
             if changed is not None and logins is not None and path.resolve() in changed:
                 for error in pr_approval_errors(rule, reviewers, logins):
-                    problems.append(f"{path.relative_to(rule_dir)}: {rid}: {error}")
+                    problems.append(f"{rel}: {rid}: {error}")
     return problems
 
 
@@ -93,6 +111,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="rule files changed in this PR; each approved rule in them needs a PR approval")
     parser.add_argument("--reviews", type=Path, default=None,
                         help="JSON from `gh api repos/OWNER/REPO/pulls/N/reviews --paginate`")
+    parser.add_argument("--production", action="store_true",
+                        help="fail any approved dev_unreviewed rule; use for every production release")
     args = parser.parse_args(argv)
 
     reviewers = load_reviewers(json.loads(args.reviewers.read_text(encoding="utf-8")))
@@ -106,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     if (changed is None) != (logins is None):
         parser.error("--changed and --reviews must be given together")
 
-    problems = check_rule_files(args.rule_dir, baseline, reviewers, changed, logins)
+    problems = check_rule_files(args.rule_dir, baseline, reviewers, changed, logins, args.production)
     for problem in problems:
         print(f"FAIL {problem}")
     print(f"{len(problems)} problem(s)")

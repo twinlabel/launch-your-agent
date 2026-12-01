@@ -1,5 +1,8 @@
 """Registry and tool-level tests for the read-only Regulations MCP, using local stores."""
 
+import copy
+import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -44,15 +47,18 @@ class RegistryTests(unittest.TestCase):
 
     def test_missing_pinned_baseline_fails_closed(self):
         pins = {"baseline_version": "EU/food_nonalcoholic_beverages@v999"}
-        result = _run(lambda: registry().get_label_requirements(request(pin=pins)))
+        reg = registry()
+        result = _run(reg, lambda: reg.get_label_requirements(request(pin=pins)))
         self.assertEqual(result["status"], "assessment_unavailable")
 
     def test_missing_pinned_rule_layer_fails_closed(self):
-        result = _run(lambda: registry().get_label_requirements(request(pin={"rule_layer_version": "v999"})))
+        reg = registry()
+        result = _run(reg, lambda: reg.get_label_requirements(request(pin={"rule_layer_version": "v999"})))
         self.assertEqual(result["status"], "assessment_unavailable")
 
     def test_unknown_category_is_unsupported(self):
-        result = _run(lambda: registry().get_label_requirements(request(product_category="dairy")))
+        reg = registry()
+        result = _run(reg, lambda: reg.get_label_requirements(request(product_category="dairy")))
         self.assertEqual(result["status"], "unsupported_request")
 
     def test_get_rule_returns_rule_with_parent_record(self):
@@ -89,6 +95,70 @@ class RegistryTests(unittest.TestCase):
     def test_parse_pin_rejects_malformed_value(self):
         with self.assertRaises(Exception):
             parse_pin("EU/food_nonalcoholic_beverages")
+
+
+class DevModeTests(unittest.TestCase):
+    """Dev self-review: a dev/ rule is served only by a dev deployment and never by prod."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        seed = json.loads((HERE / "EU" / "food_nonalcoholic_beverages" / "v001.json").read_text(encoding="utf-8"))
+        (root / "EU" / "food_nonalcoholic_beverages").mkdir(parents=True)
+        (root / "EU" / "food_nonalcoholic_beverages" / "v001.json").write_text(json.dumps(seed), encoding="utf-8")
+        dev_rule = copy.deepcopy(seed["rules"][0])
+        dev_rule["rule_id"] = "DEV_SELF_REVIEW_TEST"
+        dev_rule["review"] = {"state": "approved", "review_class": "dev_unreviewed", "author_id": "dev1",
+                              "reviewer_id": "dev1", "reviewed_at": "2026-11-01",
+                              "verified_against": "2026-11-01"}
+        dev_rule["severity_basis"] = "proposed"
+        dev_dir = root / "dev" / "EU" / "food_nonalcoholic_beverages"
+        dev_dir.mkdir(parents=True)
+        (dev_dir / "v001.json").write_text(
+            json.dumps({"rule_layer_version": "v001", "rules": [dev_rule]}), encoding="utf-8")
+        self.rules = LocalStore(root)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def dev_registry(self):
+        return Registry(LocalStore(TWIN_AGENT), self.rules, environment="dev")
+
+    def prod_registry(self):
+        return Registry(LocalStore(TWIN_AGENT), self.rules, environment="prod")
+
+    def test_dev_deployment_serves_dev_rule_and_names_environment(self):
+        reg = self.dev_registry()
+        result = _run(reg, lambda: reg.get_rule("DEV_SELF_REVIEW_TEST"))
+        self.assertEqual(result["rule"]["rule_id"], "DEV_SELF_REVIEW_TEST")
+        self.assertEqual(result["environment"], "dev")
+
+    def test_prod_deployment_never_serves_dev_rule(self):
+        reg = self.prod_registry()
+        result = _run(reg, lambda: reg.get_rule("DEV_SELF_REVIEW_TEST"))
+        self.assertEqual(result["status"], "not_found")
+        self.assertEqual(result["environment"], "prod")
+
+    def test_prod_unpinned_version_excludes_dev_layer(self):
+        reg = self.prod_registry()
+        result = _run(reg, lambda: reg.get_label_requirements(request()))
+        self.assertEqual(result["rule_layer_version"], "v001")
+
+    def test_dev_unpinned_version_includes_dev_layer(self):
+        reg = self.dev_registry()
+        result = _run(reg, lambda: reg.get_label_requirements(request()))
+        self.assertEqual(result["rule_layer_version"], "v001+dev-v001")
+
+    def test_prod_rejects_pin_naming_dev_layer(self):
+        reg = self.prod_registry()
+        pins = {"rule_layer_version": "v001+dev-v001"}
+        result = _run(reg, lambda: reg.get_label_requirements(request(pin=pins)))
+        self.assertNotEqual(result.get("rule_layer_version"), "v001+dev-v001")
+        self.assertIn(result["status"], {"assessment_unavailable", "invalid_request", "unsupported_request"})
+
+    def test_unknown_environment_fails_at_startup(self):
+        with self.assertRaises(ValueError):
+            Registry(LocalStore(TWIN_AGENT), self.rules, environment="staging")
 
 
 class ServerTests(unittest.TestCase):

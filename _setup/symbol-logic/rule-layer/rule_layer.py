@@ -16,7 +16,15 @@ SEVERITIES = ("blocking", "major", "minor", "informational")
 SEVERITY_BASIS = ("proposed", "reviewed")
 REVIEW_STATES = ("draft", "in_review", "approved", "retired")
 CONFIDENCES = ("high", "medium", "low")
-REVIEWER_ROLE = "regulatory_reviewer"
+REVIEW_CLASSES = ("regulatory_reviewer", "dev_unreviewed")
+REGULATORY = "regulatory_reviewer"
+DEV_UNREVIEWED = "dev_unreviewed"
+# The severity basis an approval of each class must record.
+CLASS_SEVERITY_BASIS = {REGULATORY: "reviewed", DEV_UNREVIEWED: "proposed"}
+# Rule files for dev_unreviewed approvals live under this folder. Only the dev server reads it.
+DEV_FOLDER = "dev"
+DEV_BANNER = "Unreviewed rules — development only"
+ENVIRONMENTS = ("dev", "prod")
 UNKNOWN = "unknown"
 
 # Parent statuses that are never returned, not even as forthcoming.
@@ -179,8 +187,12 @@ def _registry_errors(rule: Mapping[str, Any], reviewer_id: str,
     reviewer = reviewers[reviewer_id]
     errors: list[str] = []
     scope = reviewer.get("scope", {})
-    if reviewer.get("role") != REVIEWER_ROLE:
-        errors.append(f"reviewer {reviewer_id} does not have role {REVIEWER_ROLE}")
+    review_class = rule["review"].get("review_class")
+    if reviewer.get("reviewer_class") not in REVIEW_CLASSES:
+        errors.append(f"reviewer {reviewer_id} has no valid reviewer_class")
+    elif reviewer["reviewer_class"] != review_class:
+        errors.append(f"reviewer {reviewer_id} is {reviewer['reviewer_class']}, "
+                      f"but the rule is approved as {review_class}")
     if rule["market"] not in scope.get("markets", []) or \
             PRODUCT_CATEGORY_MAP.get(rule["product_category"]) not in scope.get("baseline_categories", []):
         errors.append(f"reviewer {reviewer_id} is not in scope for this rule")
@@ -201,16 +213,20 @@ def review_errors(rule: Mapping[str, Any],
     review = rule.get("review", {})
     if review.get("state") != "approved":
         return []
+    review_class = review.get("review_class")
+    if review_class not in REVIEW_CLASSES:
+        return ["approved rule must have review_class regulatory_reviewer or dev_unreviewed"]
     errors: list[str] = []
-    if rule.get("severity_basis") != "reviewed":
-        errors.append("approved rule must have severity_basis 'reviewed'")
+    expected_basis = CLASS_SEVERITY_BASIS[review_class]
+    if rule.get("severity_basis") != expected_basis:
+        errors.append(f"approved {review_class} rule must have severity_basis '{expected_basis}'")
     author = review.get("author_id")
     reviewer_id = review.get("reviewer_id")
     if not author:
         errors.append("approved rule missing review.author_id")
     if not reviewer_id:
         errors.append("approved rule missing review.reviewer_id")
-    elif reviewer_id == author:
+    elif reviewer_id == author and review_class == REGULATORY:
         errors.append("reviewer must differ from the rule author")
     elif reviewers is not None:
         errors.extend(_registry_errors(rule, reviewer_id, reviewers))
@@ -264,7 +280,10 @@ def _forthcoming_item(parent: Mapping[str, Any], reason: str) -> dict[str, Any]:
 
 def get_label_requirements(request: Mapping[str, Any], baseline: Baseline, rule_layer_version: str,
                            rules: list[dict[str, Any]], retrieved_at: str,
-                           reviewers: Mapping[str, Mapping[str, Any]] | None = None) -> dict[str, Any]:
+                           reviewers: Mapping[str, Mapping[str, Any]] | None = None,
+                           environment: str = "prod") -> dict[str, Any]:
+    if environment not in ENVIRONMENTS:
+        raise ValueError(f"unknown environment: {environment}")
     market = request["market"]
     member_states = list(request.get("member_states") or [])
     product_type = request["product_type"]
@@ -300,6 +319,8 @@ def get_label_requirements(request: Mapping[str, Any], baseline: Baseline, rule_
         if parent_id not in parents or rule["market"] != market:
             continue
         state = rule["review"]["state"]
+        if state == "approved" and rule["review"].get("review_class") == DEV_UNREVIEWED and environment == "prod":
+            continue  # Prod never serves or lists a dev-only approval, not even as a draft.
         if state == "draft":
             if request.get("include_drafts"):
                 draft_candidates.append(rule)
@@ -343,7 +364,13 @@ def get_label_requirements(request: Mapping[str, Any], baseline: Baseline, rule_
             flags.append("confidence_below_high")
         if rule["check"]["evaluator"] not in EVALUATORS:
             flags.append("evaluator_unregistered")
-        served.append({**copy.deepcopy(rule), "flags": flags, "needs_review": bool(flags)})
+        review_class = rule["review"]["review_class"]
+        if review_class == DEV_UNREVIEWED:
+            flags.append("unreviewed_dev_only")
+        item = {**copy.deepcopy(rule), "review_class": review_class, "flags": flags, "needs_review": bool(flags)}
+        if review_class == DEV_UNREVIEWED:
+            item["banner"] = DEV_BANNER
+        served.append(item)
 
     covered_groups = sorted({r["parent_record_id"] for r in candidates})
     covered_types = sorted({t for r in candidates for t in r["product_types"]} & set(MAPPED_PRODUCT_TYPES))
@@ -370,6 +397,8 @@ def get_label_requirements(request: Mapping[str, Any], baseline: Baseline, rule_
                          if parents[rid].get("date_not_confirmed") is True and parents[rid].get("source_url")})
 
     result: dict[str, Any] = {
+        "environment": environment,
+        "unreviewed_rules_served": any(r["review_class"] == DEV_UNREVIEWED for r in served),
         "baseline_version": baseline.version,
         "rule_layer_version": rule_layer_version,
         "retrieved_at": retrieved_at,
@@ -378,6 +407,7 @@ def get_label_requirements(request: Mapping[str, Any], baseline: Baseline, rule_
         "coverage": {
             "covered_rule_groups": covered_groups,
             "covered_product_types": covered_types,
+            "rules_by_review_class": {c: sum(1 for r in served if r["review_class"] == c) for c in REVIEW_CLASSES},
             "not_covered": not_covered,
             "unverified_sources": unverified,
             "baseline_gaps": [f"{t}: rules sit in baseline category {c}, outside the mapping"

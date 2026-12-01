@@ -4,18 +4,19 @@ import unittest
 from pathlib import Path
 
 from ci_check import approved_logins, check_rule_files, load_baseline, parse_reviews, pr_approval_errors
-from test_rule_layer import REVIEWERS, load_baseline as load_fixture_baseline
+from test_rule_layer import DEV_REVIEWERS, REVIEWERS, load_baseline as load_fixture_baseline
 
 SEED = Path(__file__).resolve().parent / "EU" / "food_nonalcoholic_beverages" / "v001.json"
 REVIEWERS_WITH_LOGIN = {"r1": {**REVIEWERS["r1"], "github_login": "reviewer-one"}}
+ALL_REVIEWERS = REVIEWERS_WITH_LOGIN | DEV_REVIEWERS
 
 
 def approved_rule(**overrides):
     rule = {
         "rule_id": "EU_TEST",
         "check": {"evaluator": "cell_present"},
-        "review": {"state": "approved", "author_id": "a1", "reviewer_id": "r1",
-                   "reviewed_at": "2026-11-01", "verified_against": "2026-11-01"},
+        "review": {"state": "approved", "review_class": "regulatory_reviewer", "author_id": "a1",
+                   "reviewer_id": "r1", "reviewed_at": "2026-11-01", "verified_against": "2026-11-01"},
         "severity_basis": "reviewed",
     }
     rule.update(overrides)
@@ -79,6 +80,61 @@ class CheckRuleFilesTests(unittest.TestCase):
             self.write_rule_file(root, [rule])
             problems = check_rule_files(root, self.baseline, REVIEWERS_WITH_LOGIN)
             self.assertTrue(any("unregistered evaluator" in p for p in problems), problems)
+
+    def write_at(self, root, rel_parts, rules):
+        path = root.joinpath(*rel_parts)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"rules": rules}), encoding="utf-8")
+        return path
+
+    @staticmethod
+    def dev_rule(**overrides):
+        review = {"state": "approved", "review_class": "dev_unreviewed", "author_id": "a1",
+                  "reviewer_id": "dev1", "reviewed_at": "2026-11-01", "verified_against": "2026-11-01"}
+        return approved_rule(review=review, severity_basis="proposed", **overrides)
+
+    def test_dev_unreviewed_rule_outside_dev_folder_fails(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write_at(root, ["EU", "food", "v001.json"], [self.dev_rule()])
+            problems = check_rule_files(root, self.baseline, ALL_REVIEWERS)
+            self.assertTrue(any("outside the dev folder" in p for p in problems), problems)
+
+    def test_regulatory_rule_inside_dev_folder_fails(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write_at(root, ["dev", "EU", "food", "v001.json"], [approved_rule()])
+            problems = check_rule_files(root, self.baseline, ALL_REVIEWERS)
+            self.assertTrue(any("may only hold dev_unreviewed" in p for p in problems), problems)
+
+    def test_file_outside_market_category_depth_fails(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write_at(root, ["EU", "v001.json"], [approved_rule()])
+            problems = check_rule_files(root, self.baseline, ALL_REVIEWERS)
+            self.assertTrue(any("outside MARKET/category" in p for p in problems), problems)
+
+    def test_production_fails_approved_dev_unreviewed_rule(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write_at(root, ["dev", "EU", "food", "v001.json"], [self.dev_rule()])
+            problems = check_rule_files(root, self.baseline, ALL_REVIEWERS, production=True)
+            self.assertTrue(any("cannot be part of a production release" in p for p in problems), problems)
+
+    def test_dev_release_allows_approved_dev_unreviewed_rule(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write_at(root, ["dev", "EU", "food", "v001.json"], [self.dev_rule()])
+            problems = check_rule_files(root, self.baseline, ALL_REVIEWERS, production=False)
+            self.assertFalse(any("production release" in p or "dev folder" in p for p in problems), problems)
+
+    def test_dev_self_approval_needs_no_pr_approval(self):
+        self.assertEqual(pr_approval_errors(self.dev_rule(), ALL_REVIEWERS, set()), [])
 
     def test_changed_approved_rule_without_pr_approval_fails(self):
         import tempfile
