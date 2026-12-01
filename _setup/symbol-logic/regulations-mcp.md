@@ -11,13 +11,73 @@ Defines the contract between the rules service (`services/rules`) and the TwinLa
 | Rule-layer storage | **Separate Blob container `rule-layer`**, not a folder in `memory`. |
 | MCP server | **New Azure-hosted server only.** It is the single source of truth for assessments. The existing TwinLabel MCP is not used for assessment and does not get the new tools. |
 | Retention | **10 years** for pinned baseline and rule-layer versions. Audit records that reference them are retained at least as long. Confirm with counsel. |
-| Regulatory reviewer | **TBD (work in progress).** See "Reviewer gate" below. |
+| Regulatory reviewer | **TBD (work in progress).** See "Reviewer gate" and "Dev self-review mode" below. |
+| Current phase | **Development only, no external users.** The relaxed gate in "Dev self-review mode" applies to the dev environment only. |
 
 ### Reviewer gate
 
-Until a named regulatory reviewer is registered, **no rule can reach `approved`**. All seed rules stay `draft`, the server serves no rules for assessment, and the engine produces only presence checks of the FIC particulars plus `needs_review` findings, with everything else in `coverage.not_covered`. Do not work around this by self-approving, by setting `review.state` in code, or by treating `proposed` severities as reviewed.
+Until a named regulatory reviewer is registered, **no rule can reach `approved` under the `regulatory_reviewer` class**. In production, all seed rules stay `draft`, the server serves no rules for assessment, and the engine produces only presence checks of the FIC particulars plus `needs_review` findings, with everything else in `coverage.not_covered`. Do not work around this by self-approving under the real class, by setting `review.state` in code, or by treating `proposed` severities as reviewed. The only sanctioned exception is dev self-review mode below.
 
-When a reviewer is named:
+### Dev self-review mode
+
+Lets the engine, annotator and golden tests be built against rules that load, without pretending legal review has happened.
+
+**Environment switch.** The server reads `ENVIRONMENT` (`dev` or `prod`) from its deployment configuration, not from the request. The dev and prod deployments are separate. Production must not be able to enable dev mode through a request parameter, a flag in a rule file or an environment variable that CI or a client can change.
+
+**Reviewer classes.** The reviewer registry (`reviewers.json`, admin-only storage) has a `reviewer_class` per entry:
+
+| Class | Who | May approve | Served in |
+|---|---|---|---|
+| `regulatory_reviewer` | A qualified person with EU food-law expertise, not the rule's author | Any rule | dev and prod |
+| `dev_unreviewed` | The developer, for testing | Any rule, including their own | **dev only** |
+
+```json
+{
+  "reviewer_id": "rv-dev-01",
+  "reviewer_class": "dev_unreviewed",
+  "active_from": "2026-12-01",
+  "active_to": null
+}
+```
+
+**Rule fields.** An approved rule records the class that approved it:
+
+```json
+"review": {
+  "state": "approved",
+  "review_class": "dev_unreviewed",
+  "reviewer_id": "rv-dev-01",
+  "reviewed_at": "2026-12-01",
+  "verified_against": "EUR-Lex 32011R1169 Art. 21, checked by developer, not legal review"
+}
+```
+
+**Serving rules.**
+
+1. `ENVIRONMENT=prod`: serve only rules with `review_class: regulatory_reviewer`. A `dev_unreviewed` rule is treated as `draft`.
+2. `ENVIRONMENT=dev`: serve both classes, and mark every rule and response with `review_class`.
+3. Every finding from a `dev_unreviewed` rule carries `review_class: dev_unreviewed`. The annotator, UI, JSON, CSV and evidence pack show the banner **"Unreviewed rules — development only"**. The evidence pack's coverage block lists the count of rules by review class.
+4. Severity stays `severity_basis: proposed` for `dev_unreviewed` rules. Only a `regulatory_reviewer` may set `reviewed`.
+5. The dev server's response includes `"environment": "dev"` and `"unreviewed_rules_served": true|false`, so a client can't mistake it for a production answer.
+
+**CI rules.**
+
+- Self-approval (author equals reviewer) is allowed **only** when `review_class` is `dev_unreviewed`. It fails for `regulatory_reviewer`.
+- A rule file with `review_class: dev_unreviewed` cannot be published to any container or version that the prod server reads. Enforce with a separate path or version prefix (for example `rule-layer/dev/...`), not only by convention.
+- CI fails if a `dev_unreviewed` approval appears in a release marked for production.
+- When a `regulatory_reviewer` is named, a rule is promoted by a new version in which that reviewer re-approves the same content. Dev approvals are never converted in place.
+
+**Verification expectations.** Before approving a rule under `dev_unreviewed`, the developer checks the article reference and parameters against the EUR-Lex text and records what was checked in `verified_against`. Parameters not found in the source, such as the 80 cm² small-pack threshold, must be omitted from `params` or marked `test_only: true`. This is a verification of sourcing, not legal review.
+
+**Exit criteria (before any external user).** All of the following, or the dev mode stays off:
+
+1. A named `regulatory_reviewer` and a deputy are registered.
+2. All rules used for assessment are re-approved under `regulatory_reviewer` and published to the production path.
+3. Counsel has confirmed the 10-year retention, and the `rule-layer` immutability policy is then locked.
+4. The UI banner and the `environment` field are checked in an end-to-end test against the production deployment.
+5. This dev mode's configuration is removed from the production deployment template.
+
+When a reviewer is named, in production:
 
 - Register reviewers in a small reviewer registry (pseudonymous `reviewer_id`, role, scope, active from/to). The mapping from ID to a real person is kept outside the rule layer.
 - The rule author and the approving reviewer must be different people.
@@ -26,7 +86,10 @@ When a reviewer is named:
 ### Access and retention
 
 - Container `rule-layer`: versions are immutable (Blob immutability policy), retained 10 years.
-- Write access: CI pipeline and approved reviewers only. The MCP server has read-only access to both `memory` and `rule-layer`. The Watch job has no access to `rule-layer`.
+- Write access: CI pipeline and approved reviewers only. The MCP server has read-only access to both `memory` and `rule-layer`. The Watch job has Contributor on `memory` and `outputs` only, and **no access to `rule-layer`**. Do not grant it account-scope roles.
+- CI/OIDC identity: Reader on `memory`, `rule-layer` and the `admin` container (container scope), so it can read the reviewer registry but not change it. The credential is a federated credential bound to one repository and one branch or environment.
+- The reviewer registry lives in the separate admin storage account, admin-only write. While the project has one developer, that person holds the admin role. Revisit when a second person joins.
+- Record every role change (who, what, before, after) in the audit log. Role changes to live identities need explicit approval.
 - Baseline versions pinned by an assessment must also be retained 10 years. Confirm that the Watch's own retention does not delete them, and snapshot pinned baseline versions into an immutable location if it does.
 - Rule-layer and baseline versions contain no personal data. Reviewer IDs are pseudonymous. Customer artwork has its own, separate retention.
 
@@ -236,7 +299,8 @@ Group rules not in the baseline yet and needing their own parent records before 
 
 ## Open decisions
 
-- Named regulatory reviewer and deputy (TBD, blocks approval of every rule).
+- Named regulatory reviewer and deputy (TBD). Blocks every production approval. Does not block development, see "Dev self-review mode".
+- App-to-app authentication for the rules service (app role with client credentials, instead of the user-delegated `access_as_user` scope). Needed before issue 7.
 - Review SLA when the Watch flags a changed parent record.
 - Whether pinned baseline versions need an immutable snapshot, depending on the Watch's own retention.
 - Where rule files are authored (repository) before CI publishes them to the `rule-layer` container.
@@ -251,7 +315,11 @@ Group rules not in the baseline yet and needing their own parent records before 
 - Coverage block lists every group without approved rules.
 - Re-running with pinned versions reproduces identical findings.
 - With no registered reviewer, no rule is served, the engine returns presence checks plus `needs_review`, and `coverage.not_covered` lists every other group.
-- A rule approved by its own author fails CI.
+- A rule approved by its own author fails CI, unless the approval is `review_class: dev_unreviewed`.
+- `ENVIRONMENT=prod` never serves a `dev_unreviewed` rule, and the setting cannot be changed from a request.
+- `ENVIRONMENT=dev` marks every response with `environment` and `unreviewed_rules_served`, and every finding from a `dev_unreviewed` rule carries the banner text.
+- A `dev_unreviewed` rule file cannot be published to a path the prod server reads.
+- Parameters not found in the source (80 cm²) are absent from `params` or marked `test_only: true`.
 - The parent date check uses `effective_or_deadline_date`. Null or `date_not_confirmed: true` goes to `forthcoming`.
 - Product types outside the category mapping (alcohol, supplements) appear in `coverage.not_covered`.
 - The MCP server's identity cannot write to either container.
