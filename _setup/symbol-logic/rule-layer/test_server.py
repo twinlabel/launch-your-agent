@@ -6,7 +6,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from server import LocalStore, Registry, _run, build_server, parse_pin
+import asyncio
+import base64
+
+from server import REQUIRED_ROLE, LocalStore, Registry, RequireRole, _run, build_server, parse_pin
 
 HERE = Path(__file__).resolve().parent
 TWIN_AGENT = HERE.parent.parent / "TWIN_AGENT"
@@ -159,6 +162,46 @@ class DevModeTests(unittest.TestCase):
     def test_unknown_environment_fails_at_startup(self):
         with self.assertRaises(ValueError):
             Registry(LocalStore(TWIN_AGENT), self.rules, environment="staging")
+
+
+class RequireRoleTests(unittest.TestCase):
+    @staticmethod
+    def token(claims):
+        payload = base64.urlsafe_b64encode(json.dumps(claims).encode()).decode().rstrip("=")
+        return f"Bearer eyJhbGciOiJub25lIn0.{payload}.sig"
+
+    def call(self, authorization):
+        sent = []
+        reached = []
+
+        async def inner(scope, receive, send):
+            reached.append(True)
+            await send({"type": "http.response.start", "status": 200, "headers": []})
+
+        async def send(message):
+            sent.append(message)
+
+        headers = [(b"authorization", authorization.encode())] if authorization else []
+        scope = {"type": "http", "headers": headers}
+        asyncio.run(RequireRole(inner, REQUIRED_ROLE)(scope, None, send))
+        return sent[0]["status"], bool(reached)
+
+    def test_user_token_without_app_role_is_rejected(self):
+        status, reached = self.call(self.token({"scp": "access_as_user", "aud": "api://x"}))
+        self.assertEqual((status, reached), (403, False))
+
+    def test_user_token_with_other_role_is_rejected(self):
+        status, reached = self.call(self.token({"roles": ["Something.Else"]}))
+        self.assertEqual((status, reached), (403, False))
+
+    def test_token_with_rules_read_role_reaches_app(self):
+        status, reached = self.call(self.token({"roles": ["Rules.Read"], "idtyp": "app"}))
+        self.assertEqual((status, reached), (200, True))
+
+    def test_missing_or_malformed_authorization_is_rejected(self):
+        self.assertEqual(self.call(None), (403, False))
+        self.assertEqual(self.call("Bearer not-a-jwt"), (403, False))
+        self.assertEqual(self.call("Basic abc"), (403, False))
 
 
 class ServerTests(unittest.TestCase):

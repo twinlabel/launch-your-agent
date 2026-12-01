@@ -15,6 +15,7 @@ permissions:
 jobs:
   rule-gate:
     runs-on: ubuntu-latest
+    environment: rule-gate
     defaults:
       run:
         working-directory: _setup/symbol-logic/rule-layer
@@ -61,9 +62,22 @@ jobs:
           git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- . \
             | sed 's#^_setup/symbol-logic/rule-layer/##' > "$RUNNER_TEMP/changed.txt"
 
+      - name: Decide production gate scope
+        id: scope
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          # Production mode applies to changes outside dev/ and to any change targeting main.
+          if [ "$BASE_REF" = "main" ] || grep -qv '^dev/' "$RUNNER_TEMP/changed.txt"; then
+            echo "production=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "production=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Run rule gate
         run: |
           python ci_check.py \
             --reviewers "$RUNNER_TEMP/reviewers.json" \
             --reviews "$RUNNER_TEMP/reviews.json" \
-            --changed $(cat "$RUNNER_TEMP/changed.txt")
+            --changed $(cat "$RUNNER_TEMP/changed.txt") \
+            ${{ steps.scope.outputs.production == 'true' && '--production' || '' }}

@@ -133,8 +133,11 @@ class CheckRuleFilesTests(unittest.TestCase):
             problems = check_rule_files(root, self.baseline, ALL_REVIEWERS, production=False)
             self.assertFalse(any("production release" in p or "dev folder" in p for p in problems), problems)
 
-    def test_dev_self_approval_needs_no_pr_approval(self):
-        self.assertEqual(pr_approval_errors(self.dev_rule(), ALL_REVIEWERS, set()), [])
+    def test_dev_self_approval_needs_no_pr_approval_under_dev(self):
+        self.assertEqual(pr_approval_errors(self.dev_rule(), ALL_REVIEWERS, set(), in_dev=True), [])
+
+    def test_dev_self_approval_outside_dev_still_needs_pr_approval(self):
+        self.assertEqual(len(pr_approval_errors(self.dev_rule(), ALL_REVIEWERS, set(), in_dev=False)), 1)
 
     def test_changed_approved_rule_without_pr_approval_fails(self):
         import tempfile

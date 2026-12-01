@@ -54,7 +54,7 @@ Lets the engine, annotator and golden tests be built against rules that load, wi
 
 **Serving rules.**
 
-1. `ENVIRONMENT=prod`: serve only rules with `review_class: regulatory_reviewer`. A `dev_unreviewed` rule is treated as `draft`.
+1. `ENVIRONMENT=prod`: serve only rules with `review_class: regulatory_reviewer`. A `dev_unreviewed` rule is dropped entirely, even when `include_drafts` is requested. It is never listed, counted or returned.
 2. `ENVIRONMENT=dev`: serve both classes, and mark every rule and response with `review_class`.
 3. Every finding from a `dev_unreviewed` rule carries `review_class: dev_unreviewed`. The annotator, UI, JSON, CSV and evidence pack show the banner **"Unreviewed rules — development only"**. The evidence pack's coverage block lists the count of rules by review class.
 4. Severity stays `severity_basis: proposed` for `dev_unreviewed` rules. Only a `regulatory_reviewer` may set `reviewed`.
@@ -62,7 +62,8 @@ Lets the engine, annotator and golden tests be built against rules that load, wi
 
 **CI rules.**
 
-- Self-approval (author equals reviewer) is allowed **only** when `review_class` is `dev_unreviewed`. It fails for `regulatory_reviewer`.
+- Self-approval (author equals reviewer) is allowed **only** when `review_class` is `dev_unreviewed`, and **only** for files under `dev/`. It fails for `regulatory_reviewer` and for any `dev_unreviewed` file outside `dev/`.
+- The CI check runs with `--production` for any change outside `dev/` and on `main`. A failure blocks the merge.
 - A rule file with `review_class: dev_unreviewed` cannot be published to any container or version that the prod server reads. Enforce with a separate path or version prefix (for example `rule-layer/dev/...`), not only by convention.
 - CI fails if a `dev_unreviewed` approval appears in a release marked for production.
 - When a `regulatory_reviewer` is named, a rule is promoted by a new version in which that reviewer re-approves the same content. Dev approvals are never converted in place.
@@ -87,7 +88,8 @@ When a reviewer is named, in production:
 
 - Container `rule-layer`: versions are immutable (Blob immutability policy), retained 10 years.
 - Write access: CI pipeline and approved reviewers only. The MCP server has read-only access to both `memory` and `rule-layer`. The Watch job has Contributor on `memory` and `outputs` only, and **no access to `rule-layer`**. Do not grant it account-scope roles.
-- CI/OIDC identity: Reader on `memory`, `rule-layer` and the `admin` container (container scope), so it can read the reviewer registry but not change it. The credential is a federated credential bound to one repository and one branch or environment.
+- CI/OIDC identity: Reader on `memory`, `rule-layer` and the `admin` container (container scope), so it can read the reviewer registry but not change it. The credential is a federated credential bound to one repository and one GitHub environment (`rule-gate`).
+- App-to-app access to the rules service: the Entra app `regulations-mcp-dev` defines the app role `Rules.Read`. Only that role grants access. A user-delegated token without the role gets 403. Callers authenticate with client credentials and receive the role through an app role assignment. Container Apps Easy Auth validates the token signature, audience and issuer, and the server then checks the `roles` claim.
 - The reviewer registry lives in the separate admin storage account, admin-only write. While the project has one developer, that person holds the admin role. Revisit when a second person joins.
 - Record every role change (who, what, before, after) in the audit log. Role changes to live identities need explicit approval.
 - Baseline versions pinned by an assessment must also be retained 10 years. Confirm that the Watch's own retention does not delete them, and snapshot pinned baseline versions into an immutable location if it does.
@@ -315,7 +317,9 @@ Group rules not in the baseline yet and needing their own parent records before 
 - Coverage block lists every group without approved rules.
 - Re-running with pinned versions reproduces identical findings.
 - With no registered reviewer, no rule is served, the engine returns presence checks plus `needs_review`, and `coverage.not_covered` lists every other group.
-- A rule approved by its own author fails CI, unless the approval is `review_class: dev_unreviewed`.
+- A rule approved by its own author fails CI, unless the approval is `review_class: dev_unreviewed` under `dev/`.
+- `ENVIRONMENT=prod` drops `dev_unreviewed` rules even with `include_drafts`.
+- A user-delegated token without `Rules.Read` is rejected with 403. A client-credentials token with `Rules.Read` is accepted.
 - `ENVIRONMENT=prod` never serves a `dev_unreviewed` rule, and the setting cannot be changed from a request.
 - `ENVIRONMENT=dev` marks every response with `environment` and `unreviewed_rules_served`, and every finding from a `dev_unreviewed` rule carries the banner text.
 - A `dev_unreviewed` rule file cannot be published to a path the prod server reads.

@@ -54,10 +54,12 @@ def approved_logins(reviews: Iterable[Mapping[str, Any]]) -> set[str]:
 
 
 def pr_approval_errors(rule: Mapping[str, Any], reviewers: Mapping[str, Mapping[str, Any]],
-                       logins: set[str]) -> list[str]:
+                       logins: set[str], in_dev: bool = False) -> list[str]:
     review = rule.get("review", {})
-    # A dev_unreviewed approval is self-approved by its developer, who cannot approve their own PR on GitHub.
-    if review.get("state") != "approved" or review.get("review_class") == DEV_UNREVIEWED:
+    # Only files under dev/ may skip the PR approval for a dev_unreviewed self-approval.
+    if review.get("state") != "approved":
+        return []
+    if in_dev and review.get("review_class") == DEV_UNREVIEWED:
         return []
     reviewer = reviewers.get(review.get("reviewer_id"))
     if reviewer is None:
@@ -96,7 +98,7 @@ def check_rule_files(rule_dir: Path, baseline: Baseline, reviewers: Mapping[str,
             for error in validate_rule(rule, baseline, reviewers):
                 problems.append(f"{rel}: {rid}: {error}")
             if changed is not None and logins is not None and path.resolve() in changed:
-                for error in pr_approval_errors(rule, reviewers, logins):
+                for error in pr_approval_errors(rule, reviewers, logins, in_dev):
                     problems.append(f"{rel}: {rid}: {error}")
     return problems
 

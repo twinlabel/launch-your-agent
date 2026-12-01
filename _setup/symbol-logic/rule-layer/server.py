@@ -9,6 +9,7 @@ The server never writes and makes no model calls. See ../regulations-mcp.md.
 
 from __future__ import annotations
 
+import base64
 import json
 import os
 import re
@@ -17,6 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Protocol
 
+import uvicorn
 from mcp.server.fastmcp import FastMCP
 
 from rule_layer import (
@@ -353,6 +355,48 @@ def _run(registry: Registry, call: Callable[[], dict[str, Any]]) -> dict[str, An
     return {**result, "environment": registry.environment}
 
 
+REQUIRED_ROLE = "Rules.Read"
+
+
+def bearer_roles(authorization: str) -> set[str]:
+    """App roles in a bearer token's `roles` claim. Empty when the header is missing or malformed.
+
+    The signature, audience and issuer are checked by Container Apps Easy Auth before a request reaches this code.
+    """
+    scheme, _, token = authorization.partition(" ")
+    parts = token.split(".")
+    if scheme.lower() != "bearer" or len(parts) != 3:
+        return set()
+    try:
+        claims = json.loads(base64.urlsafe_b64decode(parts[1] + "=" * (-len(parts[1]) % 4)))
+    except (ValueError, TypeError):
+        return set()
+    roles = claims.get("roles") if isinstance(claims, dict) else None
+    return set(roles) if isinstance(roles, list) else set()
+
+
+class RequireRole:
+    """ASGI wrapper: HTTP requests without the role get 403. A user token without the app role is rejected."""
+
+    def __init__(self, app: Any, role: str) -> None:
+        self.app = app
+        self.role = role
+
+    async def __call__(self, scope: dict[str, Any], receive: Callable, send: Callable) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        authorization = dict(scope.get("headers", [])).get(b"authorization", b"").decode("latin-1")
+        if self.role not in bearer_roles(authorization):
+            body = json.dumps({"error": "insufficient_role", "required_role": self.role}).encode()
+            await send({"type": "http.response.start", "status": 403,
+                        "headers": [(b"content-type", b"application/json"),
+                                    (b"content-length", str(len(body)).encode())]})
+            await send({"type": "http.response.body", "body": body})
+            return
+        await self.app(scope, receive, send)
+
+
 def build_server(registry: Registry, **settings: Any) -> FastMCP:
     server = FastMCP("twinlabel-regulations", **settings)
 
@@ -399,7 +443,8 @@ def main() -> None:
         host=os.environ.get("HOST", "0.0.0.0"),
         port=int(os.environ.get("PORT", "8080")),
     )
-    server.run(transport="streamable-http")
+    app = RequireRole(server.streamable_http_app(), REQUIRED_ROLE)
+    uvicorn.run(app, host=server.settings.host, port=server.settings.port, log_level="info")
 
 
 if __name__ == "__main__":
