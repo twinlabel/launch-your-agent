@@ -30,6 +30,11 @@ UNKNOWN = "unknown"
 # Parent statuses that are never returned, not even as forthcoming.
 EXCLUDED_PARENT_STATUSES = ("superseded", "repealed")
 
+# Stub evaluators: registered, but they never pass. Served as needs_review with the reason.
+STUB_EVALUATORS = {
+    "same_field_of_vision": "field-of-vision geometry not defined",
+}
+
 # Placeholder registry; the real list must match services/rules/engine.py.
 EVALUATORS = frozenset({
     "min_x_height",
@@ -39,6 +44,7 @@ EVALUATORS = frozenset({
     "allergen_emphasis",
     "nutrition_table_present",
     "nutrition_table_format",
+    *STUB_EVALUATORS,
 })
 
 # App product_category -> baseline category. Do not rename either side.
@@ -368,6 +374,10 @@ def get_label_requirements(request: Mapping[str, Any], baseline: Baseline, rule_
         if review_class == DEV_UNREVIEWED:
             flags.append("unreviewed_dev_only")
         item = {**copy.deepcopy(rule), "review_class": review_class, "flags": flags, "needs_review": bool(flags)}
+        stub_reason = STUB_EVALUATORS.get(rule["check"]["evaluator"])
+        if stub_reason:
+            item["evaluator_result"] = {"result": "needs_review", "reason": stub_reason}
+            item["needs_review"] = True
         if review_class == DEV_UNREVIEWED:
             item["banner"] = DEV_BANNER
         served.append(item)
