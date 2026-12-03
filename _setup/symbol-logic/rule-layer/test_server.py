@@ -37,7 +37,7 @@ def request(**overrides):
 class RegistryTests(unittest.TestCase):
     def test_unpinned_request_resolves_latest_versions(self):
         result = registry().get_label_requirements(request())
-        self.assertEqual(result["rule_layer_version"], "v001")
+        self.assertEqual(result["rule_layer_version"], "v002")
         self.assertIn("EU/food_nonalcoholic_beverages@v", result["baseline_version"])
         self.assertIn("EU/cross_category@v", result["baseline_version"])
 
@@ -93,7 +93,7 @@ class RegistryTests(unittest.TestCase):
         status = registry().baseline_status()
         cells = {c["cell"] for c in status["cells"]}
         self.assertIn("EU/food_nonalcoholic_beverages", cells)
-        self.assertEqual(status["rule_layer_versions"]["EU/food_nonalcoholic_beverages"], "v001")
+        self.assertEqual(status["rule_layer_versions"]["EU/food_nonalcoholic_beverages"], "v002")
 
     def test_parse_pin_rejects_malformed_value(self):
         with self.assertRaises(Exception):
