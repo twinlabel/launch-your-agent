@@ -90,6 +90,16 @@ class FicSeedV002Tests(unittest.TestCase):
         self.assertEqual(result["rules"], [])
         self.assertEqual(len(result["draft_rules"]), 13)
 
+    def test_served_origin_rule_carries_default_result_unchanged(self):
+        origin = copy.deepcopy(next(r for r in self.rules if r["rule_id"] == "EU_FIC_ORIGIN"))
+        origin["severity_basis"] = "reviewed"
+        origin["review"] = {"state": "approved", "review_class": "regulatory_reviewer", "author_id": "a1",
+                            "reviewer_id": "r1", "reviewed_at": "2026-11-01", "verified_against": "text v2"}
+        result = get_label_requirements(request(), self.baseline, self.version, [origin], NOW, reviewers=REVIEWERS)
+        (served,) = result["rules"]
+        self.assertEqual(served["default_result"], "needs_review")
+        self.assertEqual(served["conditions"], origin["conditions"])
+
     def test_supplement_is_rejected_on_nutrition_rules(self):
         rule = next(r for r in self.rules if r["rule_id"] == "EU_FIC_NUTRITION_PRESENT")
         rule = copy.deepcopy(rule)

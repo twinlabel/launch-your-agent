@@ -127,6 +127,7 @@
       "conditions": [
         {"type": "annex_ix_exemptions_not_read", "articles": "23(3), Annex IX", "description": "Foods sold by number or similar. Annex IX not read; result needs_review until read.", "result": "needs_review", "evaluable": false}
       ],
+              "default_result": "needs_review",
       "exemptions": [],
       "review": {"state": "draft", "author_id": null, "reviewer_id": null, "reviewed_at": null, "verified_against": "OJ L 304, 22.11.2011 as published, Art. 23(1), read 2026-12-01 by developer (not legal review; consolidated text and amendments not checked)"},
       "confidence": "medium",
@@ -149,6 +150,7 @@
       "conditions": [
         {"type": "annex_x_exemptions_not_read", "articles": "Annex X 1(d)", "description": "Annex X exemptions read only at the start. Result needs_review until Annex X 1(d) is read in full.", "result": "needs_review", "evaluable": false}
       ],
+      "default_result": "needs_review",
       "exemptions": [],
       "review": {"state": "draft", "author_id": null, "reviewer_id": null, "reviewed_at": null, "verified_against": "OJ L 304, 22.11.2011 as published, Art. 24(1)-(2), read 2026-12-01 by developer (not legal review; consolidated text and amendments not checked)"},
       "confidence": "medium",
@@ -171,6 +173,7 @@
       "conditions": [
         {"type": "special_storage_not_determinable", "articles": "25(1)-(2)", "description": "The label alone cannot show whether special storage or use conditions apply. Result needs_review unless a product data source states it.", "result": "needs_review", "evaluable": false}
       ],
+      "default_result": "needs_review",
       "exemptions": [],
       "review": {"state": "draft", "author_id": null, "reviewer_id": null, "reviewed_at": null, "verified_against": "OJ L 304, 22.11.2011 as published, Art. 25(1)-(2), read 2026-12-01 by developer (not legal review; consolidated text and amendments not checked)"},
       "confidence": "medium",
@@ -193,6 +196,7 @@
       "conditions": [
         {"type": "implementing_acts_not_verified", "articles": "26(2)(b), 26(3), 26(8)", "description": "Origin rules depend on implementing acts that have not been verified. Result needs_review until a product data source or the acts are checked.", "result": "needs_review", "evaluable": false}
       ],
+      "default_result": "needs_review",
       "exemptions": [],
       "review": {"state": "draft", "author_id": null, "reviewer_id": null, "reviewed_at": null, "verified_against": "OJ L 304, 22.11.2011 as published, Art. 26(2)-(3), read 2026-12-01 by developer (not legal review; consolidated text and amendments not checked)"},
       "confidence": "medium",
