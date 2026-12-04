@@ -71,6 +71,42 @@ class SeedRuleLayerTests(unittest.TestCase):
         self.assertIn(f"rule_group_without_approved_rules:{FIC_RECORD}", result["coverage"]["not_covered"])
 
 
+class FicSeedV002Tests(unittest.TestCase):
+    def setUp(self):
+        self.baseline = load_baseline()
+        self.version, self.rules = load_rule_file(HERE / "EU/food_nonalcoholic_beverages/v002.json")
+
+    def test_v002_rules_validate_and_stay_draft_with_verification_notes(self):
+        self.assertEqual(self.version, "v002")
+        for rule in self.rules:
+            with self.subTest(rule=rule["rule_id"]):
+                self.assertEqual(validate_rule(rule, self.baseline), [])
+                self.assertEqual(rule["review"]["state"], "draft")
+                self.assertIsNotNone(rule["review"]["verified_against"])
+
+    def test_v002_drafts_are_not_served(self):
+        result = get_label_requirements(
+            request(include_drafts=True), self.baseline, self.version, self.rules, NOW)
+        self.assertEqual(result["rules"], [])
+        self.assertEqual(len(result["draft_rules"]), 13)
+
+    def test_served_origin_rule_carries_default_result_unchanged(self):
+        origin = copy.deepcopy(next(r for r in self.rules if r["rule_id"] == "EU_FIC_ORIGIN"))
+        origin["severity_basis"] = "reviewed"
+        origin["review"] = {"state": "approved", "review_class": "regulatory_reviewer", "author_id": "a1",
+                            "reviewer_id": "r1", "reviewed_at": "2026-11-01", "verified_against": "text v2"}
+        result = get_label_requirements(request(), self.baseline, self.version, [origin], NOW, reviewers=REVIEWERS)
+        (served,) = result["rules"]
+        self.assertEqual(served["default_result"], "needs_review")
+        self.assertEqual(served["conditions"], origin["conditions"])
+
+    def test_supplement_is_rejected_on_nutrition_rules(self):
+        rule = next(r for r in self.rules if r["rule_id"] == "EU_FIC_NUTRITION_PRESENT")
+        rule = copy.deepcopy(rule)
+        rule["product_types"] = ["supplement"]
+        self.assertTrue(validate_rule(rule, self.baseline))
+
+
 class ApplicabilityTests(unittest.TestCase):
     def setUp(self):
         self.baseline = load_baseline()
