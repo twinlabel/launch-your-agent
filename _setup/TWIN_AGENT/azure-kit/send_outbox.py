@@ -1,31 +1,34 @@
 #!/usr/bin/env python3
-"""Send a weekly run's outbox email drafts through Resend.
+"""Email the latest weekly run report through Resend.
 
-Dry run is the default. Pass --send to call the Resend API. Each sent draft gets a
-marker under weekly/<date>/sent/ so a re-run does not send it again.
+Only the run report is sent, as plain text. Alert drafts in outbox/ are never sent.
+Sent on succeeded, partial and failed runs. A send failure is written to the run
+status report and never changes the exit code. Dry run is the default; pass --send
+to call the Resend API. A marker under email-sent/ stops a re-run from sending twice.
 """
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.request
 
 RESEND_URL = "https://api.resend.com/emails"
 DEFAULT_SENDER = "regwatchrun@mail.twinlabel.se"
 DEFAULT_RECIPIENTS = "markus@twinlabel.se"
+SENDABLE_STATUSES = {"succeeded", "partial", "failed"}
+STATUS_RE = re.compile(r"^- Execution status: \*\*(\w+)\*\*", re.MULTILINE)
+CELLS_RE = re.compile(r"^- Cell completion: \*\*(\d+)/(\d+)", re.MULTILINE)
 
 
-class BlobOutbox:
-    """Reads and writes the run's outputs and sent markers in the outputs container."""
+class BlobRuns:
+    """Reads and writes run status, run reports and sent markers in the runs container."""
 
     def __init__(self, container):
         self.c = container
 
-    def list_emails(self, prefix):
-        return sorted(
-            b.name for b in self.c.list_blobs(name_starts_with=prefix)
-            if b.name.endswith("-email.json")
-        )
+    def list(self, prefix):
+        return sorted(b.name for b in self.c.list_blobs(name_starts_with=prefix))
 
     def read(self, name):
         return self.c.download_blob(name).readall().decode("utf-8")
@@ -34,16 +37,28 @@ class BlobOutbox:
         return self.c.get_blob_client(name).exists()
 
     def write(self, name, text):
-        self.c.upload_blob(name, text.encode("utf-8"), overwrite=False)
+        self.c.upload_blob(name, text.encode("utf-8"), overwrite=True)
 
 
-def build_payload(email, sender, recipients):
-    return {
-        "from": sender,
-        "to": recipients,
-        "subject": email["subject"],
-        "text": email["body_markdown"],
-    }
+def latest_status(store, run_date):
+    names = [n for n in store.list(f"run-status/{run_date}/") if n.endswith(".md")]
+    return names[-1] if names else None
+
+
+def parse_status(text):
+    status = STATUS_RE.search(text)
+    cells = CELLS_RE.search(text)
+    completion = (int(cells.group(1)), int(cells.group(2))) if cells else None
+    return (status.group(1) if status else "unknown"), completion
+
+
+def build_subject(run_date, status, completion):
+    cells = f"cells {completion[0]}/{completion[1]}" if completion else "cells N/A"
+    return f"Regulatory Watch {run_date}: {status} ({cells})"
+
+
+def build_payload(subject, body, sender, recipients):
+    return {"from": sender, "to": recipients, "subject": subject, "text": body}
 
 
 def post_resend(api_key, payload, idempotency_key):
@@ -63,25 +78,44 @@ def post_resend(api_key, payload, idempotency_key):
         return json.loads(resp.read().decode("utf-8"))
 
 
-def send_run(outbox, run_date, sender, recipients, send, api_key, post=post_resend):
-    prefix = f"weekly/{run_date}/outbox/"
-    results = []
-    for name in outbox.list_emails(prefix):
-        marker = f"weekly/{run_date}/sent/{os.path.basename(name)}.json"
-        if outbox.exists(marker):
-            results.append((name, "already_sent"))
-            continue
-        email = json.loads(outbox.read(name))
-        payload = build_payload(email, sender, recipients)
-        if not send:
-            print(f"DRY RUN {name}: to={recipients} subject={payload['subject']!r}")
-            results.append((name, "dry_run"))
-            continue
-        response = post(api_key, payload, f"{run_date}:{os.path.basename(name)}")
-        outbox.write(marker, json.dumps({"resend_id": response.get("id"), "subject": payload["subject"]}))
-        print(f"SENT {name} resend_id={response.get('id')}")
-        results.append((name, "sent"))
-    return results
+def record_failure(store, status_name, status_text, error):
+    detail = str(error).replace("\n", " ")[:500]
+    line = f"Email: not sent — {type(error).__name__}: {detail}"
+    store.write(status_name, status_text.rstrip("\n") + f"\n\n{line}\n")
+    print(line, file=sys.stderr)
+
+
+def send_run(store, run_date, sender, recipients, send, api_key, post=post_resend):
+    """Send the run report for the latest run status of run_date. Returns a result label."""
+    status_name = latest_status(store, run_date)
+    if status_name is None:
+        print(f"no run status for {run_date}; nothing to send")
+        return "no_run_status"
+    status_text = store.read(status_name)
+    status, completion = parse_status(status_text)
+    if status not in SENDABLE_STATUSES:
+        print(f"run status is {status!r}; not sending")
+        return f"skipped_{status}"
+    subject = build_subject(run_date, status, completion)
+    if not send:
+        print(f"DRY RUN {status_name}: to={recipients} subject={subject!r}")
+        return "dry_run"
+    marker = f"email-sent/{run_date}/{os.path.basename(status_name)}.json"
+    if store.exists(marker):
+        return "already_sent"
+    report_name = f"runs/{run_date}-watch.md"
+    body = store.read(report_name) if store.exists(report_name) else status_text
+    try:
+        if not api_key:
+            raise RuntimeError("RESEND_API_KEY is not set")
+        payload = build_payload(subject, body, sender, recipients)
+        response = post(api_key, payload, f"{run_date}:{os.path.basename(status_name)}")
+    except Exception as exc:  # a failed send must not fail the run
+        record_failure(store, status_name, status_text, exc)
+        return "failed"
+    store.write(marker, json.dumps({"resend_id": response.get("id"), "subject": subject}))
+    print(f"SENT {subject!r} resend_id={response.get('id')}")
+    return "sent"
 
 
 def main(argv):
@@ -92,16 +126,15 @@ def main(argv):
     sender = os.environ.get("REGWATCH_SENDER", DEFAULT_SENDER)
     recipients = [r.strip() for r in os.environ.get("REGWATCH_RECIPIENTS", DEFAULT_RECIPIENTS).split(",") if r.strip()]
     api_key = os.environ.get("RESEND_API_KEY", "")
-    if args.send and not api_key:
-        print("RESEND_API_KEY is not set", file=sys.stderr)
-        return 2
+    try:
+        from azure.identity import DefaultAzureCredential
+        from azure.storage.blob import BlobServiceClient
 
-    from azure.identity import DefaultAzureCredential
-    from azure.storage.blob import BlobServiceClient
-
-    svc = BlobServiceClient(os.environ["AZURE_STORAGE_ACCOUNT_URL"], credential=DefaultAzureCredential())
-    container = svc.get_container_client(os.environ.get("OUTPUT_CONTAINER", "outputs"))
-    send_run(BlobOutbox(container), args.run_date, sender, recipients, args.send, api_key)
+        svc = BlobServiceClient(os.environ["AZURE_STORAGE_ACCOUNT_URL"], credential=DefaultAzureCredential())
+        container = svc.get_container_client(os.environ.get("RUNS_CONTAINER", "runs"))
+        send_run(BlobRuns(container), args.run_date, sender, recipients, args.send, api_key)
+    except Exception as exc:  # report and exit 0: the run's own result is decided by runner.py
+        print(f"email step error: {type(exc).__name__}: {exc}", file=sys.stderr)
     return 0
 
 

@@ -273,7 +273,7 @@ class ScheduledSendTests(unittest.TestCase):
             code = main(["schedule_entrypoint.py", "weekly", "--manual"])
         return code, calls
 
-    def test_weekly_run_sends_drafts_after_success(self):
+    def test_weekly_run_sends_report_after_success(self):
         code, calls = self.run_main([0, 0, 0])
         send = [args for args in calls if args[1].endswith("send_outbox.py")]
         self.assertEqual(code, 0)
@@ -281,14 +281,14 @@ class ScheduledSendTests(unittest.TestCase):
         self.assertIn("--send", send[0])
         self.assertIn("--run-date", send[0])
 
-    def test_failed_weekly_run_does_not_send(self):
-        code, calls = self.run_main([1, 0])
+    def test_failed_weekly_run_still_sends_report_and_keeps_its_code(self):
+        code, calls = self.run_main([1, 0, 0])
         self.assertEqual(code, 1)
-        self.assertFalse(any(args[1].endswith("send_outbox.py") for args in calls))
+        self.assertTrue(any(args[1].endswith("send_outbox.py") for args in calls))
 
-    def test_send_failure_fails_the_job(self):
+    def test_send_failure_does_not_change_the_run_result(self):
         code, _calls = self.run_main([0, 2, 0])
-        self.assertEqual(code, 2)
+        self.assertEqual(code, 0)
 
 
 class RetryTests(unittest.TestCase):
