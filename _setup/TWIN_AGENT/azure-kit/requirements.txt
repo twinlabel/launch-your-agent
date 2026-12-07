@@ -1,4 +1,5 @@
 openai>=1.99,<3
 azure-identity>=1.17,<2
+azure-keyvault-secrets>=4.8,<5
 azure-storage-blob>=12.22,<13
 jsonschema>=4.23,<5

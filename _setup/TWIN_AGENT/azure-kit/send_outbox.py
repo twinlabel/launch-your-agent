@@ -5,6 +5,7 @@ Only the run report is sent, as plain text. Alert drafts in outbox/ are never se
 Sent on succeeded, partial and failed runs. A send failure is written to the run
 status report and never changes the exit code. Dry run is the default; pass --send
 to call the Resend API. A marker under email-sent/ stops a re-run from sending twice.
+The Resend key is read from Key Vault at send time and held in memory only.
 """
 import argparse
 import json
@@ -12,10 +13,13 @@ import os
 import re
 import sys
 import urllib.request
+import uuid
 
 RESEND_URL = "https://api.resend.com/emails"
 DEFAULT_SENDER = "regwatchrun@mail.twinlabel.se"
 DEFAULT_RECIPIENTS = "markus@twinlabel.se"
+DEFAULT_KEY_VAULT_URL = "https://kv-tlreg-1d5d78.vault.azure.net/"
+RESEND_SECRET_NAME = "resend-api-key"
 SENDABLE_STATUSES = {"succeeded", "partial", "failed"}
 STATUS_RE = re.compile(r"^- Execution status: \*\*(\w+)\*\*", re.MULTILINE)
 CELLS_RE = re.compile(r"^- Cell completion: \*\*(\d+)/(\d+)", re.MULTILINE)
@@ -61,6 +65,23 @@ def build_payload(subject, body, sender, recipients):
     return {"from": sender, "to": recipients, "subject": subject, "text": body}
 
 
+def env_settings():
+    sender = os.environ.get("REGWATCH_SENDER", DEFAULT_SENDER)
+    recipients = [r.strip() for r in os.environ.get("REGWATCH_RECIPIENTS", DEFAULT_RECIPIENTS).split(",") if r.strip()]
+    return sender, recipients
+
+
+def read_api_key():
+    from azure.identity import DefaultAzureCredential
+    from azure.keyvault.secrets import SecretClient
+
+    client = SecretClient(os.environ.get("KEY_VAULT_URL", DEFAULT_KEY_VAULT_URL), DefaultAzureCredential())
+    value = client.get_secret(RESEND_SECRET_NAME).value
+    if not value:
+        raise RuntimeError(f"Key Vault secret {RESEND_SECRET_NAME} is empty")
+    return value
+
+
 def post_resend(api_key, payload, idempotency_key):
     req = urllib.request.Request(
         RESEND_URL,
@@ -85,7 +106,7 @@ def record_failure(store, status_name, status_text, error):
     print(line, file=sys.stderr)
 
 
-def send_run(store, run_date, sender, recipients, send, api_key, post=post_resend):
+def send_run(store, run_date, sender, recipients, send, get_key, post=post_resend):
     """Send the run report for the latest run status of run_date. Returns a result label."""
     status_name = latest_status(store, run_date)
     if status_name is None:
@@ -106,10 +127,8 @@ def send_run(store, run_date, sender, recipients, send, api_key, post=post_resen
     report_name = f"runs/{run_date}-watch.md"
     body = store.read(report_name) if store.exists(report_name) else status_text
     try:
-        if not api_key:
-            raise RuntimeError("RESEND_API_KEY is not set")
         payload = build_payload(subject, body, sender, recipients)
-        response = post(api_key, payload, f"{run_date}:{os.path.basename(status_name)}")
+        response = post(get_key(), payload, f"{run_date}:{os.path.basename(status_name)}")
     except Exception as exc:  # a failed send must not fail the run
         record_failure(store, status_name, status_text, exc)
         return "failed"
@@ -118,21 +137,32 @@ def send_run(store, run_date, sender, recipients, send, api_key, post=post_resen
     return "sent"
 
 
+def send_test_message(get_key=read_api_key, post=post_resend):
+    """Send one test message to the configured recipients. Does not run the Watch. Returns an exit code."""
+    sender, recipients = env_settings()
+    payload = build_payload("Regulatory Watch email test", "Test message. No Watch run was executed.", sender, recipients)
+    try:
+        response = post(get_key(), payload, str(uuid.uuid4()))
+    except Exception as exc:
+        print(f"TEST FAILED {type(exc).__name__}: {str(exc)[:500]}", file=sys.stderr)
+        return 1
+    print(f"TEST SENT to={recipients} resend_id={response.get('id')}")
+    return 0
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-date", required=True)
     ap.add_argument("--send", action="store_true", help="call Resend; without this, dry run only")
     args = ap.parse_args(argv[1:])
-    sender = os.environ.get("REGWATCH_SENDER", DEFAULT_SENDER)
-    recipients = [r.strip() for r in os.environ.get("REGWATCH_RECIPIENTS", DEFAULT_RECIPIENTS).split(",") if r.strip()]
-    api_key = os.environ.get("RESEND_API_KEY", "")
+    sender, recipients = env_settings()
     try:
         from azure.identity import DefaultAzureCredential
         from azure.storage.blob import BlobServiceClient
 
         svc = BlobServiceClient(os.environ["AZURE_STORAGE_ACCOUNT_URL"], credential=DefaultAzureCredential())
         container = svc.get_container_client(os.environ.get("RUNS_CONTAINER", "runs"))
-        send_run(BlobRuns(container), args.run_date, sender, recipients, args.send, api_key)
+        send_run(BlobRuns(container), args.run_date, sender, recipients, args.send, read_api_key)
     except Exception as exc:  # report and exit 0: the run's own result is decided by runner.py
         print(f"email step error: {type(exc).__name__}: {exc}", file=sys.stderr)
     return 0

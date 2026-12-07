@@ -842,7 +842,8 @@ def grade(client, deployment, kind, run_date, memory, outputs, run_reports, sche
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["baseline", "topup", "weekly", "curator"])
+    ap.add_argument("kind", choices=["baseline", "topup", "weekly", "curator", "email"])
+    ap.add_argument("--test", action="store_true", help="with email: send one test message; does not run the Watch")
     default_run_date = os.environ.get("TWINLABEL_RUN_DATE") or datetime.datetime.now(
         datetime.timezone.utc
     ).strftime("%Y-%m-%d")
@@ -850,6 +851,11 @@ def main():
     ap.add_argument("--max-rounds", type=int)
     ap.add_argument("--max-steps", type=int, default=400)
     args = ap.parse_args()
+    if args.kind == "email":
+        if not args.test:
+            ap.error("email requires --test")
+        from send_outbox import send_test_message
+        raise SystemExit(send_test_message())
     rounds = args.max_rounds or {"baseline": 3, "topup": 2, "weekly": 2, "curator": 2}[args.kind]
 
     memory, outputs, run_reports = make_stores()
