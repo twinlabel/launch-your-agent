@@ -67,5 +67,31 @@ class SendOutboxTests(unittest.TestCase):
         self.assertEqual(results[0][1], "already_sent")
 
 
+class PostResendTests(unittest.TestCase):
+    def test_request_sends_non_default_user_agent(self):
+        from unittest import mock
+        import send_outbox
+
+        captured = {}
+
+        class Resp:
+            def read(self):
+                return b'{"id": "re_2"}'
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def fake_urlopen(req, timeout=None):
+            captured["req"] = req
+            return Resp()
+
+        with mock.patch.object(send_outbox.urllib.request, "urlopen", fake_urlopen):
+            send_outbox.post_resend("k", {"to": TO}, "idem")
+        self.assertNotIn("Python-urllib", captured["req"].get_header("User-agent"))
+
+
 if __name__ == "__main__":
     unittest.main()

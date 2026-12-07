@@ -32,6 +32,13 @@ def main(argv: list[str]) -> int:
         [sys.executable, str(runner), kind, "--run-date", run_date],
         check=False,
     ).returncode
+    # Send drafts only after a successful weekly run; send_outbox skips drafts already sent.
+    # A send failure fails the job so a missing email is visible.
+    if kind == "weekly" and code == 0:
+        code = subprocess.run(
+            [sys.executable, str(Path(__file__).with_name("send_outbox.py")), "--run-date", run_date, "--send"],
+            check=False,
+        ).returncode
     # Refresh the single overview report after every run; a failure here must not hide the run result.
     subprocess.run([sys.executable, str(Path(__file__).with_name("overview.py"))], check=False)
     return code

@@ -54,6 +54,8 @@ def post_resend(api_key, payload, idempotency_key):
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
             "Idempotency-Key": idempotency_key,
+            # Resend sits behind Cloudflare, which rejects the default Python-urllib agent (error 1010).
+            "User-Agent": "twinlabel-regwatch/1.0",
         },
         method="POST",
     )
