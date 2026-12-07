@@ -183,7 +183,7 @@ Field rules:
 - `confidence` is `high`, `medium` or `low`. Anything below `high` produces a `needs_review` finding, not a pass or fail.
 - `member_states` empty means EU-wide. National rules get their own rules with `member_states` set and their own citations.
 - `exemptions` and `conditions` are structured entries with `type`, `articles`, `description` and `evaluable`. In v002 every entry has `evaluable: false`: the engine does not evaluate them. `get_label_requirements` passes them through unchanged in the served rule, so the checker can see which exemptions or open conditions could apply. Making an entry evaluable, for example `{"type": "pack_area_below_cm2", "value": 10, "evaluable": true}`, needs an engine change and tests. Free text goes in `requirement`.
-- `default_result` is optional. v002 sets it to `needs_review` on `EU_FIC_NET_QUANTITY`, `EU_FIC_DATE_MARKING`, `EU_FIC_STORAGE` and `EU_FIC_ORIGIN`. It is passed through and not evaluated yet. **Intended meaning, to confirm with the engine owner:** it applies only when the element is absent or cannot be decided, where an unread exemption could apply. When the element is present the rule still passes, so a present net quantity must not become `needs_review`.
+- `default_result` is optional. v002 sets it to `needs_review` on `EU_FIC_NET_QUANTITY`, `EU_FIC_DATE_MARKING`, `EU_FIC_STORAGE` and `EU_FIC_ORIGIN`. It is passed through and not evaluated yet. Meaning: it applies only when the element is absent or cannot be decided, where an unread exemption could apply. When the element is present the rule still passes, so a present net quantity must not become `needs_review`.
 
 ## Applicability filtering
 
