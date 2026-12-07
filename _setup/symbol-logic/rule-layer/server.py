@@ -207,13 +207,15 @@ class Registry:
             if self.environment == "dev":
                 dev_version = self._latest_version(f"dev/{folder}/", DEV_RULE_BLOB)
 
-        rules: list[dict[str, Any]] = []
-        if top_version:
-            rules += self._load_rule_doc(f"{folder}/{top_version}.json", top_version)["rules"]
-        if dev_version:
-            rules += self._load_rule_doc(f"dev/{folder}/{dev_version}.json", dev_version)["rules"]
         if not top_version and not dev_version:
             return "none", []
+        top_rules = self._load_rule_doc(f"{folder}/{top_version}.json", top_version)["rules"] if top_version else []
+        dev_rules = self._load_rule_doc(f"dev/{folder}/{dev_version}.json", dev_version)["rules"] if dev_version else []
+        # A dev approval replaces the unapproved top-level copy of the same rule. An approved top-level copy is never replaced.
+        dev_ids = {r.get("rule_id") for r in dev_rules}
+        top_rules = [r for r in top_rules
+                     if not (r.get("rule_id") in dev_ids and (r.get("review") or {}).get("state") != "approved")]
+        rules = top_rules + dev_rules
         version = top_version or "none"
         if dev_version:
             version = f"{version}+dev-{dev_version}"
@@ -328,18 +330,25 @@ class Registry:
                 folder = name.rsplit("/", 1)[0]
                 if name > latest.get(folder, ""):
                     latest[folder] = name
-        for folder, name in sorted(latest.items()):
+        # Same precedence as _resolve_rule_layer: a dev copy replaces an unapproved top-level copy, never an approved one.
+        match = None
+        for name in sorted(latest.values()):
             doc = self._document("rules", self._rules, name)
             for rule in doc["rules"]:
-                if rule["rule_id"] == rule_id:
-                    baseline = self._baseline_for(self._latest_baseline_cells(None))
-                    return {
-                        "rule": rule,
-                        "parent_record": baseline.records.get(rule["parent_record_id"]),
-                        "rule_layer_version": doc["rule_layer_version"],
-                        "baseline_version": baseline.version,
-                    }
-        return {"status": "not_found", "rule_id": rule_id}
+                if rule["rule_id"] != rule_id:
+                    continue
+                if match is None or (name.startswith("dev/") and (match[1].get("review") or {}).get("state") != "approved"):
+                    match = (doc, rule)
+        if match is None:
+            return {"status": "not_found", "rule_id": rule_id}
+        doc, rule = match
+        baseline = self._baseline_for(self._latest_baseline_cells(None))
+        return {
+            "rule": rule,
+            "parent_record": baseline.records.get(rule["parent_record_id"]),
+            "rule_layer_version": doc["rule_layer_version"],
+            "baseline_version": baseline.version,
+        }
 
 
 def _run(registry: Registry, call: Callable[[], dict[str, Any]]) -> dict[str, Any]:
