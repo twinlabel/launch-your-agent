@@ -260,6 +260,37 @@ class ScheduleTests(unittest.TestCase):
         self.assertFalse(is_scheduled_time(monday_due, weekday=4))
 
 
+class ScheduledSendTests(unittest.TestCase):
+    def run_main(self, return_codes):
+        calls = []
+
+        def fake_run(args, check):
+            calls.append(args)
+            return CompletedProcess(args=args, returncode=return_codes.pop(0))
+
+        with patch("schedule_entrypoint.subprocess.run", side_effect=fake_run):
+            from schedule_entrypoint import main
+            code = main(["schedule_entrypoint.py", "weekly", "--manual"])
+        return code, calls
+
+    def test_weekly_run_sends_report_after_success(self):
+        code, calls = self.run_main([0, 0, 0])
+        send = [args for args in calls if args[1].endswith("send_outbox.py")]
+        self.assertEqual(code, 0)
+        self.assertEqual(len(send), 1)
+        self.assertIn("--send", send[0])
+        self.assertIn("--run-date", send[0])
+
+    def test_failed_weekly_run_still_sends_report_and_keeps_its_code(self):
+        code, calls = self.run_main([1, 0, 0])
+        self.assertEqual(code, 1)
+        self.assertTrue(any(args[1].endswith("send_outbox.py") for args in calls))
+
+    def test_send_failure_does_not_change_the_run_result(self):
+        code, _calls = self.run_main([0, 2, 0])
+        self.assertEqual(code, 0)
+
+
 class RetryTests(unittest.TestCase):
     def test_model_timeout_errors_are_distinguished_from_other_api_errors(self):
         import httpx
