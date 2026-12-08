@@ -342,6 +342,12 @@ class Registry:
         if match is None:
             return {"status": "not_found", "rule_id": rule_id}
         doc, rule = match
+        approved = (rule.get("review") or {}).get("state") == "approved"
+        if not approved and self.environment != "dev":
+            return {"status": "not_found", "rule_id": rule_id, "environment": self.environment}
+        rule = {**rule, "served_for_assessment": approved}
+        if not approved:
+            rule["draft_warning"] = "DRAFT - not approved; must not be used for assessment"
         baseline = self._baseline_for(self._latest_baseline_cells(None))
         return {
             "rule": rule,
