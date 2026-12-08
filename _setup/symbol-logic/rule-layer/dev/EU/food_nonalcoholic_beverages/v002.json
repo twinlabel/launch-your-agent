@@ -1,0 +1,77 @@
+{
+  "rule_layer_version": "v002",
+  "status_note": "DEV ONLY. dev_unreviewed approvals by the developer for serving tests. Not legal review. Served only by the dev server; prod drops these rules. Source: OJ L 304, 22.11.2011 as published (saved EUR-Lex copy), not consolidated.",
+  "rules": [
+    {
+      "rule_id": "EU_FIC_NAME",
+      "parent_record_id": "EU-food_nonalcoholic_beverages-fic-mandatory-particulars",
+      "market": "EU",
+      "member_states": [],
+      "product_category": "prepacked_food",
+      "product_types": ["solid_food", "beverage"],
+      "requirement": "Name of the food must be stated.",
+      "applies_to": ["name_of_food"],
+      "check": {"type": "presence", "evaluator": "element_present", "params": {}},
+      "severity": "blocking",
+      "severity_basis": "proposed",
+      "required_action": "add_element",
+      "citation": {
+        "regulation": "Regulation (EU) No 1169/2011",
+        "article": "Article 17",
+        "source_url": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj"
+      },
+      "conditions": [],
+      "exemptions": [],
+      "review": {
+        "state": "approved",
+        "review_class": "dev_unreviewed",
+        "author_id": "rv-dev-01",
+        "reviewer_id": "rv-dev-01",
+        "reviewed_at": "2026-12-03",
+        "verified_against": "OJ L 304, 22.11.2011 as published (saved EUR-Lex copy), Art. 17(1) checked 2026-12-03 by developer: text matches the rule. Not legal review; consolidated text and amendments not checked."
+      },
+      "confidence": "medium",
+      "supersedes": null
+    },
+    {
+      "rule_id": "EU_FIC_NET_QUANTITY",
+      "parent_record_id": "EU-food_nonalcoholic_beverages-fic-mandatory-particulars",
+      "market": "EU",
+      "member_states": [],
+      "product_category": "prepacked_food",
+      "product_types": ["solid_food", "beverage"],
+      "requirement": "Net quantity must be stated.",
+      "applies_to": ["net_quantity"],
+      "check": {"type": "presence", "evaluator": "element_present", "params": {}},
+      "severity": "blocking",
+      "severity_basis": "proposed",
+      "required_action": "add_element",
+      "citation": {
+        "regulation": "Regulation (EU) No 1169/2011",
+        "article": "Article 23(1)",
+        "source_url": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj"
+      },
+      "conditions": [
+        {
+          "type": "annex_ix_exemptions_not_read",
+          "articles": "23(3), Annex IX",
+          "description": "Foods sold by number or similar. Annex IX not read; result needs_review until read.",
+          "result": "needs_review",
+          "evaluable": false
+        }
+      ],
+      "default_result": "needs_review",
+      "exemptions": [],
+      "review": {
+        "state": "approved",
+        "review_class": "dev_unreviewed",
+        "author_id": "rv-dev-01",
+        "reviewer_id": "rv-dev-01",
+        "reviewed_at": "2026-12-03",
+        "verified_against": "OJ L 304, 22.11.2011 as published (saved EUR-Lex copy), Art. 23(1) checked 2026-12-03 by developer: text matches the rule. Annex IX exemptions not read; kept as a needs_review condition. Not legal review; consolidated text and amendments not checked."
+      },
+      "confidence": "medium",
+      "supersedes": null
+    }
+  ]
+}
