@@ -107,6 +107,49 @@ class FicSeedV002Tests(unittest.TestCase):
         self.assertTrue(validate_rule(rule, self.baseline))
 
 
+class EnginePassThroughTests(unittest.TestCase):
+    def setUp(self):
+        self.baseline = load_baseline()
+        self.base = {
+            "rule_id": "EU_TEST_PASS_THROUGH",
+            "parent_record_id": FIC_RECORD,
+            "market": "EU", "member_states": [], "product_category": "prepacked_food",
+            "product_types": ["solid_food"], "requirement": "test", "applies_to": ["name_of_food"],
+            "check": {"type": "presence", "evaluator": "element_present", "params": {}},
+            "severity": "major", "severity_basis": "reviewed", "required_action": "add_element",
+            "citation": {"regulation": "x", "article": "1", "source_url": "https://example.org/x"},
+            "conditions": [], "exemptions": [{"type": "t", "articles": "16(1)", "description": "d", "evaluable": False}],
+            "default_result": {"result": "needs_review", "reason": "not evaluated"},
+            "review": {"state": "approved", "review_class": "regulatory_reviewer", "author_id": "a1",
+                       "reviewer_id": "r1", "reviewed_at": "2026-11-01", "verified_against": "text v1"},
+            "confidence": "high", "supersedes": None,
+        }
+
+    def test_exemptions_and_default_result_pass_through_unevaluated(self):
+        result = get_label_requirements(request(), self.baseline, "v002", [self.base], NOW, reviewers=REVIEWERS)
+        (served,) = result["rules"]
+        self.assertEqual(served["exemptions"], self.base["exemptions"])
+        self.assertEqual(served["default_result"], self.base["default_result"])
+        self.assertNotIn("evaluator_result", served)
+
+    def test_rule_without_default_result_does_not_gain_one(self):
+        rule = copy.deepcopy(self.base)
+        del rule["default_result"]
+        result = get_label_requirements(request(), self.baseline, "v002", [rule], NOW, reviewers=REVIEWERS)
+        self.assertNotIn("default_result", result["rules"][0])
+
+    def test_same_field_of_vision_is_registered_and_reports_needs_review(self):
+        rule = copy.deepcopy(self.base) | {"rule_id": "EU_TEST_FOV",
+                                            "check": {"type": "layout", "evaluator": "same_field_of_vision", "params": {}}}
+        self.assertEqual(validate_rule(rule, self.baseline), [])
+        result = get_label_requirements(request(), self.baseline, "v002", [rule], NOW, reviewers=REVIEWERS)
+        (served,) = result["rules"]
+        self.assertEqual(served["evaluator_result"],
+                         {"result": "needs_review", "reason": "field-of-vision geometry not defined"})
+        self.assertTrue(served["needs_review"])
+        self.assertNotIn("evaluator_unregistered", served["flags"])
+
+
 class ApplicabilityTests(unittest.TestCase):
     def setUp(self):
         self.baseline = load_baseline()
