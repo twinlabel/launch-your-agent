@@ -23,3 +23,4 @@ __pycache__/
 
 # Generated run-status store (internal operational output; not public regulatory data)
 store/
+*.pyc

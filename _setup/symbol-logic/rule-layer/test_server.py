@@ -152,6 +152,35 @@ class DevModeTests(unittest.TestCase):
         result = _run(reg, lambda: reg.get_label_requirements(request()))
         self.assertEqual(result["rule_layer_version"], "v001+dev-v001")
 
+    def test_dev_approval_replaces_unapproved_top_level_copy(self):
+        seed_id = json.loads((HERE / "EU" / "food_nonalcoholic_beverages" / "v001.json").read_text(encoding="utf-8"))["rules"][0]["rule_id"]
+        dev_file = Path(self.tmp.name) / "dev" / "EU" / "food_nonalcoholic_beverages" / "v001.json"
+        rule = json.loads(dev_file.read_text(encoding="utf-8"))["rules"][0]
+        rule["rule_id"] = seed_id
+        dev_file.write_text(json.dumps({"rule_layer_version": "v001", "rules": [rule]}), encoding="utf-8")
+        reg = self.dev_registry()
+        overlay = _run(reg, lambda: reg.get_label_requirements(request()))
+        result = _run(reg, lambda: reg.get_rule(seed_id))
+        self.assertEqual(overlay["rule_layer_version"], "v001+dev-v001")
+        self.assertEqual(result["rule"]["review"]["review_class"], "dev_unreviewed")
+
+    def test_dev_approval_never_replaces_approved_top_level_copy(self):
+        top = Path(self.tmp.name) / "EU" / "food_nonalcoholic_beverages" / "v001.json"
+        doc = json.loads(top.read_text(encoding="utf-8"))
+        doc["rules"][0]["review"] = {"state": "approved", "review_class": "regulatory_reviewer",
+                                     "author_id": "a", "reviewer_id": "r1", "reviewed_at": "2026-11-01",
+                                     "verified_against": "2026-11-01"}
+        top.write_text(json.dumps(doc), encoding="utf-8")
+        seed_id = doc["rules"][0]["rule_id"]
+        dev_file = Path(self.tmp.name) / "dev" / "EU" / "food_nonalcoholic_beverages" / "v001.json"
+        rule = json.loads(dev_file.read_text(encoding="utf-8"))["rules"][0]
+        rule["rule_id"] = seed_id
+        dev_file.write_text(json.dumps({"rule_layer_version": "v001", "rules": [rule]}), encoding="utf-8")
+        reg = self.dev_registry()
+        result = _run(reg, lambda: reg.get_label_requirements(request()))
+        self.assertEqual(result["status"], "assessment_unavailable")
+        self.assertIn("more than one rule layer document", result["reason"])
+
     def test_prod_rejects_pin_naming_dev_layer(self):
         reg = self.prod_registry()
         pins = {"rule_layer_version": "v001+dev-v001"}
