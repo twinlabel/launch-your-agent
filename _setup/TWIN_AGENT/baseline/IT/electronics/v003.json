@@ -1,0 +1,84 @@
+{
+ "version": 3,
+ "written_at": "2026-10-14",
+ "supersedes": "v002",
+ "change_summary": "Replaced the placeholder (v002) with two verified records: IT-electronics-dlgs-49-2014-weee-marking (producer mark + crossed bin; size fallback to packaging/instructions/warranty 'anche se in formato digitale') and IT-electronics-codice-consumo-italian-digital-instructions (Italian; art. 7 lets instructions/precautions be given in accompanying documentation 'anche in formato digitale').",
+ "records": [
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "On-product mark and symbol unless size/function exception applies.",
+   "fields_symbols_languages": "Crossed-out wheeled bin (Annex IX); producer name/logo/RAEE register no.; CEI EN 50419:2023-02",
+   "exceptions": "Size/function exception (art. 28(7)); PV panels from 2012-08-13; open-scope EEE from 2018-08-15.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "record_id": "IT-electronics-dlgs-49-2014-weee-marking",
+   "market": "IT",
+   "product_category": "electronics",
+   "product_subcategory": "EEE placed on the Italian market (RAEE)",
+   "requirement": "Producers must affix to EEE a mark that unambiguously identifies the producer (name, registered logo, or national RAEE register number, per CEI EN 50419:2023-02) and shows placement after 2005-08-13, plus the crossed-out wheeled bin (Annex IX), visible, legible and indelible on the product surface (or under a tool-free removable cover). If size or function prevents this, mark and symbol go on the packaging, the instructions and the warranty, 'even if in digital format'. Instructions must inform users about separate collection, take-back options (incl. one-for-zero for very small WEEE), health/environment effects and the symbol's meaning.",
+   "regulation": "D.Lgs. 14 marzo 2014, n. 49, artt. 26 and 28 (transposing Dir. 2012/19/EU)",
+   "authority": "Ministero dell'Ambiente e della Sicurezza Energetica (MASE); Comitato di vigilanza e controllo RAEE",
+   "physical_label_impact": "Producer mark + crossed bin on the device; user information in the instructions.",
+   "digital_label_impact": "Digital format expressly accepted only for the size/function fallback (instructions/warranty 'anche se in formato digitale'); otherwise the on-product mark is mandatory. RFID identification additionally allowed with Committee approval.",
+   "digital_presentation": "allowed",
+   "digital_insufficient": true,
+   "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2014-03-14;49~art28",
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + text grep (Normattiva arts. 26, 28)",
+    "note": "digital_presentation 'allowed' refers only to the size/function fallback carriers."
+   },
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   }
+  },
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "Identity/origin/hazard particulars stay on pack; only art. 6(1)(f) content can move to digital documentation.",
+   "fields_symbols_languages": "Italian (equal visibility on multilingual labels)",
+   "exceptions": "Art. 8: products subject to specific EU provisions are excluded from Capo II; for products under national rules the Capo applies to aspects not otherwise regulated. Sector EU rules (GPSR Art. 9(7), LVD, toy, MDR) may require printed safety information regardless.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "record_id": "IT-electronics-codice-consumo-italian-digital-instructions",
+   "market": "IT",
+   "product_category": "electronics",
+   "product_subcategory": "non-food consumer products sold in Italy (applies horizontally where no specific EU rule governs the point)",
+   "requirement": "Products or their packaging sold to consumers in Italy must show, clearly visible and legible: legal/commercial name; producer or EU importer name/trademark and registered office with postal and electronic address; country of origin if outside the EU; any hazardous materials/substances; materials and processing methods where decisive for quality; and instructions, precautions and intended use where useful for safe use. These indications must be on the packaging or labels at the point of sale, except that the instructions/precautions (art. 6(1)(f)) may instead be given in other accompanying documentation 'also in digital format'. All consumer information must be at least in Italian. Sanction EUR 516-25,823 (art. 12).",
+   "regulation": "D.Lgs. 6 settembre 2005, n. 206 (Codice del consumo), artt. 6, 7, 8, 9, 11, 12",
+   "authority": "Camere di commercio / polizia amministrativa (art. 12); AGCM for unfair practices",
+   "physical_label_impact": "Name, producer/importer identity + postal & electronic address, origin (non-EU), hazard information on pack/label in Italian.",
+   "digital_label_impact": "Instructions, precautions and intended use may be provided in accompanying digital documentation (e.g. QR to Italian e-manual) instead of on the pack — subject to stricter sector rules (e.g. LVD/GPSR safety information, which TwinLabel should still treat as printed where those rules require).",
+   "digital_presentation": "allowed",
+   "digital_insufficient": true,
+   "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art7",
+   "confidence": "medium",
+   "verification": {
+    "method": "curl HTTP 200 + text grep (Normattiva arts. 5-12)",
+    "note": "Medium: horizontal rule whose interaction with EU sector law (art. 8) needs counsel review; date of the 'anche in formato digitale' insertion not established."
+   },
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   }
+  }
+ ]
+}

@@ -94,3 +94,5 @@ Not yet validated against an official example — don't offer in the interview m
 - Support-ticket / review summarizer (cluster by root cause, top-3 fixes)
 - Research-to-brief (one question → decision-ready brief with sources)
 - Investor update drafter (monthly metrics + notes → update draft)
+- **MCP over the agent's memory store** (extension) — a small zero-dependency stdio MCP server that syncs the store to a local cache (list + get memories) and exposes query tools, so Claude Code / Claude Desktop can ask questions of what the agent has accumulated. Built in test run-01.
+- **Branded report generator** (extension) — a local script that renders the agent's outputs / memory into a styled HTML/PDF report in the founder's brand. Built in test run-01.

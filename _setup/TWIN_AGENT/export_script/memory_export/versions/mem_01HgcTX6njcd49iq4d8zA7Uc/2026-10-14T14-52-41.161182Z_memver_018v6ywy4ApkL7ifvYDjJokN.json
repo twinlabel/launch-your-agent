@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"detected_at\": \"2026-10-14\",\n \"market\": \"SE\",\n \"product_category\": \"cosmetics_personal_care\",\n \"record_id\": \"SE-cosmetics_personal_care-swedish-language-sfs-2013-413\",\n \"change_type\": \"new_evidence\",\n \"material\": false,\n \"before\": \"v002 records: SE-cosmetics_personal_care-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)\",\n \"after\": \"v003: Replaced the placeholder (v002) with verified record SE-cosmetics_personal_care-swedish-language-sfs-2013-413 (F\u00f6rordning 2013:413 om kosmetiska produkter \u00a7 4: Swedish for Art. 19(1)(b),(c),(d),(f) and 19(2)-(4) particulars, ingredient list excepted). New/revised record_ids: SE-cosmetics_personal_care-swedish-language-sfs-2013-413.\",\n \"source_url\": \"https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-2013413-om-kosmetiska-produkter_sfs-2013-413/\",\n \"confidence\": \"high\",\n \"materiality_note\": \"Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions).\"\n}",
+  "content_sha256": "016f9c5941b62d873b9c8167ecc3a503b4865d3adcf87f0b815d0eba56c94749",
+  "content_size_bytes": 1150,
+  "created_at": "2026-10-14T14:52:41.161182Z",
+  "created_by": {
+    "session_id": "sesn_01AGtPpkhqKqdVFXqUHHLFye",
+    "type": "session_actor"
+  },
+  "id": "memver_018v6ywy4ApkL7ifvYDjJokN",
+  "memory_id": "mem_01HgcTX6njcd49iq4d8zA7Uc",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/changelog/2026-10-14-002-SE-cosmetics_personal_care.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

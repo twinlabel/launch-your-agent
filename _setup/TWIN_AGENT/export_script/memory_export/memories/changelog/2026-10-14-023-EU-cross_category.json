@@ -1,0 +1,38 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "EU",
+ "product_category": "cross_category",
+ "record_id": "EU-cross_category-ppwr-labelling-implementing-act",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": {
+  "baseline_version": "v004",
+  "requirement": "The Commission must adopt implementing acts fixing the harmonised label, pictograms and specifications (including digital formats) for the material-composition, reusable, recycled-content/bio-based and DRS colour labels. The act was due by 12 August 2026 but has not been adopted; the Commission's Have-your-say register lists a Commission Implementing Decision with adoption planned for Q4 2026 and a draft for feedback still to come.",
+  "physical_label_impact": "Until adopted, final pictogram artwork cannot be designed; adoption starts the 24-month (material label) and 30-month (reusable label) clocks.",
+  "digital_label_impact": "Will fix formats 'including where provided through digital means' — i.e. the content model for QR-delivered packaging information.",
+  "digital_presentation": "to_verify",
+  "digital_insufficient": true,
+  "status": "upcoming",
+  "effective_or_deadline_date": null,
+  "deadline_class": "expected",
+  "exceptions": null,
+  "confidence": "medium"
+ },
+ "after": {
+  "baseline_version": "v005",
+  "requirement": "The Commission must adopt implementing acts fixing the harmonised label, pictograms and specifications (including digital formats) for the material-composition, reusable, recycled-content/bio-based and DRS colour labels. The act was due by 12 August 2026 but has not been adopted; the Commission's Have-your-say register lists a Commission Implementing Decision with adoption planned for Q4 2026 and a draft for feedback still to come. Re-checked 2026-10-14: Have-your-say API unchanged (draft implementing decision not yet published for feedback; adoption planned Q4 2026). DG ENV FAQ (2nd ed., VIII.4) adds that, after an ECHA study, the Commission will develop a separate implementing act establishing the methodology for labelling substances of concern (Art. 12(7)) 'by means of digital labelling'.",
+  "physical_label_impact": "Until adopted, final pictogram artwork cannot be designed; adoption starts the 24-month (material label) and 30-month (reusable label) clocks.",
+  "digital_label_impact": "Will fix formats 'including where provided through digital means' — i.e. the content model for QR-delivered packaging information.",
+  "digital_presentation": "to_verify",
+  "digital_insufficient": true,
+  "status": "upcoming",
+  "effective_or_deadline_date": null,
+  "deadline_class": "expected",
+  "exceptions": null,
+  "confidence": "medium"
+ },
+ "source_url": "https://environment.ec.europa.eu/publications/faq-packaging-and-packaging-waste-regulation-ppwr_en",
+ "confidence": "medium",
+ "summary": "No change in implementing-decision status (Q4 2026, draft unpublished). FAQ: separate implementing act will set digital labelling methodology for substances of concern.",
+ "alert_id": null
+}

@@ -1,0 +1,83 @@
+name: regulations-rule-layer
+
+on:
+  pull_request:
+    paths:
+      - "_setup/symbol-logic/rule-layer/**"
+      - "_setup/TWIN_AGENT/baseline/**"
+      - ".github/workflows/regulations-rule-layer.yml"
+
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: read
+
+jobs:
+  rule-gate:
+    runs-on: ubuntu-latest
+    environment: rule-gate
+    defaults:
+      run:
+        working-directory: _setup/symbol-logic/rule-layer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Unit tests
+        run: python -m unittest
+
+      - name: Azure login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Download reviewer registry from admin-only storage
+        run: |
+          az storage blob download \
+            --account-name stregadmin1d5d78 \
+            --container-name admin \
+            --name reviewers.json \
+            --file "$RUNNER_TEMP/reviewers.json" \
+            --auth-mode login \
+            -o none
+
+      - name: Collect PR reviews
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/reviews" > "$RUNNER_TEMP/reviews.json"
+
+      - name: List changed rule files
+        run: |
+          git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- . \
+            | sed 's#^_setup/symbol-logic/rule-layer/##' > "$RUNNER_TEMP/changed.txt"
+
+      - name: Decide production gate scope
+        id: scope
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          # Production mode applies to changes outside dev/ and to any change targeting main.
+          if [ "$BASE_REF" = "main" ] || grep -qv '^dev/' "$RUNNER_TEMP/changed.txt"; then
+            echo "production=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "production=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run rule gate
+        run: |
+          python ci_check.py \
+            --reviewers "$RUNNER_TEMP/reviewers.json" \
+            --reviews "$RUNNER_TEMP/reviews.json" \
+            --changed $(cat "$RUNNER_TEMP/changed.txt") \
+            ${{ steps.scope.outputs.production == 'true' && '--production' || '' }}

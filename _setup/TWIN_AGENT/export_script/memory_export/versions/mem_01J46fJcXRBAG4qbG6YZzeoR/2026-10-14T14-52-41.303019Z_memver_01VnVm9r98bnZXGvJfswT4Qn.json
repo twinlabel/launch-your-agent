@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"detected_at\": \"2026-10-14\",\n \"market\": \"SE\",\n \"product_category\": \"electronics\",\n \"record_id\": \"SE-electronics-swedish-instructions-safety-information\",\n \"change_type\": \"new_evidence\",\n \"material\": false,\n \"before\": \"v002 records: SE-electronics-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)\",\n \"after\": \"v003: Replaced the placeholder (v002) with two verified records: SE-electronics-swedish-instructions-safety-information (Els\u00e4kerhetsverket product requirements page, updated 2026-10-12) and SE-electronics-weee-marking-sfs-2022-1276 (F\u00f6rordning 2022:1276 38 \u00a7, reworded by SFS 2026:1445 in force 2026-08-01). New/revised record_ids: SE-electronics-swedish-instructions-safety-information, SE-electronics-weee-marking-sfs-2022-1276.\",\n \"source_url\": \"https://elsakerhetsverket.se/privatpersoner/dina-elprodukter/krav-och-markning-pa-elprodukter\",\n \"confidence\": \"medium\",\n \"materiality_note\": \"Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions). F\u00f6rordning 2022:1276 38 \u00a7 was reworded by SFS 2026:1445 (in force 2026-08-01); prior wording not compared, no new label element identified.\"\n}",
+  "content_sha256": "91d10deac2bc0d7b651b34bbea4118a613d51559cada6b3c4585e354d8106849",
+  "content_size_bytes": 1314,
+  "created_at": "2026-10-14T14:52:41.303019Z",
+  "created_by": {
+    "session_id": "sesn_01AGtPpkhqKqdVFXqUHHLFye",
+    "type": "session_actor"
+  },
+  "id": "memver_01VnVm9r98bnZXGvJfswT4Qn",
+  "memory_id": "mem_01J46fJcXRBAG4qbG6YZzeoR",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/changelog/2026-10-14-003-SE-electronics.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

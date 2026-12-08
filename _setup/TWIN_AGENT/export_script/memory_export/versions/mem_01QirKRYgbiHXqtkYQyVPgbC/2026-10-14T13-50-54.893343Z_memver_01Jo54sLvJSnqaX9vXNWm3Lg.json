@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"version\": 1,\n \"written_at\": \"2026-10-14\",\n \"supersedes\": null,\n \"change_summary\": \"Initial baseline (run 2026-10-14): 1 record(s) for EU x food_nonalcoholic_beverages. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.\",\n \"records\": [\n  {\n   \"record_id\": \"EU-food_nonalcoholic_beverages-fic-mandatory-particulars\",\n   \"market\": \"EU\",\n   \"tier\": 1,\n   \"product_category\": \"food_nonalcoholic_beverages\",\n   \"product_subcategory\": \"prepacked food and soft drinks\",\n   \"requirement\": \"Prepacked food must carry the FIC mandatory particulars (name, ingredients with emphasised allergens, quantities, net quantity, date marking, storage/use conditions, business operator name/address, origin where required, instructions, nutrition declaration) on the package or an attached label, legibly (x-height >=1.2 mm, 0.9 mm for small packs) and in a language easily understood where marketed (Member States may impose languages). For distance selling the mandatory information (except date) must be available before purchase.\",\n   \"regulation\": \"Regulation (EU) No 1169/2011 (FIC), Art. 9, 12-15, 17-35, 44\",\n   \"authority\": \"European Commission (DG SANTE) / national food authorities\",\n   \"authority_type\": \"EU\",\n   \"physical_label_impact\": \"All mandatory particulars must be on the pack/attached label; national language requirements apply.\",\n   \"digital_label_impact\": \"No general EU permission to move mandatory particulars to a QR code; digital may only supplement (and must not mislead). Online shops must show the particulars before purchase.\",\n   \"digital_presentation\": \"not_addressed\",\n   \"digital_insufficient\": true,\n   \"physical_change_required_note\": \"QR codes cannot replace FIC mandatory particulars on prepacked food.\",\n   \"fields_symbols_languages\": \"Art. 9 list; allergen emphasis; nutrition table; font size; language per Member State\",\n   \"exceptions\": \"Small packages (<10 cm2) and non-prepacked food have reduced requirements; national rules for non-prepacked foods.\",\n   \"status\": \"in_force\",\n   \"deadline_class\": \"confirmed\",\n   \"effective_or_deadline_date\": \"2014-12-13\",\n   \"enforcement_date\": null,\n   \"date_not_confirmed\": false,\n   \"null_reasons\": {\n    \"enforcement_date\": \"No separate enforcement date published by the source; enforcement follows the application/effective date.\"\n   },\n   \"source_url\": \"https://publications.europa.eu/resource/celex/32011R1169\",\n   \"source_type\": \"legislation\",\n   \"source_status\": \"verified\",\n   \"publication_date\": \"2011-11-22\",\n   \"last_verified_date\": \"2026-10-14\",\n   \"confidence\": \"high\",\n   \"human_readable_url\": \"https://eur-lex.europa.eu/eli/reg/2011/1169/oj/eng\",\n   \"verification\": {\n    \"method\": \"CELLAR full text (32011R1169)\",\n    \"note\": \"Articles 9, 13, 14, 15 checked\"\n   }\n  }\n ]\n}",
+  "content_sha256": "6c99f562201ec86262dcab1b9503503a3ef88a1e7e08477e15eec5dad77a88b0",
+  "content_size_bytes": 2808,
+  "created_at": "2026-10-14T13:50:54.893343Z",
+  "created_by": {
+    "session_id": "sesn_01HK8FjABfW2afEjpqXnxm6j",
+    "type": "session_actor"
+  },
+  "id": "memver_01Jo54sLvJSnqaX9vXNWm3Lg",
+  "memory_id": "mem_01QirKRYgbiHXqtkYQyVPgbC",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/baseline/EU/food_nonalcoholic_beverages/v001.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "written_at": "2026-10-14",
+  "supersedes": "v001",
+  "change_summary": "Replaced the 'no national deviation verified' placeholder with verified record SE-alcoholic_beverages_spirits-swedish-language (LIVSFS 2014:4 Swedish-language rule; e-label language application is interpretation, confidence medium).",
+  "records": [
+    {
+      "record_id": "SE-alcoholic_beverages_spirits-swedish-language",
+      "market": "SE",
+      "tier": 1,
+      "product_category": "alcoholic_beverages_spirits",
+      "product_subcategory": "alcoholic beverages sold in Sweden (as foods under FIC)",
+      "requirement": "Mandatory food information on alcoholic beverages sold in Sweden (incl. wine compulsory particulars, allergens, ABV) must be given in Swedish or a language differing only insignificantly from Swedish. In-scope cans/PET bottles also need the Swedish pant mark (see SE-cross_category-pant-deposit-marking). Language for wine e-label content is not separately regulated in the sources checked — conservative approach: provide Swedish e-label content.",
+      "regulation": "Livsmedelsverkets föreskrifter LIVSFS 2014:4 (consolidated incl. LIVSFS 2025:2)",
+      "authority": "Livsmedelsverket",
+      "authority_type": "national",
+      "physical_label_impact": "National-language version of all mandatory particulars must be printed on the pack or a firmly attached label/sticker; multilingual packs allowed.",
+      "digital_label_impact": "A national-language QR/landing page does NOT replace on-pack national-language particulars; TwinLabel can serve the same language as a supplementary variant.",
+      "digital_presentation": "not_addressed",
+      "digital_insufficient": true,
+      "physical_change_required_note": "Market-specific language text (or sticker) on pack.",
+      "fields_symbols_languages": "Swedish",
+      "exceptions": null,
+      "status": "in_force",
+      "deadline_class": "unknown",
+      "effective_or_deadline_date": null,
+      "enforcement_date": null,
+      "date_not_confirmed": true,
+      "null_reasons": {
+        "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; original effective date not restated in this run; no upcoming deadline.",
+        "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+        "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+      },
+      "source_url": "https://www.livsmedelsverket.se/4ae949/globalassets/om-oss/lagstiftning/livsmedelsinfo-till-konsum---markning/livsfs-2014-4-kons-2025-2.pdf",
+      "source_type": "legislation",
+      "source_status": "verified",
+      "publication_date": null,
+      "last_verified_date": "2026-10-14",
+      "confidence": "medium",
+      "verification": {
+        "method": "curl HTTP 200 + pdftotext",
+        "note": "Language provision applies to food information under Livsmedelsverket rules; application to wine e-label content is an interpretation"
+      }
+    }
+  ]
+}

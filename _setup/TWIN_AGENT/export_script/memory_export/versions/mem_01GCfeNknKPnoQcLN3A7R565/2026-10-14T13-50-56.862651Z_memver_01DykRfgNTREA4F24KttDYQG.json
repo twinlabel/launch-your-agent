@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"version\": 1,\n \"written_at\": \"2026-10-14\",\n \"supersedes\": null,\n \"change_summary\": \"Initial baseline (run 2026-10-14): 1 record(s) for UK x electronics. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.\",\n \"records\": [\n  {\n   \"record_id\": \"UK-electronics-gb-energy-label\",\n   \"market\": \"UK\",\n   \"tier\": 1,\n   \"product_category\": \"electronics\",\n   \"product_subcategory\": \"energy-labelled products in GB/NI\",\n   \"requirement\": \"Energy labels for products placed on the GB market must show the UK flag, English text and, where applicable, a QR code linking to the required model information on a publicly accessible website (GB label generator); NI uses the EU label with EPREL QR. UKCA or CE marking can be used in GB indefinitely for many product regulations.\",\n   \"regulation\": \"Energy Information Regulations (assimilated Reg. (EU) 2017/1369 as applied in GB); Product Safety and Metrology etc. (Amendment) Regulations 2024 (CE recognition)\",\n   \"authority\": \"OPSS / BEIS successor (DESNZ)\",\n   \"authority_type\": \"national\",\n   \"physical_label_impact\": \"GB-specific label variant (UK flag); separate NI/EU label.\",\n   \"digital_label_impact\": \"QR on label required where applicable (GB: model information website; NI: EPREL).\",\n   \"digital_presentation\": \"required\",\n   \"digital_insufficient\": true,\n   \"physical_change_required_note\": \"Physical label stays.\",\n   \"fields_symbols_languages\": \"UK flag; QR; English\",\n   \"exceptions\": null,\n   \"status\": \"in_force\",\n   \"deadline_class\": \"confirmed\",\n   \"effective_or_deadline_date\": \"2021-01-01\",\n   \"enforcement_date\": null,\n   \"date_not_confirmed\": false,\n   \"null_reasons\": {\n    \"enforcement_date\": \"No separate enforcement date published by the source; enforcement follows the application/effective date.\"\n   },\n   \"source_url\": \"https://www.gov.uk/guidance/the-energy-labelling-of-products\",\n   \"source_type\": \"regulator_guidance\",\n   \"source_status\": \"verified\",\n   \"publication_date\": \"2026-04-08\",\n   \"last_verified_date\": \"2026-10-14\",\n   \"confidence\": \"high\",\n   \"verification\": {\n    \"method\": \"GOV.UK content API (HTTP 200)\",\n    \"note\": \"CE recognition: https://www.gov.uk/guidance/placing-manufactured-goods-on-the-market-in-great-britain (HTTP 200)\"\n   }\n  }\n ]\n}",
+  "content_sha256": "4fb7dc1853cce297a7d4dc174b6f6b0ea77a600c8b438d60e0f4e077c0ec3e9a",
+  "content_size_bytes": 2282,
+  "created_at": "2026-10-14T13:50:56.862651Z",
+  "created_by": {
+    "session_id": "sesn_01HK8FjABfW2afEjpqXnxm6j",
+    "type": "session_actor"
+  },
+  "id": "memver_01DykRfgNTREA4F24KttDYQG",
+  "memory_id": "mem_01GCfeNknKPnoQcLN3A7R565",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/baseline/UK/electronics/v001.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

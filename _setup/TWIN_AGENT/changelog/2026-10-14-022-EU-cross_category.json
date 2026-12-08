@@ -1,0 +1,38 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "EU",
+ "product_category": "cross_category",
+ "record_id": "EU-cross_category-ppwr-identification-manufacturer-details",
+ "change_type": "enforcement_change",
+ "material": true,
+ "before": {
+  "baseline_version": "v004",
+  "requirement": "Since 12 August 2026 every packaging must bear a type, batch or serial number (or other identifying element) and the manufacturer's name/registered trade name or trademark and a single postal contact address (plus electronic contact where available). Importers must add their own name and postal address on the packaging. Information must be clear, legible and must not obscure other mandatory product information.",
+  "physical_label_impact": "Identification element (type/batch/serial number) must be physically on the packaging; only where size or nature does not allow it may it go in an accompanying document. Importer name and postal address must be indicated on the packaging.",
+  "digital_label_impact": "Manufacturer name and postal address may be provided 'on the packaging or on a QR code or another data carrier' (Art. 15(6)). A TwinLabel QR/GS1 Digital Link page can carry the manufacturer contact block if it is reliably reachable.",
+  "digital_presentation": "allowed",
+  "digital_insufficient": true,
+  "status": "in_force",
+  "effective_or_deadline_date": "2026-08-12",
+  "deadline_class": "confirmed",
+  "exceptions": "Micro-enterprise supply-chain rule (Art. 15(12)); accompanying document fallback for identifier where packaging size/nature does not allow.",
+  "confidence": "high"
+ },
+ "after": {
+  "baseline_version": "v005",
+  "requirement": "Since 12 August 2026 every packaging must bear a type, batch or serial number (or other identifying element) and the manufacturer's name/registered trade name or trademark and a single postal contact address (plus electronic contact where available). Importers must add their own name and postal address on the packaging. Information must be clear, legible and must not obscure other mandatory product information.",
+  "physical_label_impact": "Identification element (type/batch/serial number or equivalent) must be on the packaging; only where size or nature does not allow it may it go in an accompanying document (case-by-case assessment of dimensions, shape, function). Importer name and postal address must be indicated on the packaging. DG ENV FAQ (2nd ed., Aug 2026): identification may be at type/model or production-batch level (not every item); one component of the sales packaging is sufficient (e.g. cup, lid or sleeve); packaging produced before 2026-08-12 and still in stock need not be destroyed or relabelled and may meet Art. 15(5)/(6) via an accompanying document; for packaging manufactured after 2026-08-12 an accompanying document is only acceptable where affixing is not possible.",
+  "digital_label_impact": "Manufacturer name/trade name or trademark, postal address and (where available) electronic contact may be provided on the packaging or via a QR code/data carrier on the packaging; if not possible, via the QR on grouped packaging (where that carries the Art. 12 data carrier) or an accompanying document (Art. 15(6); FAQ). FAQ: the food business operator name/address given under FIC Art. 9(1)(h) does NOT automatically satisfy Art. 15(6) — the PPWR 'manufacturer' may be a different person; one combined block must satisfy both laws. TwinLabel QR pages can carry the PPWR manufacturer block per SKU.",
+  "digital_presentation": "allowed",
+  "digital_insufficient": true,
+  "status": "in_force",
+  "effective_or_deadline_date": "2026-08-12",
+  "deadline_class": "confirmed",
+  "exceptions": "Micro-enterprise supply-chain rule (Art. 15(12)); accompanying-document fallback where packaging size/nature does not allow; transitional use of accompanying documents for stock produced before 2026-08-12 (FAQ).",
+  "confidence": "high"
+ },
+ "source_url": "https://environment.ec.europa.eu/publications/faq-packaging-and-packaging-waste-regulation-ppwr_en",
+ "confidence": "medium",
+ "summary": "DG ENV FAQ 2nd ed.: pre-2026-08-12 stock may use accompanying documents; batch-level ID and one component suffice; FIC FBO details do not automatically satisfy PPWR Art. 15(6); enforcement starts with warning + corrective action (Art. 62).",
+ "alert_id": "003"
+}

@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"version\": 1,\n \"written_at\": \"2026-10-14\",\n \"supersedes\": null,\n \"change_summary\": \"Initial baseline for ES x clothing_textiles (revision round of run 2026-10-14): 1 verified record(s).\",\n \"records\": [\n  {\n   \"record_id\": \"ES-clothing_textiles-rd-928-1987-spanish-label\",\n   \"market\": \"ES\",\n   \"tier\": 1,\n   \"product_category\": \"clothing_textiles\",\n   \"product_subcategory\": \"textile products marketed in Spain\",\n   \"requirement\": \"Spanish national textile labelling decree requires all label inscriptions to appear at least in Spanish and identifies the manufacturer/trader/importer (name and address; tax ID for national manufacturers and importers), in addition to EU fibre-composition rules.\",\n   \"regulation\": \"Real Decreto 928/1987 (as amended), art. 6\",\n   \"authority\": \"Ministerio de Consumo / autonomous communities (enforcement)\",\n   \"authority_type\": \"national\",\n   \"physical_label_impact\": \"Spanish-language textile label with operator identification.\",\n   \"digital_label_impact\": \"No digital substitution.\",\n   \"digital_presentation\": \"not_addressed\",\n   \"digital_insufficient\": true,\n   \"physical_change_required_note\": \"Physical label in Spanish.\",\n   \"fields_symbols_languages\": \"Spanish; operator name/address; NIF\",\n   \"exceptions\": \"Interaction with Reg. (EU) 1007/2011 (which prevails on fibre names) \u2014 requires counsel check.\",\n   \"status\": \"in_force\",\n   \"deadline_class\": \"unknown\",\n   \"effective_or_deadline_date\": null,\n   \"enforcement_date\": null,\n   \"date_not_confirmed\": true,\n   \"null_reasons\": {\n    \"effective_or_deadline_date\": \"Consolidated decree verified on BOE; original date not restated; no upcoming deadline.\",\n    \"enforcement_date\": \"No separate enforcement date published by the source; enforcement follows the application/effective date.\",\n    \"publication_date\": \"The source page does not display a publication or last-updated date that could be confirmed.\"\n   },\n   \"source_url\": \"https://www.boe.es/buscar/act.php?id=BOE-A-1987-16727\",\n   \"source_type\": \"legislation\",\n   \"source_status\": \"verified\",\n   \"publication_date\": null,\n   \"last_verified_date\": \"2026-10-14\",\n   \"confidence\": \"medium\",\n   \"verification\": {\n    \"method\": \"curl HTTP 200 + text grep\",\n    \"note\": \"Consolidated text: 'deber\u00e1n figurar obligatoriamente, al menos, en la lengua espa\u00f1ola oficial del Estado'; operator/NIF items from official BOE page search snippet\"\n   }\n  }\n ]\n}",
+  "content_sha256": "49feac60333787777e0004a287a4d28b36b55fc9cd7944b4ae71b8ede93f8e5d",
+  "content_size_bytes": 2404,
+  "created_at": "2026-10-14T14:01:52.442771Z",
+  "created_by": {
+    "session_id": "sesn_01HK8FjABfW2afEjpqXnxm6j",
+    "type": "session_actor"
+  },
+  "id": "memver_012jzvsBRTCqQgGF5sKhz7Ec",
+  "memory_id": "mem_01NsRJW3366FDu4DUb9qFPUn",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/baseline/ES/clothing_textiles/v001.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

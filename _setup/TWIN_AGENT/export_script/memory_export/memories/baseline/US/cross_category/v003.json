@@ -1,0 +1,120 @@
+{
+ "version": 3,
+ "written_at": "2026-10-14",
+ "supersedes": "v002",
+ "change_summary": "Added two California state-law records (authority_type 'state'): US-cross_category-ca-sb343-recyclability-claims (applies to products/packaging manufactured after 2026-10-04; enforcement preliminarily enjoined 2026-07-14) and US-cross_category-ca-prop65-warnings (2025 short-form amendments; online warning methods; transition to 2028-01-01). Existing GS1 Sunrise record unchanged.",
+ "records": [
+  {
+   "record_id": "US-cross_category-gs1-sunrise-2027",
+   "market": "US",
+   "tier": 1,
+   "product_category": "cross_category",
+   "product_subcategory": "retail point-of-sale barcodes",
+   "requirement": "GS1 US 'Sunrise 2027' is an industry (not legal) transition: retailers' POS systems should be able to read 2D barcodes (e.g. QR with GS1 Digital Link, GS1 DataMatrix) by 2027 so brands can move from 1D UPC to 2D codes that also carry consumer information.",
+   "regulation": "GS1 General Specifications / GS1 Digital Link standard; GS1 US Sunrise 2027 initiative",
+   "authority": "GS1 US / GS1 (standards body)",
+   "authority_type": "standards_body",
+   "physical_label_impact": "Plan packaging migration to a GS1-compliant 2D code (often alongside UPC during transition); retailer readiness varies.",
+   "digital_label_impact": "A single GS1 Digital Link QR can serve POS scanning and consumer content — central to TwinLabel; not a regulatory requirement.",
+   "digital_presentation": "optional",
+   "digital_insufficient": false,
+   "physical_change_required_note": "Keep the linear barcode until trading partners confirm 2D scanning.",
+   "fields_symbols_languages": "GTIN in GS1 Digital Link URI; QR / DataMatrix",
+   "exceptions": null,
+   "status": "upcoming",
+   "deadline_class": "expected",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "null_reasons": {
+    "effective_or_deadline_date": "Industry target year '2027' with no specific day stated on the GS1 US page; not a legal deadline.",
+    "enforcement_date": "Not a legal requirement.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "source_url": "https://www.gs1us.org/industries-and-insights/by-topic/sunrise-2027",
+   "source_type": "standards_body",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "confidence": "medium",
+   "planned_period": "2027 (industry target year; not a legal date)",
+   "verification": {
+    "method": "curl HTTP 200 + text grep",
+    "note": "Page describes POS readiness for 2D barcodes; GS1 Digital Link standard page https://www.gs1.org/standards/gs1-digital-link (HTTP 200)"
+   }
+  },
+  {
+   "tier": 1,
+   "authority_type": "state",
+   "physical_change_required_note": "Artwork/mould changes for non-qualifying materials (manufacture-date based).",
+   "fields_symbols_languages": "Chasing arrows; 'recyclable'/'please recycle' wording; resin identification code (separate PRC § 18015 rules)",
+   "exceptions": "Products/packaging manufactured before 2026-10-04 exempt regardless of sale date; enforcement currently enjoined (scope of injunction per court order — not read in this run).",
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2026-10-04",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "record_id": "US-cross_category-ca-sb343-recyclability-claims",
+   "market": "US",
+   "product_category": "cross_category",
+   "product_subcategory": "all products and packaging sold, distributed or imported into California",
+   "requirement": "California SB 343 (PRC § 42355.51) prohibits the chasing-arrows symbol or any other indicator of recyclability on products and packaging unless the material type/form meets statutory criteria (collection by programs serving ≥60% of the population and sorting by facilities serving ≥60% of programs, per CalRecycle data, plus design criteria). The restrictions apply to products and packaging manufactured after 2026-10-04 (18 months after CalRecycle's 2025-04-04 Final Findings), regardless of sale date. On 2026-07-14 a federal court issued a preliminary injunction in California League of Food Producers v. Bonta (S.D. Cal. No. 3:26-CV-01675) blocking enforcement of SB 343; the case is ongoing. CalRecycle updated Table 2 on 2026-06-24 and must publish an updated study in 2027 (new 18-month window after each study).",
+   "regulation": "California SB 343 (Allen, Ch. 507, Stats. 2021) — Public Resources Code § 42355.51; Business & Professions Code §§ 17580, 17580.5",
+   "authority": "CalRecycle (data/studies); California Attorney General and local jurisdictions (enforcement)",
+   "physical_label_impact": "Remove/redesign chasing arrows, 'recyclable' text and other recyclability indicators (incl. moulded-in marks) on packaging that does not meet the criteria, for production after 2026-10-04; keep manufacture-date records.",
+   "digital_label_impact": "The restriction covers any 'indicator of recyclability' on products and packaging; digital recyclability claims reached from the pack (QR landing pages) are exposed to the same deceptive-claim rules (B&P § 17580.5) — conservative reading. TwinLabel can serve CA-specific disposal content and version it when CalRecycle tables change.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://calrecycle.ca.gov/wcs/recyclinglabels/",
+   "null_reasons": {
+    "enforcement_date": "Enforcement blocked by a preliminary injunction issued 2026-07-14 (per CalRecycle); no date for resumption.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   },
+   "confidence": "high",
+   "verification": {
+    "method": "web_fetch (curl HTTP 403) of CalRecycle SB 343 page",
+    "note": "Statute text on leginfo.legislature.ca.gov not fetchable (web_fetch url_not_accessible; curl empty). Court order itself not read; injunction facts per CalRecycle Program News."
+   }
+  },
+  {
+   "tier": 1,
+   "authority_type": "state",
+   "physical_change_required_note": "Update short-form text to name chemicals for production from 2028-01-01.",
+   "fields_symbols_languages": "Yellow triangle with black '!' symbol; 'WARNING:'/'CA WARNING:'/'CALIFORNIA WARNING:'; www.P65Warnings.ca.gov (food: /food); English + any other label language",
+   "exceptions": "Old short-form sell-through for products manufactured and labelled before 2028-01-01; tailored warnings for motor-vehicle and marine parts and food (25607.x).",
+   "status": "amended",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2028-01-01",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": "2024-12-06",
+   "last_verified_date": "2026-10-14",
+   "record_id": "US-cross_category-ca-prop65-warnings",
+   "market": "US",
+   "product_category": "cross_category",
+   "product_subcategory": "consumer products (incl. food) sold in California that expose consumers to Proposition 65 listed chemicals",
+   "requirement": "Proposition 65 requires a clear and reasonable warning before knowingly exposing Californians to listed chemicals; safe-harbour methods and content are in 27 CCR 25600 et seq. Amendments effective 2025-01-01 (OAL approved 2024-11-26): on-label short-form warnings must name at least one listed chemical per endpoint (new text options; ≥6-pt type, conspicuous); old short-form text may continue on products manufactured and labelled before 2028-01-01, regardless of sale date. Internet purchases: the warning must also be given via a warning on the product display page, a clearly marked hyperlink 'WARNING'/'CA WARNING'/'CALIFORNIA WARNING' on that page, or otherwise prominently before purchase completion (not buried in general site content); for internet purchases before 2028-01-01 retailers get 60 days after a manufacturer's notice to update online short-form warnings. If the label carries consumer information in another language, the warning must also be in that language.",
+   "regulation": "Safe Drinking Water and Toxic Enforcement Act of 1986 (Health & Safety Code § 25249.6); 27 CCR §§ 25600-25607.53 (as amended effective 2025-01-01)",
+   "authority": "Office of Environmental Health Hazard Assessment (OEHHA), California; enforced by Attorney General, DAs and private enforcers",
+   "physical_label_impact": "On-pack warning (full or new short-form with chemical name) for products manufactured/labelled from 2028-01-01; earlier stock with old short-form can sell through.",
+   "digital_label_impact": "Online warning is REQUIRED for internet sales in addition to the label/exposure-point warning (OEHHA's reading: one warning before purchase and one before exposure). A QR on pack does not by itself qualify as an automatic point-of-sale warning; e-commerce product-display-page warning or hyperlink is the online route.",
+   "digital_presentation": "required",
+   "digital_insufficient": true,
+   "source_url": "https://oehha.ca.gov/proposition-65/crnr/proposition-65-clear-and-reasonable-warnings-safe-harbor-methods-and-content",
+   "null_reasons": {
+    "enforcement_date": "Prop 65 is enforced continuously by public and private enforcers; no separate enforcement date for the amendments."
+   },
+   "confidence": "high",
+   "verification": {
+    "method": "web_fetch of OEHHA notice page (dated 2024-12-06; modified 2025-02-28) + curl HTTP 200 of final regulatory text PDF (finalregtext112624approval_0.pdf)",
+    "note": "Final text PDF is a strike-out/underline version; 25602(b)/(c)/(d) and 25603(b)/(c) wording read with care. effective_or_deadline_date = end of short-form transition (2028-01-01); amendments effective 2025-01-01."
+   }
+  }
+ ]
+}

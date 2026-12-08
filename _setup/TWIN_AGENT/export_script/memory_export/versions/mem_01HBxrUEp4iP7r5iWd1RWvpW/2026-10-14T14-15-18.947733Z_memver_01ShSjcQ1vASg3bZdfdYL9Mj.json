@@ -1,0 +1,17 @@
+{
+  "content": "{\n  \"version\": 2,\n  \"written_at\": \"2026-10-14\",\n  \"supersedes\": \"v001\",\n  \"change_summary\": \"Replaced the 'no national deviation verified' placeholder with verified record ES-healthcare_adjacent-food-supplements-spanish-language (RD 1334/1999 art. 18; device/OTC language not verified).\",\n  \"records\": [\n    {\n      \"record_id\": \"ES-healthcare_adjacent-food-supplements-spanish-language\",\n      \"market\": \"ES\",\n      \"tier\": 1,\n      \"product_category\": \"healthcare_adjacent\",\n      \"product_subcategory\": \"food supplements marketed in Spain\",\n      \"requirement\": \"Food supplements are foods; mandatory labelling particulars must be expressed at least in Spanish. Medical-device/OTC language rules not verified in this run.\",\n      \"regulation\": \"Real Decreto 1334/1999, art. 18; Directive 2002/46/EC as implemented\",\n      \"authority\": \"AESAN / Ministerio de Consumo\",\n      \"authority_type\": \"national\",\n      \"physical_label_impact\": \"National-language version of all mandatory particulars must be printed on the pack or a firmly attached label/sticker; multilingual packs allowed.\",\n      \"digital_label_impact\": \"A national-language QR/landing page does NOT replace on-pack national-language particulars; TwinLabel can serve the same language as a supplementary variant.\",\n      \"digital_presentation\": \"not_addressed\",\n      \"digital_insufficient\": true,\n      \"physical_change_required_note\": \"Market-specific language text (or sticker) on pack.\",\n      \"fields_symbols_languages\": \"Spanish\",\n      \"exceptions\": \"Medical devices/OTC medicines not covered \u2014 requires verification.\",\n      \"status\": \"in_force\",\n      \"deadline_class\": \"unknown\",\n      \"effective_or_deadline_date\": null,\n      \"enforcement_date\": null,\n      \"date_not_confirmed\": true,\n      \"null_reasons\": {\n        \"effective_or_deadline_date\": \"Requirement verified as currently in force on the cited official source; original effective date not restated in this run; no upcoming deadline.\",\n        \"enforcement_date\": \"No separate enforcement date published by the source; enforcement follows the application/effective date.\",\n        \"publication_date\": \"The source page does not display a publication or last-updated date that could be confirmed.\"\n      },\n      \"source_url\": \"https://www.boe.es/buscar/act.php?id=BOE-A-1999-17996\",\n      \"source_type\": \"legislation\",\n      \"source_status\": \"verified\",\n      \"publication_date\": null,\n      \"last_verified_date\": \"2026-10-14\",\n      \"confidence\": \"medium\",\n      \"verification\": {\n        \"method\": \"curl HTTP 200 + text grep\",\n        \"note\": \"Spanish-language rule verified for food labelling\"\n      }\n    }\n  ]\n}",
+  "content_sha256": "77c79ca3db010164579913475011cffebb4ba2cdce13e58d3074ff4e17f7b361",
+  "content_size_bytes": 2653,
+  "created_at": "2026-10-14T14:15:18.947733Z",
+  "created_by": {
+    "session_id": "sesn_01HK8FjABfW2afEjpqXnxm6j",
+    "type": "session_actor"
+  },
+  "id": "memver_01ShSjcQ1vASg3bZdfdYL9Mj",
+  "memory_id": "mem_01HBxrUEp4iP7r5iWd1RWvpW",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/baseline/ES/healthcare_adjacent/v002.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

@@ -1,0 +1,13 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "DE",
+ "product_category": "clothing_textiles",
+ "record_id": "DE-clothing_textiles-textilkennzg-german",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": "v002 records: DE-clothing_textiles-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)",
+ "after": "v003: Replaced the placeholder (v002) with verified record DE-clothing_textiles-textilkennzg-german (TextilKennzG § 4: fibre labelling in German, also for distance/online offers; other languages only in addition) — sourced from LAVE NRW market-surveillance Merkblatt (2025-04-01) because gesetze-im-internet.de was unreachable. New/revised record_ids: DE-clothing_textiles-textilkennzg-german.",
+ "source_url": "https://www.lave.nrw.de/system/files/media/document/file/2025-04-01_merkblatt-und-hersteller-undhanderpflichten_v04.pdf",
+ "confidence": "high",
+ "materiality_note": "Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions)."
+}

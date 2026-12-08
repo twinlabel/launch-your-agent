@@ -1,0 +1,13 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "US",
+ "product_category": "cross_category",
+ "record_id": "US-cross_category-ca-sb343-recyclability-claims",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": "v002 records: US-cross_category-gs1-sunrise-2027",
+ "after": "v003: Added two California state-law records (authority_type 'state'): US-cross_category-ca-sb343-recyclability-claims (applies to products/packaging manufactured after 2026-10-04; enforcement preliminarily enjoined 2026-07-14) and US-cross_category-ca-prop65-warnings (2025 short-form amendments; online warning methods; transition to 2028-01-01). Existing GS1 Sunrise record unchanged. New/revised record_ids: US-cross_category-ca-sb343-recyclability-claims, US-cross_category-ca-prop65-warnings.",
+ "source_url": "https://calrecycle.ca.gov/wcs/recyclinglabels/",
+ "confidence": "high",
+ "materiality_note": "Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions). Note: SB 343 restrictions apply to products manufactured after 2026-10-04 and enforcement has been preliminarily enjoined since 2026-07-14 — both pre-date this run and are recorded as baseline state, not as a detected change."
+}

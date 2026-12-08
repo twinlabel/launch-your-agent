@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"detected_at\": \"2026-10-14\",\n \"market\": \"ES\",\n \"product_category\": \"electronics\",\n \"record_id\": \"ES-electronics-rd-110-2015-weee-marking\",\n \"change_type\": \"new_evidence\",\n \"material\": false,\n \"before\": \"v002 records: ES-electronics-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)\",\n \"after\": \"v003: Replaced the placeholder (v002) with two verified records: ES-electronics-rd-110-2015-weee-marking (crossed bin, UNE-EN 50419 date mark, battery-removal instruction) and ES-electronics-rd-1468-1988-spanish-labelling (Spanish mandatory; electrical data; durable goods may use accompanying leaflets). New/revised record_ids: ES-electronics-rd-110-2015-weee-marking, ES-electronics-rd-1468-1988-spanish-labelling.\",\n \"source_url\": \"https://www.boe.es/buscar/act.php?id=BOE-A-2015-1762\",\n \"confidence\": \"high\",\n \"materiality_note\": \"Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions).\"\n}",
+  "content_sha256": "80ed899cbca036a85d4f09835983ab9125c49191d7d05a44a609d5e86cd31901",
+  "content_size_bytes": 1097,
+  "created_at": "2026-10-14T14:52:42.830412Z",
+  "created_by": {
+    "session_id": "sesn_01AGtPpkhqKqdVFXqUHHLFye",
+    "type": "session_actor"
+  },
+  "id": "memver_01YNuBeSJ3i8bPuTXJW89z3e",
+  "memory_id": "mem_0128BvZZv9pqqZLPpNufv6ti",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/changelog/2026-10-14-013-ES-electronics.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

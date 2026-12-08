@@ -1,0 +1,46 @@
+{
+ "version": 3,
+ "written_at": "2026-10-14",
+ "supersedes": "v002",
+ "change_summary": "Replaced the placeholder (v002) with verified record NL-clothing_textiles-warenwetbesluit-textielproducten (national enforcement decree; no NL language deviation, so Reg. 1007/2011 Art. 16(3) default — Dutch — applies).",
+ "records": [
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "Dutch fibre text on label.",
+   "fields_symbols_languages": "Dutch (Art. 16(3) default); 'Bevat niet uit textiel bestaande delen van dierlijke oorsprong'",
+   "exceptions": "Footwear material labelling is governed separately (Warenwetbesluit etikettering van schoeisel — not verified).",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "record_id": "NL-clothing_textiles-warenwetbesluit-textielproducten",
+   "market": "NL",
+   "product_category": "clothing_textiles",
+   "product_subcategory": "textile products made available in the Netherlands",
+   "requirement": "The Netherlands enforces Reg. (EU) 1007/2011 by prohibiting breaches of its Arts. 4, 5, 7-9, 11-14, 15, 16 (incl. 16(3) language) and 17; the decree sets no national language deviation, so fibre labels must be in the official language of the Member State (Dutch) under Art. 16(3). Composition must be visible on or with the product (usually a sewn-in label) and in online/catalogue offers before purchase. NVWA supervises.",
+   "regulation": "Warenwetbesluit textielproducten (BWBR0031521), art. 2 — enforcing Reg. (EU) 1007/2011",
+   "authority": "Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+   "physical_label_impact": "Dutch fibre-composition label attached to the product.",
+   "digital_label_impact": "Online offers must show the composition (Art. 16(1)); QR cannot replace the label.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://wetten.overheid.nl/BWBR0031521/",
+   "null_reasons": {
+    "effective_or_deadline_date": "Decree text in force since 2012-06-22 (wetten.overheid.nl 'Geldend van 22-06-2012'); no upcoming deadline.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "Staatsblad 2012, 180 — exact publication date not captured."
+   },
+   "confidence": "medium",
+   "verification": {
+    "method": "curl HTTP 200 + text grep (wetten.overheid.nl)",
+    "note": "Dutch-language conclusion derived from EU Art. 16(3) default + absence of a national deviation in the decree; NVWA textile page did not state the language explicitly. NL textile EPR (UPV textiel) labelling implications not researched."
+   }
+  }
+ ]
+}

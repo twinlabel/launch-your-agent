@@ -1,0 +1,46 @@
+{
+ "version": 3,
+ "written_at": "2026-10-14",
+ "supersedes": "v002",
+ "change_summary": "Replaced the placeholder (v002) with verified record IT-clothing_textiles-dlgs-190-2017-italian-fibre-names (sanctions for fibre names not in Italian, missing online/catalogue fibre information, footwear labels not in Italian).",
+ "records": [
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "Italian fibre-composition text on label for IT-bound SKUs.",
+   "fields_symbols_languages": "Italian Annex I fibre names; 'Contiene parti non tessili di origine animale'",
+   "exceptions": "Reg. 1007/2011 Art. 17 / Annex V-VI.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "record_id": "IT-clothing_textiles-dlgs-190-2017-italian-fibre-names",
+   "market": "IT",
+   "product_category": "clothing_textiles",
+   "product_subcategory": "textile products and footwear sold to consumers in Italy",
+   "requirement": "Italy sanctions textile labels whose fibre names are not the Annex I names, are abbreviated, not in descending order or not in Italian (manufacturer/importer EUR 1,500-20,000; distributor EUR 200-1,000), missing or wrong 'Contiene parti non tessili di origine animale', and failure to give fibre composition in catalogues, prospectuses or websites before purchase (Art. 16). Footwear labels (Dir. 94/11/EC) must give the component-material information in Italian.",
+   "regulation": "D.Lgs. 15 novembre 2017, n. 190, artt. 3-4 (sanctions for Reg. (EU) 1007/2011 and Dir. 94/11/EC)",
+   "authority": "Camere di commercio (CCIAA) and Agenzia delle dogane e dei monopoli (enforcement)",
+   "physical_label_impact": "Italian fibre names on the attached label; Italian footwear material label/pictograms text.",
+   "digital_label_impact": "Online listings must show the fibre composition (Art. 16) — a TwinLabel product page can serve this; the physical label remains mandatory.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2017-11-15;190~art4",
+   "null_reasons": {
+    "effective_or_deadline_date": "Text in force since 2018-01-04 per Normattiva; no upcoming deadline.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "Gazzetta Ufficiale publication date not captured in this run."
+   },
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + text grep (Normattiva arts. 1-5)",
+    "note": "Sanction amounts quoted from the decree text."
+   }
+  }
+ ]
+}

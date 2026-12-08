@@ -19,7 +19,7 @@ H=(-H "x-api-key: $ANTHROPIC_API_KEY" -H "anthropic-version: 2023-06-01" \
 
 When the founder creates the key, have them note **which workspace it belongs to** — every object created with it lands in that workspace, and the Console only shows the workspace currently selected (this is the answer to "I can't see it in the Console").
 
-Save every returned id into `IDS.env` immediately (`echo "AGENT_ID=..." >> IDS.env`); load it with `set -a; source IDS.env; set +a` so child processes (python parsers, scripts) see the variables, and make every launch step read `IDS.env` first and skip objects that already exist, so a failed step can be re-run without creating duplicates. Pattern for readable errors: `-o /tmp/resp.json -w '%{http_code}\n'`. **Parse responses with python, not jq** — session payloads embed the agent's `system` prompt with literal newlines/control characters that jq rejects:
+Save every returned id into `IDS.env` immediately (`echo "AGENT_ID=..." >> IDS.env`); load it with `set -a; source IDS.env; set +a` so child processes (python parsers, scripts) see the variables, and make every launch step read `IDS.env` first and skip objects that already exist, so a failed step can be re-run without creating duplicates. Pattern for readable errors: `-o /tmp/resp.json -w '%{http_code}\n'`. Shell scripts target macOS's stock bash 3.2 (no `local -n`, associative arrays, `mapfile`). All HTTP goes through curl — Python `urllib` fails TLS on python.org macOS builds (no CA bundle). **Parse responses with python, not jq** — session payloads embed the agent's `system` prompt with literal newlines/control characters that jq rejects:
 
 ```bash
 python3 -c "import json,sys; d=json.JSONDecoder(strict=False).decode(open('/tmp/resp.json').read()); print(d['id'])"
@@ -171,9 +171,11 @@ ant beta:files list --scope-id "$SESSION_ID" --beta managed-agents-2026-04-01 ; 
 ```bash
 curl -sS "$BASE/memory_stores" "${H[@]}" -d '{"name":"<name>-memory","description":"<what it holds — shown to the agent>"}'
 # seed: POST $BASE/memory_stores/$MEMSTORE_ID/memories  {"path":"/context.md","content":"..."}
+# list: GET $BASE/memory_stores/$MEMSTORE_ID/memories?limit=100&path_prefix=/  → metadata only (id, path, …); page with &page=<next_page> from the response
+# read: GET $BASE/memory_stores/$MEMSTORE_ID/memories/$MEM_ID  → includes content
 # attach: session/deployment "resources" array (see §3). Mounted under /mnt/memory/<store-name-slug>/ (exact path: mount_path on the resource).
 ```
-Beta header: the docs' memory-store examples now send `anthropic-beta: agent-memory-2026-07-22` on `/v1/memory_stores…` calls **in place of** `managed-agents-2026-04-01` (the SDKs and `ant` do this for you; sending both on one call is a 400). If a raw memory-store call here is rejected on its beta header, swap that one value for that call — replace, never append. Attaching a store is a session call and keeps `managed-agents-2026-04-01`.
+Beta header: the docs' memory-store examples now send `anthropic-beta: agent-memory-2026-07-22` on `/v1/memory_stores…` calls **in place of** `managed-agents-2026-04-01` (verified on create/list/get) (the SDKs and `ant` do this for you; sending both on one call is a 400). If a raw memory-store call here is rejected on its beta header, swap that one value for that call — replace, never append. Attaching a store is a session call and keeps `managed-agents-2026-04-01`.
 Limits: 100kB/memory, 10,000 memories/store, 8 stores/session. Access is `read_write` by default — the agent can update the store across runs (the usual choice for state that accumulates); use `read_only` only for reference material the agent shouldn't modify.
 
 ## 8. Vault + credential (optional; only when a credential is in hand)
@@ -203,6 +205,7 @@ curl -sS --fail-with-body "$BASE/deployments?beta=true" "${H[@]}" -d '{
 }'
 ant beta:deployments create <<YAML ... YAML
 ```
+`agent` takes a bare ID (latest version) or a pinned object `{"type":"agent","id":"'$AGENT_ID'","version":'$AGENT_VERSION'}` — pin it when evals were run against a specific version, and bump the pin only after re-running evals.
 **`initial_events` are replayed verbatim every run** — the kickoff text must use relative dates ("today", "the last N days as of this run"), never a literal date; re-read it for hard-coded dates before sending.
 Response includes `schedule.upcoming_runs_at` — read it back to the founder to confirm.
 Optional on the same body: `vault_ids`, memory/file/GitHub `resources`, `budget` (same shape as a session budget — see Cost & cleanup; applied to each run separately).

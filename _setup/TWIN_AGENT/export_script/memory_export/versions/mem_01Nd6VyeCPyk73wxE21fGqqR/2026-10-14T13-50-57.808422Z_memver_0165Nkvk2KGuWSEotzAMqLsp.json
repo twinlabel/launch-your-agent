@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"version\": 1,\n \"written_at\": \"2026-10-14\",\n \"supersedes\": null,\n \"change_summary\": \"Initial baseline (run 2026-10-14): 1 record(s) for US x electronics. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.\",\n \"records\": [\n  {\n   \"record_id\": \"US-electronics-fcc-e-labeling\",\n   \"market\": \"US\",\n   \"tier\": 1,\n   \"product_category\": \"electronics\",\n   \"product_subcategory\": \"radiofrequency devices with (or used with) an electronic display\",\n   \"requirement\": \"Radiofrequency devices with an integrated display (or operable only with a device that has one) may show the FCC identifier, warning statements and other required label information electronically instead of on a physical label, provided it is readily accessible (no special codes, <=3 steps from settings) and users get access instructions in the manual/packaging/website.\",\n   \"regulation\": \"47 CFR 2.935 (E-LABEL Act)\",\n   \"authority\": \"FCC (Federal Communications Commission)\",\n   \"authority_type\": \"other\",\n   \"physical_label_impact\": \"Physical FCC label may be omitted for eligible devices; access instructions must be provided (packaging/manual).\",\n   \"digital_label_impact\": \"Digital (on-device e-label) is ALLOWED as a substitute \u2014 an example where digital satisfies the rule, but it is on-device display, not a QR.\",\n   \"digital_presentation\": \"allowed\",\n   \"digital_insufficient\": false,\n   \"physical_change_required_note\": \"Devices without a screen still need physical labels; packaging/import labeling rules may still apply.\",\n   \"fields_symbols_languages\": \"FCC ID; warning statements\",\n   \"exceptions\": null,\n   \"status\": \"in_force\",\n   \"deadline_class\": \"unknown\",\n   \"effective_or_deadline_date\": null,\n   \"enforcement_date\": null,\n   \"date_not_confirmed\": true,\n   \"null_reasons\": {\n    \"effective_or_deadline_date\": \"Requirement verified as currently in force on the cited source; its original effective date was not verified in this run and no upcoming deadline applies.\",\n    \"enforcement_date\": \"No separate enforcement date published by the source; enforcement follows the application/effective date.\",\n    \"publication_date\": \"The source page does not display a publication or last-updated date that could be confirmed.\"\n   },\n   \"source_url\": \"https://www.ecfr.gov/current/title-47/section-2.935\",\n   \"source_type\": \"legislation\",\n   \"source_status\": \"verified\",\n   \"publication_date\": null,\n   \"last_verified_date\": \"2026-10-14\",\n   \"confidence\": \"high\",\n   \"verification\": {\n    \"method\": \"curl HTTP 200 (eCFR; title 47 up to date as of 2026-10-09)\",\n    \"note\": \"Effective date of E-LABEL Act enactment; rule text quoted\"\n   }\n  }\n ]\n}",
+  "content_sha256": "ff8c45e168d3761cd45ac31f9623bff8dfde84bb6be361d81e5528ae984cc605",
+  "content_size_bytes": 2675,
+  "created_at": "2026-10-14T13:50:57.808422Z",
+  "created_by": {
+    "session_id": "sesn_01HK8FjABfW2afEjpqXnxm6j",
+    "type": "session_actor"
+  },
+  "id": "memver_0165Nkvk2KGuWSEotzAMqLsp",
+  "memory_id": "mem_01Nd6VyeCPyk73wxE21fGqqR",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/baseline/US/electronics/v001.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

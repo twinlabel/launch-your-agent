@@ -1,0 +1,13 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "SE",
+ "product_category": "electronics",
+ "record_id": "SE-electronics-swedish-instructions-safety-information",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": "v002 records: SE-electronics-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)",
+ "after": "v003: Replaced the placeholder (v002) with two verified records: SE-electronics-swedish-instructions-safety-information (Elsäkerhetsverket product requirements page, updated 2026-10-12) and SE-electronics-weee-marking-sfs-2022-1276 (Förordning 2022:1276 38 §, reworded by SFS 2026:1445 in force 2026-08-01). New/revised record_ids: SE-electronics-swedish-instructions-safety-information, SE-electronics-weee-marking-sfs-2022-1276.",
+ "source_url": "https://elsakerhetsverket.se/privatpersoner/dina-elprodukter/krav-och-markning-pa-elprodukter",
+ "confidence": "medium",
+ "materiality_note": "Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions). Förordning 2022:1276 38 § was reworded by SFS 2026:1445 (in force 2026-08-01); prior wording not compared, no new label element identified."
+}

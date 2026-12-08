@@ -81,6 +81,7 @@ Open and unrestrictive — they can bring anything an agent can do: their own ta
 **Maps to:** agent `name`, the core of `system`, and the archetype (ops chore / research-analyst / product probe / customer-facing worker).
 
 Rules:
+- **They brought a spec?** A pasted system prompt / agent spec *is* the Q1 answer and usually most of Q2–Q8. Use it as `system` near-verbatim, extract the primitives from it, and ask only about gaps (typically: test input for eval case 1, cadence, delivery). Don't push option menus while they're still refining — fold each refinement in and confirm in the brief.
 - **Let them explain first.** One open follow-up ("what would it actually do? what does a great first version look like to you?") before any reshaping, boundaries, or AskUserQuestion menus — respond to their picture, don't pre-empt it.
 - If the ask needs things agents truly can't do (live phone calls, sub-second real-time reaction) → say so honestly and reshape to the nearest can-do. Keep hard limits separate from defaults: building a UI on top of the agent is fine (that's the generated-interface extension); gated write-actions (send/post/place orders behind `always_ask`, or paper/sandbox variants) are possible, even in v0 if they want them — don't undersell.
 - If they describe a *pipeline* of many jobs → capture the whole pipeline, build **stage one** today; the rest goes into Next directions (and may justify multiagent later, see Q8).
@@ -178,7 +179,7 @@ Rules:
 ### Q6. Boundaries — "What must it never do?"
 
 Two things are handled quietly, as defaults — not a discussion:
-- **Iteration bound** via the Outcome's `max_iterations` (default 3) — the built-in stop condition. Mention once that a run costs cents; no spend-limit step.
+- **Iteration bound** via the Outcome's `max_iterations` (default 3) — the built-in stop condition. Mention once what a run roughly costs — cents for light jobs, dollars to tens of dollars for research-heavy ones (many sources × long sessions); no spend-limit step, but offer the optional session `budget` cap when the job is heavy.
 - Behavioral never-dos ("never contact anyone", "never present guesses as facts") → lines in `system`. Cheap, do them now.
 
 Everything else a founder raises here is **hardening, not v0** — capture it in **Next directions** (see below) with the exact mechanism so they can apply it after the session:
@@ -217,7 +218,7 @@ Interface mapping:
 | Founder + small team, want visibility | Console (session list + session viewer) + the **agent-overview page** we generate. A **generated interface** (Claude Code builds it in a follow-up session — graphical output, results viewer over the Files/Sessions API, or a way to interact with the agent) is the standard tailored-extension offer here when it suits the need — v1, not v0. |
 | Their customers, inside their product | Their app calls the CMA API: session-per-user(or per-job), **vault per end user** (`metadata.external_user_id`), webhooks for completion, their own UI streams events / shows outputs / surfaces `always_ask` confirmations |
 
-Also captured here: model & budget posture — default newest Opus-class (quality first; runs still cost cents); drop to Sonnet-class only if they explicitly want cheaper/faster runs; `speed: fast` only if they ask about latency.
+Also captured here: model & budget posture — default newest Opus-class (quality first; light runs cost cents, research-heavy runs more); drop to Sonnet-class only if they explicitly want cheaper/faster runs; `speed: fast` only if they ask about latency.
 
 ---
 

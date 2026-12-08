@@ -1,0 +1,13 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "IT",
+ "product_category": "cross_category",
+ "record_id": "IT-cross_category-etichettatura-ambientale-imballaggi",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": "IT-cross_category-etichettatura-ambientale-imballaggi: source_status source_unavailable, confidence medium, effective date null (not verified).",
+ "after": "v003: Source re-verification (gap 2): MASE environmental-labelling guidelines (DM 360/2022) now fetched from mase.gov.it (previously source_unavailable) and D.Lgs. 152/2006 art. 219(5)-(5.2) read on Normattiva. Record IT-cross_category-etichettatura-ambientale-imballaggi: source_status verified, confidence medium→high, effective date 2023-01-01 confirmed (art. 219(5.2)), digital-channel conditions detailed. No change in the obligation itself. New/revised record_ids: IT-cross_category-etichettatura-ambientale-imballaggi.",
+ "source_url": "https://www.mase.gov.it/portale/documents/d/guest/linee_guida_etichettatura_ambientale_27-09-2022-pdf",
+ "confidence": "high",
+ "materiality_note": "Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions)."
+}

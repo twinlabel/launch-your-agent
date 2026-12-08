@@ -1,0 +1,17 @@
+{
+  "content": "{\n  \"version\": 2,\n  \"written_at\": \"2026-10-14\",\n  \"supersedes\": \"v001\",\n  \"change_summary\": \"Replaced the 'no national deviation verified' placeholder with verified record FR-food_nonalcoholic_beverages-french-language (loi Toubon art. 2 via DGCCRF fiche).\",\n  \"records\": [\n    {\n      \"record_id\": \"FR-food_nonalcoholic_beverages-french-language\",\n      \"market\": \"FR\",\n      \"tier\": 1,\n      \"product_category\": \"food_nonalcoholic_beverages\",\n      \"product_subcategory\": \"prepacked food and beverages sold in France\",\n      \"requirement\": \"Food labelling particulars for food sold in France must be in French (loi Toubon; FIC Art. 15 lets France require its language); menus and wine lists must also be in French. Other languages may be added.\",\n      \"regulation\": \"Loi n\u00b0 94-665 (loi Toubon) art. 2; Regulation (EU) 1169/2011 Art. 15\",\n      \"authority\": \"DGCCRF\",\n      \"authority_type\": \"national\",\n      \"physical_label_impact\": \"National-language version of all mandatory particulars must be printed on the pack or a firmly attached label/sticker; multilingual packs allowed.\",\n      \"digital_label_impact\": \"A national-language QR/landing page does NOT replace on-pack national-language particulars; TwinLabel can serve the same language as a supplementary variant.\",\n      \"digital_presentation\": \"not_addressed\",\n      \"digital_insufficient\": true,\n      \"physical_change_required_note\": \"Market-specific language text (or sticker) on pack.\",\n      \"fields_symbols_languages\": \"French\",\n      \"exceptions\": null,\n      \"status\": \"in_force\",\n      \"deadline_class\": \"unknown\",\n      \"effective_or_deadline_date\": null,\n      \"enforcement_date\": null,\n      \"date_not_confirmed\": true,\n      \"null_reasons\": {\n        \"effective_or_deadline_date\": \"Requirement verified as currently in force on the cited official source; original effective date not restated in this run; no upcoming deadline.\",\n        \"enforcement_date\": \"No separate enforcement date published by the source; enforcement follows the application/effective date.\",\n        \"publication_date\": \"The source page does not display a publication or last-updated date that could be confirmed.\"\n      },\n      \"source_url\": \"https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/lemploi-de-la-langue-francaise\",\n      \"source_type\": \"regulator_guidance\",\n      \"source_status\": \"verified\",\n      \"publication_date\": null,\n      \"last_verified_date\": \"2026-10-14\",\n      \"confidence\": \"high\",\n      \"verification\": {\n        \"method\": \"web_fetch\",\n        \"note\": \"DGCCRF fiche lists '\u00e9tiquetage' and 'cartes des vins et les menus'\"\n      }\n    }\n  ]\n}",
+  "content_sha256": "8a7b59c6b90554da07bc36c3853548717ad8a883fecf8357b721a92b49c3cf5d",
+  "content_size_bytes": 2627,
+  "created_at": "2026-10-14T14:15:19.574980Z",
+  "created_by": {
+    "session_id": "sesn_01HK8FjABfW2afEjpqXnxm6j",
+    "type": "session_actor"
+  },
+  "id": "memver_01N1HVfuNbfWwAxTGQZi5b4D",
+  "memory_id": "mem_01HgcTWvTkpkzJv6mttTchEo",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/baseline/FR/food_nonalcoholic_beverages/v002.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

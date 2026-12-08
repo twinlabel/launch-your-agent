@@ -1,0 +1,17 @@
+{
+  "content": "{\n \"version\": 1,\n \"written_at\": \"2026-10-14\",\n \"supersedes\": null,\n \"change_summary\": \"Initial baseline (run 2026-10-14): 1 record(s) for US x cross_category. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.\",\n \"records\": [\n  {\n   \"record_id\": \"US-cross_category-gs1-sunrise-2027\",\n   \"market\": \"US\",\n   \"tier\": 1,\n   \"product_category\": \"cross_category\",\n   \"product_subcategory\": \"retail point-of-sale barcodes\",\n   \"requirement\": \"GS1 US 'Sunrise 2027' is an industry (not legal) transition: retailers' POS systems should be able to read 2D barcodes (e.g. QR with GS1 Digital Link, GS1 DataMatrix) by 2027 so brands can move from 1D UPC to 2D codes that also carry consumer information.\",\n   \"regulation\": \"GS1 General Specifications / GS1 Digital Link standard; GS1 US Sunrise 2027 initiative\",\n   \"authority\": \"GS1 US / GS1 (standards body)\",\n   \"authority_type\": \"standards_body\",\n   \"physical_label_impact\": \"Plan packaging migration to a GS1-compliant 2D code (often alongside UPC during transition); retailer readiness varies.\",\n   \"digital_label_impact\": \"A single GS1 Digital Link QR can serve POS scanning and consumer content \u2014 central to TwinLabel; not a regulatory requirement.\",\n   \"digital_presentation\": \"optional\",\n   \"digital_insufficient\": false,\n   \"physical_change_required_note\": \"Keep the linear barcode until trading partners confirm 2D scanning.\",\n   \"fields_symbols_languages\": \"GTIN in GS1 Digital Link URI; QR / DataMatrix\",\n   \"exceptions\": null,\n   \"status\": \"upcoming\",\n   \"deadline_class\": \"expected\",\n   \"effective_or_deadline_date\": null,\n   \"enforcement_date\": null,\n   \"date_not_confirmed\": true,\n   \"null_reasons\": {\n    \"effective_or_deadline_date\": \"Industry target year '2027' with no specific day stated on the GS1 US page; not a legal deadline.\",\n    \"enforcement_date\": \"Not a legal requirement.\",\n    \"publication_date\": \"The source page does not display a publication or last-updated date that could be confirmed.\"\n   },\n   \"source_url\": \"https://www.gs1us.org/industries-and-insights/by-topic/sunrise-2027\",\n   \"source_type\": \"standards_body\",\n   \"source_status\": \"verified\",\n   \"publication_date\": null,\n   \"last_verified_date\": \"2026-10-14\",\n   \"confidence\": \"medium\",\n   \"earliest_possible_date\": \"2027-12-31\",\n   \"verification\": {\n    \"method\": \"curl HTTP 200 + text grep\",\n    \"note\": \"Page describes POS readiness for 2D barcodes; GS1 Digital Link standard page https://www.gs1.org/standards/gs1-digital-link (HTTP 200)\"\n   }\n  }\n ]\n}",
+  "content_sha256": "c9e7bfd9931141fe5eb327ec9c9b05ba243c4fbd22f344963041ad3d41247259",
+  "content_size_bytes": 2543,
+  "created_at": "2026-10-14T13:50:57.660670Z",
+  "created_by": {
+    "session_id": "sesn_01HK8FjABfW2afEjpqXnxm6j",
+    "type": "session_actor"
+  },
+  "id": "memver_01EqtEVskqqGg7Mvq3ZPAdAm",
+  "memory_id": "mem_017vomrJhVgrcrvLFswsAATu",
+  "memory_store_id": "memstore_013UyLS23JzkJf7nnxCY6Ptb",
+  "operation": "created",
+  "path": "/baseline/US/cross_category/v001.json",
+  "redacted_by": null,
+  "type": "memory_version"
+}

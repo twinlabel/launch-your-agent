@@ -1,0 +1,38 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "NL",
+ "product_category": "food_nonalcoholic_beverages",
+ "record_id": "NL-food_nonalcoholic_beverages-dutch-language-wil",
+ "change_type": "clarification",
+ "material": false,
+ "before": {
+  "baseline_version": "v001",
+  "requirement": "Mandatory food information and label particulars under FIC Art. 15(2) must be given in at least the Dutch language.",
+  "physical_label_impact": "Dutch mandatory particulars on pack.",
+  "digital_label_impact": "Dutch QR content does not replace on-pack Dutch particulars.",
+  "digital_presentation": "not_addressed",
+  "digital_insufficient": true,
+  "status": "in_force",
+  "effective_or_deadline_date": null,
+  "deadline_class": "unknown",
+  "exceptions": null,
+  "confidence": "high"
+ },
+ "after": {
+  "baseline_version": "v002",
+  "requirement": "Mandatory food information and label particulars under FIC Art. 15(2) must be given in at least the Dutch language.",
+  "physical_label_impact": "Dutch mandatory particulars on pack.",
+  "digital_label_impact": "Dutch QR content does not replace on-pack Dutch particulars.",
+  "digital_presentation": "not_addressed",
+  "digital_insufficient": true,
+  "status": "in_force",
+  "effective_or_deadline_date": null,
+  "deadline_class": "unknown",
+  "exceptions": null,
+  "confidence": "high"
+ },
+ "source_url": "https://publications.europa.eu/resource/celex/32011R1169R%2826%29",
+ "confidence": "high",
+ "summary": "Dutch FIC corrigendum: Art. 25(2) 'uiterste consumptiedatum' -> 'consumptietermijn' (after-opening period). Terminology only.",
+ "alert_id": null
+}

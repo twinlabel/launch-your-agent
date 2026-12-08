@@ -1,0 +1,81 @@
+{
+ "version": 3,
+ "written_at": "2026-10-14",
+ "supersedes": "v002",
+ "change_summary": "Replaced the placeholder (v002) with two verified records: SE-electronics-swedish-instructions-safety-information (Elsäkerhetsverket product requirements page, updated 2026-10-12) and SE-electronics-weee-marking-sfs-2022-1276 (Förordning 2022:1276 38 §, reworded by SFS 2026:1445 in force 2026-08-01).",
+ "records": [
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "Swedish safety information/instructions in the box; markings on product (or packaging for very small products).",
+   "fields_symbols_languages": "Swedish; CE marking; type designation; rated voltage/current; manufacturer/importer name and postal address",
+   "exceptions": "The regulator page notes a different language rule for products that communicate wirelessly (English mentioned) — not verified against the Radio Equipment regulations; requires verification.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": "2026-10-12",
+   "last_verified_date": "2026-10-14",
+   "record_id": "SE-electronics-swedish-instructions-safety-information",
+   "market": "SE",
+   "product_category": "electronics",
+   "product_subcategory": "electrical products sold in Sweden (low-voltage / EMC regimes)",
+   "requirement": "According to Elsäkerhetsverket, an electrical product sold in Sweden must always be CE-marked, carry a type/model designation, rating (current/voltage), the manufacturer's name and postal address (and the importer's if the manufacturer is outside the EU/EEA), have a Swedish plug, and come with instructions for use and safety information in Swedish. Very small products may carry markings on the packaging instead.",
+   "regulation": "Elsäkerhetsverkets föreskrifter ELSÄK-FS 2016:1 (electrical equipment, Dir. 2014/35/EU) and ELSÄK-FS 2016:3 (EMC) as summarised by the regulator",
+   "authority": "Elsäkerhetsverket (National Electrical Safety Board)",
+   "physical_label_impact": "On-product marking (CE, type, rating, manufacturer/importer name + postal address); Swedish instructions and safety information supplied with the product.",
+   "digital_label_impact": "Regulator page does not state that Swedish instructions or safety information may be supplied only digitally; treat printed Swedish safety information as required. TwinLabel can host the Swedish manual version as a supplement.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://elsakerhetsverket.se/privatpersoner/dina-elprodukter/krav-och-markning-pa-elprodukter",
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "confidence": "medium",
+   "verification": {
+    "method": "curl HTTP 200 + text grep; page shows 'Uppdaterad: 2026-10-12'",
+    "note": "ELSÄK-FS 2016:1 text itself not fetched (old URLs 404 after site restructure; web_fetch refused). Elsäkerhetslag (2016:732) 47 § shows 'upphör att gälla 2027-01-01' — possible legislative change not investigated."
+   }
+  },
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "Physical WEEE symbol + date indication on product (or packaging/instructions/warranty fallback).",
+   "fields_symbols_languages": "Crossed-out wheeled bin (Annex 1); placed-on-market indication",
+   "exceptions": "Size/function fallback as above; scope per 21 § and Annex 2 categories.",
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2026-08-01",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": "2026-06-30",
+   "last_verified_date": "2026-10-14",
+   "record_id": "SE-electronics-weee-marking-sfs-2022-1276",
+   "market": "SE",
+   "product_category": "electronics",
+   "product_subcategory": "electrical and electronic equipment placed on the EU market by producers supplying Sweden",
+   "requirement": "Before placing EEE on the Union market a producer must mark it with the crossed-out wheeled-bin symbol (Annex 1) and so that it is evident it was placed on the market on/after 2005-08-14 (Annex 2 categories, excluding PV panels), 2012-08-13 (PV panels) or 2018-08-15 (other open-scope categories). Where needed because of size or function, the symbol goes on the packaging, the instructions and the warranty instead. Consumer-EEE producers must join an approved producer-responsibility organisation and notify Naturvårdsverket.",
+   "regulation": "Förordning (2022:1276) om producentansvar för elutrustning, 38 § (wording per SFS 2026:1445, in force 2026-08-01)",
+   "authority": "Naturvårdsverket (Swedish EPA); Regeringskansliet (SFS)",
+   "physical_label_impact": "Crossed-out wheeled bin plus placed-on-market indication (date mark/bar) permanently on the device; fallback to packaging + instructions + warranty for small items.",
+   "digital_label_impact": "The statute names packaging, instructions and warranty as the fallback; it does not address digital-only marking. Do not rely on QR/e-manual alone.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-20221276-om-producentansvar-for_sfs-2022-1276/",
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + text grep (Riksdagen consolidated text 'Ändrad t.o.m. SFS 2026:1446'); amending act SFS 2026:1445 PDF read via web_fetch (svenskforfattningssamling.se, published 2026-06-30, in force 2026-08-01)",
+    "note": "effective_or_deadline_date = entry into force of the current 38 § wording (SFS 2026:1445); the marking duty itself predates it. Prior 38 § wording not compared in this run — the amendment appears to restructure category references (new Annex 2), no new label element identified."
+   }
+  }
+ ]
+}

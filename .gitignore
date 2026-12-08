@@ -18,3 +18,10 @@ CLAUDE.local.md
 
 # Claude worktrees (other sessions)
 .claude/worktrees/
+
+__pycache__/
+*.pyc
+
+# Generated run-status store (internal operational output; not public regulatory data)
+store/
+*.pyc

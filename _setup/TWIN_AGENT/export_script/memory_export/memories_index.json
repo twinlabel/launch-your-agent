@@ -1,0 +1,1106 @@
+[
+  {
+    "id": "mem_01PjZ7LcN4yua61GHUqGNjuH",
+    "path": "/monitoring-plan/v006.json",
+    "updated_at": "2026-10-14T15:21:15.696579Z",
+    "content_sha256": "be728a7d2ad40689d304797a1c492afe26fc1e780b3e880d49d15f9711ce2ea1"
+  },
+  {
+    "id": "mem_01UBPYkkkSh172QCBgPGmZ98",
+    "path": "/changelog/2026-10-14-032-US-food_nonalcoholic_beverages.json",
+    "updated_at": "2026-10-14T15:19:40.853949Z",
+    "content_sha256": "c4c620027a02f2246c300729a3b60243f4b9ea4c1b6f4f9513faceeaf0a21baa"
+  },
+  {
+    "id": "mem_01QyB7xK3Vc3z5PoxhqsmQQF",
+    "path": "/changelog/2026-10-14-031-NL-food_nonalcoholic_beverages.json",
+    "updated_at": "2026-10-14T15:19:40.701874Z",
+    "content_sha256": "686a03d57b92577db1765fa550409fbd99ee765e970bf4f6aa32b7fc45ba0324"
+  },
+  {
+    "id": "mem_01YNuBeZkKTjxRxNgs4eWDvC",
+    "path": "/changelog/2026-10-14-030-DE-cross_category.json",
+    "updated_at": "2026-10-14T15:19:40.519244Z",
+    "content_sha256": "0bf93b0ed2d4b1adc6eedbb96ce8bb3d588c23c8ca63350fa8e4f6fa0cdd1ed0"
+  },
+  {
+    "id": "mem_01TouLyF1gAotj78DYRcpPr9",
+    "path": "/changelog/2026-10-14-029-ES-cross_category.json",
+    "updated_at": "2026-10-14T15:19:40.380142Z",
+    "content_sha256": "1caca9d13b580293f7e345192adbb385ff1cd07c99c364b5b96ff38caf2c4cc7"
+  },
+  {
+    "id": "mem_018v6yx6WpPvbq9cr6LLNnZo",
+    "path": "/changelog/2026-10-14-028-IT-cross_category.json",
+    "updated_at": "2026-10-14T15:19:40.240779Z",
+    "content_sha256": "b7a5b174f0b29ec28eed10aa2fddba19b2c2c97d16a792f9b8571f35d7b3d26e"
+  },
+  {
+    "id": "mem_01NNmhTitpssFkMzozg4tiEn",
+    "path": "/changelog/2026-10-14-027-FR-cross_category.json",
+    "updated_at": "2026-10-14T15:19:40.088911Z",
+    "content_sha256": "5c4229eb20b711e9c33cc56b99bf0d5b912d28b24f8d0519e6e54ed91fa1d8b1"
+  },
+  {
+    "id": "mem_014bRwo7btqvN4Ldoz349Mn4",
+    "path": "/changelog/2026-10-14-026-EU-electronics.json",
+    "updated_at": "2026-10-14T15:19:39.942529Z",
+    "content_sha256": "36b69f166a06a587793ccb0e3d5edc770d1efa5ff7f61e4c8b31c249a62cecc3"
+  },
+  {
+    "id": "mem_01A9izZodWYsVjetfaEmA9iT",
+    "path": "/changelog/2026-10-14-025-EU-cross_category.json",
+    "updated_at": "2026-10-14T15:19:39.801852Z",
+    "content_sha256": "86ccec79eda72448f082bf0fa97aca4cefde69aa869b21b1a755f91a647bfe15"
+  },
+  {
+    "id": "mem_018v6yx6WfDoSbYK1uL5ijDr",
+    "path": "/changelog/2026-10-14-024-EU-cross_category.json",
+    "updated_at": "2026-10-14T15:19:39.659304Z",
+    "content_sha256": "7e985df83ff9115259c86cd6e460034ae2d8ef047f93d77eb24e1bbd9b623c1d"
+  },
+  {
+    "id": "mem_0128BvZhN9xJB4GqU5EzDua3",
+    "path": "/changelog/2026-10-14-023-EU-cross_category.json",
+    "updated_at": "2026-10-14T15:19:39.515083Z",
+    "content_sha256": "e124db61ab453e69cf91e26808a84cdbf00860dc69ce6f82f7847cf4d2774899"
+  },
+  {
+    "id": "mem_01PriWbmqD2zqwUyDrZtZXM9",
+    "path": "/changelog/2026-10-14-022-EU-cross_category.json",
+    "updated_at": "2026-10-14T15:19:39.362955Z",
+    "content_sha256": "bc26af3e7dc96284f02bbca465503576f7bffd838e5fecd4b22b944919f68fd8"
+  },
+  {
+    "id": "mem_01VYAxddmhbzEiKMdJbcmyLa",
+    "path": "/changelog/2026-10-14-021-EU-cross_category.json",
+    "updated_at": "2026-10-14T15:19:39.209871Z",
+    "content_sha256": "54852bffc47d129d1adf777b6b48ba951c776f71ee4d91889a5478cade069807"
+  },
+  {
+    "id": "mem_01HK8FjiWRkm3ZUpWcE3Jqmn",
+    "path": "/changelog/2026-10-14-020-EU-cross_category.json",
+    "updated_at": "2026-10-14T15:19:39.069500Z",
+    "content_sha256": "a906d586409898fc6a7a8c68629b4064a04f159041304103c81232bf738c6041"
+  },
+  {
+    "id": "mem_01URiMH6Zgf1hCPnz7cocNdD",
+    "path": "/baseline/US/food_nonalcoholic_beverages/v002.json",
+    "updated_at": "2026-10-14T15:19:38.886786Z",
+    "content_sha256": "cfcde8dcf9f55bcd3e8b0ef61412aa8613d5f5ab95734b91cb1ba95b0769e1d4"
+  },
+  {
+    "id": "mem_01J46fJjydCuRhLbS6U8UyVz",
+    "path": "/baseline/NL/food_nonalcoholic_beverages/v002.json",
+    "updated_at": "2026-10-14T15:19:38.735565Z",
+    "content_sha256": "ee119874d642e9b4c93a44b22a8fdd07c338dbcbbed8943712c48c31d8e43f6f"
+  },
+  {
+    "id": "mem_01T4vwQDXuz5un5oLBUbsuBr",
+    "path": "/baseline/DE/cross_category/v002.json",
+    "updated_at": "2026-10-14T15:19:38.598247Z",
+    "content_sha256": "c6ed952a5c2f8753c011d53959b64bd3f278e1d02d474fef258b207785b88390"
+  },
+  {
+    "id": "mem_01VAgkr82rNWBrPXDadFJyE1",
+    "path": "/baseline/ES/cross_category/v002.json",
+    "updated_at": "2026-10-14T15:19:38.441512Z",
+    "content_sha256": "f456893264b53ff74c596c429950e59632de602060d7a3c43b0841e7032c134e"
+  },
+  {
+    "id": "mem_01RTpizzgP6SiWKKChRHJ81L",
+    "path": "/baseline/IT/cross_category/v004.json",
+    "updated_at": "2026-10-14T15:19:38.302630Z",
+    "content_sha256": "8a88ae5476aa7b34b8d108d36b31c8fc346ec713a55355e293040b40eef97b0a"
+  },
+  {
+    "id": "mem_01WXUAj14U7eTGKGWDuwmDkQ",
+    "path": "/baseline/FR/cross_category/v004.json",
+    "updated_at": "2026-10-14T15:19:38.154429Z",
+    "content_sha256": "a7516f3c9ad529d5047c0ae9d91a110ead9ac3561065f188ecc62d3bc5d2e7ed"
+  },
+  {
+    "id": "mem_01AthQ8q6KSDAPJXoNExkX4X",
+    "path": "/baseline/EU/electronics/v003.json",
+    "updated_at": "2026-10-14T15:19:37.996750Z",
+    "content_sha256": "adde49a58d7db60cd6e7cd8705f7025311d267670a301f25b66a1880266e366c"
+  },
+  {
+    "id": "mem_018nwagvbHqmcCioCojMf1u3",
+    "path": "/baseline/EU/cross_category/v005.json",
+    "updated_at": "2026-10-14T15:19:37.817771Z",
+    "content_sha256": "500a2c209fdbcda57785659bb04ebc1158f0393b49c072f1c1a4836b8df4adc0"
+  },
+  {
+    "id": "mem_0118tiUK9TywPWqtvWgdJ1Fk",
+    "path": "/runs/2026-10-14-watch.md",
+    "updated_at": "2026-10-14T15:26:16.213385Z",
+    "content_sha256": "0dd71ba9f1aecb71aa4a05939c41603ca275e6071de626f02ec3be67f1cd6068"
+  },
+  {
+    "id": "mem_01QirKRt8eeqQdGzesc1ccAi",
+    "path": "/runs/2026-10-14-topup-revision.md",
+    "updated_at": "2026-10-14T15:01:16.405135Z",
+    "content_sha256": "53559f88af3e224c57f94f5f45a50c3637da9e128a11cd9d160c69f4bcc79bf2"
+  },
+  {
+    "id": "mem_013MowBKFuMCcaw71kZ5dzfK",
+    "path": "/monitoring-plan/v005.json",
+    "updated_at": "2026-10-14T15:00:45.349237Z",
+    "content_sha256": "d90c92598e6ca150653033fa321c14e7e247e18861a2db468ce5243862b41676"
+  },
+  {
+    "id": "mem_01PysurrWzhyZNEKVvemb2zG",
+    "path": "/changelog/2026-10-14-019-DE-healthcare_adjacent.json",
+    "updated_at": "2026-10-14T15:00:45.097284Z",
+    "content_sha256": "e7f64200b332ab2307b63773f55421660b8e861a63e0f9d1640dfadd93c42eb7"
+  },
+  {
+    "id": "mem_017SAAoxLsGwZT97Mma2z2uJ",
+    "path": "/baseline/DE/healthcare_adjacent/v004.json",
+    "updated_at": "2026-10-14T15:00:44.933886Z",
+    "content_sha256": "dc5666ec58ef924c0484f4351bd0f1f9faeaecfec06f245b75e46b6b81b26146"
+  },
+  {
+    "id": "mem_01KQt5BWHuN3JvLLyZG277K3",
+    "path": "/runs/2026-10-14-topup.md",
+    "updated_at": "2026-10-14T14:55:21.422897Z",
+    "content_sha256": "c24a3442d3d012d0f38da88496f1ec72bf3234ee77cf099742712deace807075"
+  },
+  {
+    "id": "mem_01WXUAisnzVxjS8khFZ2zueG",
+    "path": "/monitoring-plan/v004.json",
+    "updated_at": "2026-10-14T14:53:20.865442Z",
+    "content_sha256": "ee0296e4381d192c8032b9b8ecf55ca7bf2b7674a775da6dfe7dd3b7a247faa2"
+  },
+  {
+    "id": "mem_016pMAW4Zqu1f8ZoHcmsfxue",
+    "path": "/changelog/2026-10-14-018-US-cosmetics_personal_care.json",
+    "updated_at": "2026-10-14T14:52:43.584462Z",
+    "content_sha256": "6331b82b332c03d9067015c8c1267a1439596e5aa428f34073ed6821ea5a8800"
+  },
+  {
+    "id": "mem_015TZkdBY7DEX1yiUiQcniii",
+    "path": "/changelog/2026-10-14-017-US-cross_category.json",
+    "updated_at": "2026-10-14T14:52:43.435725Z",
+    "content_sha256": "0c36ed19b04901903f4f1c6c76786399f54f170cddd743ec4573cf1c63718204"
+  },
+  {
+    "id": "mem_015LQMN1dBsPewVhxV8MZkvN",
+    "path": "/changelog/2026-10-14-016-NL-electronics.json",
+    "updated_at": "2026-10-14T14:52:43.291201Z",
+    "content_sha256": "1ea53394d4029ad0d5c241d4a8954665743abd79cd77f6b5bce9ac565e80900d"
+  },
+  {
+    "id": "mem_013EeXv78AGwEZCZnsv2ZvbW",
+    "path": "/changelog/2026-10-14-015-NL-cosmetics_personal_care.json",
+    "updated_at": "2026-10-14T14:52:43.109170Z",
+    "content_sha256": "75561e57ad2b840c1f4bdda4bdfde504392d42198e5689a5057b9e0961b4e95d"
+  },
+  {
+    "id": "mem_015TZkdBXz25fcoXe8QKhxBK",
+    "path": "/changelog/2026-10-14-014-NL-clothing_textiles.json",
+    "updated_at": "2026-10-14T14:52:42.959404Z",
+    "content_sha256": "7894ecd696724762f561afe794dac535a869ccf8081665ffef838c2997da441b"
+  },
+  {
+    "id": "mem_0128BvZZv9pqqZLPpNufv6ti",
+    "path": "/changelog/2026-10-14-013-ES-electronics.json",
+    "updated_at": "2026-10-14T14:52:42.822144Z",
+    "content_sha256": "80ed899cbca036a85d4f09835983ab9125c49191d7d05a44a609d5e86cd31901"
+  },
+  {
+    "id": "mem_01HK8Fjb4W6CVYNYRkmayRGn",
+    "path": "/changelog/2026-10-14-012-IT-cross_category.json",
+    "updated_at": "2026-10-14T14:52:42.672121Z",
+    "content_sha256": "3bc90e1117f2dac37a09694bd0387aea9c11ac1721354a3a1ebbda4e01406d6f"
+  },
+  {
+    "id": "mem_01Drb2QoXnnZwuittgfneEA4",
+    "path": "/changelog/2026-10-14-011-IT-healthcare_adjacent.json",
+    "updated_at": "2026-10-14T14:52:42.538413Z",
+    "content_sha256": "4cbfa0a4942ea6d0be3a583c32f7614417be1e13cc5e9257c564e055f7600739"
+  },
+  {
+    "id": "mem_01HBxrUR9Y2CmpNc1VT5JJdx",
+    "path": "/changelog/2026-10-14-010-IT-electronics.json",
+    "updated_at": "2026-10-14T14:52:42.379556Z",
+    "content_sha256": "3b809e10a5cc66e468694540825229d8a3dae53dd5f682b67eab473b310d8cbd"
+  },
+  {
+    "id": "mem_01JYkGMJBBkQo3QKayGPGFbH",
+    "path": "/changelog/2026-10-14-009-IT-cosmetics_personal_care.json",
+    "updated_at": "2026-10-14T14:52:42.210907Z",
+    "content_sha256": "00834d439c9a33139609019584e535ea9517d7f15890b2df7d1624bfdb74896e"
+  },
+  {
+    "id": "mem_01KnNGy1Hxcac8BzSDLabo4a",
+    "path": "/changelog/2026-10-14-008-IT-clothing_textiles.json",
+    "updated_at": "2026-10-14T14:52:42.056615Z",
+    "content_sha256": "b1b3ecea1aacf684280585395c81dfd45f0cb017da2ce8ef2b10026580243d13"
+  },
+  {
+    "id": "mem_01BGBbvDP7ZcEPBhab7riS7y",
+    "path": "/changelog/2026-10-14-007-IT-alcoholic_beverages_spirits.json",
+    "updated_at": "2026-10-14T14:52:41.908874Z",
+    "content_sha256": "d500b69f1cba697e19602728eb07812659ccd114b0278f8a0054a70e0bb4aa6d"
+  },
+  {
+    "id": "mem_01GCfeP3rKUPa7rQruTWuNjE",
+    "path": "/changelog/2026-10-14-006-DE-healthcare_adjacent.json",
+    "updated_at": "2026-10-14T14:52:41.738784Z",
+    "content_sha256": "e825e3814958f58065e86b55d16a9c63c64fddc94a3c8f90d400cdd7c3925422"
+  },
+  {
+    "id": "mem_012sAL8bP79Ay13ATD616EoJ",
+    "path": "/changelog/2026-10-14-005-DE-cosmetics_personal_care.json",
+    "updated_at": "2026-10-14T14:52:41.572746Z",
+    "content_sha256": "ceb6e370fdc45293640a03a7f55861e51af4b9df7a98cbf404d68ca1da79bfaf"
+  },
+  {
+    "id": "mem_01GSzSuPg1ECY6sfMfoyLaCJ",
+    "path": "/changelog/2026-10-14-004-DE-clothing_textiles.json",
+    "updated_at": "2026-10-14T14:52:41.441645Z",
+    "content_sha256": "cdd712b23a0c98439627cf250be07e3f87d05471fb7e23af89b80ad0ffa598cf"
+  },
+  {
+    "id": "mem_01J46fJcXRBAG4qbG6YZzeoR",
+    "path": "/changelog/2026-10-14-003-SE-electronics.json",
+    "updated_at": "2026-10-14T14:52:41.294026Z",
+    "content_sha256": "91d10deac2bc0d7b651b34bbea4118a613d51559cada6b3c4585e354d8106849"
+  },
+  {
+    "id": "mem_01HgcTX6njcd49iq4d8zA7Uc",
+    "path": "/changelog/2026-10-14-002-SE-cosmetics_personal_care.json",
+    "updated_at": "2026-10-14T14:52:41.150933Z",
+    "content_sha256": "016f9c5941b62d873b9c8167ecc3a503b4865d3adcf87f0b815d0eba56c94749"
+  },
+  {
+    "id": "mem_018fnBRdENcvQzBk7g5P5dPj",
+    "path": "/changelog/2026-10-14-001-SE-clothing_textiles.json",
+    "updated_at": "2026-10-14T14:52:41.015456Z",
+    "content_sha256": "90f8f1c7e5ebb41d277f6b91b68d4ded5714111f165f63f763dd3fd7f637f131"
+  },
+  {
+    "id": "mem_01WmnyFDNopqFxG3MF4DqZMm",
+    "path": "/baseline/US/cosmetics_personal_care/v002.json",
+    "updated_at": "2026-10-14T14:52:28.659914Z",
+    "content_sha256": "71b7177461b8b4cd3a8148ef6fe8da958e35f2049241dce82e2e14d90859eedc"
+  },
+  {
+    "id": "mem_015LQMN1ZEjya2V9UHv6sQLo",
+    "path": "/baseline/US/cross_category/v003.json",
+    "updated_at": "2026-10-14T14:52:28.506205Z",
+    "content_sha256": "1a1ac59ab4fae08116c57ae28f454f5cfa1d55ac9d413bc97e247c04f32e5f75"
+  },
+  {
+    "id": "mem_01AGtPpr2Su1pMbDyjH5xPBn",
+    "path": "/baseline/NL/electronics/v003.json",
+    "updated_at": "2026-10-14T14:52:28.346915Z",
+    "content_sha256": "b74402b0ee457cc7486a1c9382faa8035e41124f812b324a0f812f7ec74b4c9c"
+  },
+  {
+    "id": "mem_01UoCZ4UnasscoUzvR6Yz585",
+    "path": "/baseline/NL/cosmetics_personal_care/v003.json",
+    "updated_at": "2026-10-14T14:52:28.190394Z",
+    "content_sha256": "e01bcc10b0e85e544044b262e10d273de7670c4d7a12d5b10b8b782e390e34ca"
+  },
+  {
+    "id": "mem_012Vg8M5arGsGXoUsdQbYhKS",
+    "path": "/baseline/NL/clothing_textiles/v003.json",
+    "updated_at": "2026-10-14T14:52:28.053066Z",
+    "content_sha256": "b21d13e1630fceec75040df7a1a4f3a6998ec90a7c12cfb3c514f8f8652cd570"
+  },
+  {
+    "id": "mem_01QirKRqhRYcDZtpe9RGmFbo",
+    "path": "/baseline/ES/electronics/v003.json",
+    "updated_at": "2026-10-14T14:52:27.889593Z",
+    "content_sha256": "a3afd202a0c0a4c5aae857436b3bc690d729c3859a189050531faab92cab5fbb"
+  },
+  {
+    "id": "mem_016pMAW4VcQHDk1wUBFmxjzR",
+    "path": "/baseline/IT/cross_category/v003.json",
+    "updated_at": "2026-10-14T14:52:27.737723Z",
+    "content_sha256": "8a9913e68f6394dd826d84baebc4fe83be13223ed6eb18835956fdaf9b1e318c"
+  },
+  {
+    "id": "mem_01Xdvn5QkgjLqkPo7zf2gQe1",
+    "path": "/baseline/IT/healthcare_adjacent/v003.json",
+    "updated_at": "2026-10-14T14:52:27.577604Z",
+    "content_sha256": "f9b94786f6eded34089c3e7ac41dc01d2204758ee80abef073873dc1c7fa1885"
+  },
+  {
+    "id": "mem_0183yB7mcLYHG2JC2upGn68z",
+    "path": "/baseline/IT/electronics/v003.json",
+    "updated_at": "2026-10-14T14:52:27.424234Z",
+    "content_sha256": "d6196106fcd88e843908868698f8c2e0983170ef117d3424d74ae61bc726ffd5"
+  },
+  {
+    "id": "mem_01ST7w6ETbQoCGY5swD2BNDw",
+    "path": "/baseline/IT/cosmetics_personal_care/v003.json",
+    "updated_at": "2026-10-14T14:52:27.273901Z",
+    "content_sha256": "df2a3dbe3a530b7e27d4b5de9613d7a72d8986a28ba6e80ee4788d307887fe3c"
+  },
+  {
+    "id": "mem_01EUQ2if25nMe5AuPaM1RfEQ",
+    "path": "/baseline/IT/clothing_textiles/v003.json",
+    "updated_at": "2026-10-14T14:52:27.135325Z",
+    "content_sha256": "b571cb979a445bd32c9729c24c72134bf65a0a10987240c0000b63ad06dd2ae2"
+  },
+  {
+    "id": "mem_01Spc8skCAmi3YT2Rfo556iv",
+    "path": "/baseline/IT/alcoholic_beverages_spirits/v003.json",
+    "updated_at": "2026-10-14T14:52:27.005340Z",
+    "content_sha256": "7439221b97140bb747566edcb1a2942f90e0d6b2af3653f2a4a9655c9754c33a"
+  },
+  {
+    "id": "mem_019XuzFpYmBFBborWAzndwdQ",
+    "path": "/baseline/DE/healthcare_adjacent/v003.json",
+    "updated_at": "2026-10-14T14:52:26.859614Z",
+    "content_sha256": "988bb64c2b0982060c8f0766ced182fad3737cb9646b6860a5349d3a2c18c42e"
+  },
+  {
+    "id": "mem_01GKq3eDhBV6PocwVyqv4R2i",
+    "path": "/baseline/DE/cosmetics_personal_care/v003.json",
+    "updated_at": "2026-10-14T14:52:26.712478Z",
+    "content_sha256": "8a64afd28f38248269dc5253453bc2ab82e735cdac166fe9b9b8e0004cd674ee"
+  },
+  {
+    "id": "mem_01BPM1BPDts7FrmeiuBmeP1f",
+    "path": "/baseline/DE/clothing_textiles/v003.json",
+    "updated_at": "2026-10-14T14:52:26.546049Z",
+    "content_sha256": "2426d5dd680596f9f081ec12aff9970d769702d75ff12a7509ac287c3b346495"
+  },
+  {
+    "id": "mem_014UGYXpAWjc27TmWs9wkxJW",
+    "path": "/baseline/SE/electronics/v003.json",
+    "updated_at": "2026-10-14T14:52:26.411211Z",
+    "content_sha256": "821a508e232d81e07a7d895fc0694e50277331c30c3ec6837db74109b2a92fd7"
+  },
+  {
+    "id": "mem_01RDVvUXLWh2D9LSkW1618tX",
+    "path": "/baseline/SE/cosmetics_personal_care/v003.json",
+    "updated_at": "2026-10-14T14:52:26.255988Z",
+    "content_sha256": "2c44bce09a6dfaf91186407d5d16a9352f524e6b25e347ba305bc3308210f674"
+  },
+  {
+    "id": "mem_01L9rUkWxLTqqqUnCBBR66EE",
+    "path": "/baseline/SE/clothing_textiles/v003.json",
+    "updated_at": "2026-10-14T14:52:26.085805Z",
+    "content_sha256": "d0326d92b6ccbffceeb9010d5fb72e052dc14b8a635bdcd857e2e714ee0005dc"
+  },
+  {
+    "id": "mem_01L2h5VAqzWECCse4WzPt3vg",
+    "path": "/monitoring-plan/v003.json",
+    "updated_at": "2026-10-14T14:15:32.639421Z",
+    "content_sha256": "e7c90a9df6952916b4371618f3e8a8adf1e8d2225998fb8216c0ab53252ec7a4"
+  },
+  {
+    "id": "mem_01JBG4Zc8BLbLC6f41i8meCM",
+    "path": "/baseline/UK/cross_category/v003.json",
+    "updated_at": "2026-10-14T14:15:22.939339Z",
+    "content_sha256": "6b3c105dd95f12e5e55e5b8d718950f103101cbf07c812cebbff76d2e32bb68e"
+  },
+  {
+    "id": "mem_01Gwe3wu1KWhVSE9R25kKvcJ",
+    "path": "/baseline/SE/healthcare_adjacent/v002.json",
+    "updated_at": "2026-10-14T14:15:22.763788Z",
+    "content_sha256": "44da2da8955c60c52a50b7c356fd068505a267bf4b90adc1c90efa1b02caaaa3"
+  },
+  {
+    "id": "mem_013EeXuvoTrTPd1RS5VJXcnz",
+    "path": "/baseline/SE/electronics/v002.json",
+    "updated_at": "2026-10-14T14:15:22.596678Z",
+    "content_sha256": "fbf912ff7fefda71597722411b67bff5499a7073977838883bb9eb1ba85e6d7f"
+  },
+  {
+    "id": "mem_01PEuWHcWAQY5wYfDz5XZRtA",
+    "path": "/baseline/SE/cross_category/v002.json",
+    "updated_at": "2026-10-14T14:15:22.397566Z",
+    "content_sha256": "be698b14a5d9cc9725625dd651538ded57fd631a2ff3fbefb5891f286623c614"
+  },
+  {
+    "id": "mem_015xDMfgrkp3BspBRauJZqBQ",
+    "path": "/baseline/SE/cosmetics_personal_care/v002.json",
+    "updated_at": "2026-10-14T14:15:22.244142Z",
+    "content_sha256": "afd01af06471e0d2313cc80c6a47c74dc0b1aa2e64b69c9a069a8a776bfb7ce1"
+  },
+  {
+    "id": "mem_01UvMxKUSck33KbpxbhvxHjd",
+    "path": "/baseline/SE/clothing_textiles/v002.json",
+    "updated_at": "2026-10-14T14:15:22.090093Z",
+    "content_sha256": "40f29e2be19cce9d66615839e0feaa0963f32cb47aeecc080c9362d6104019bf"
+  },
+  {
+    "id": "mem_01HgcTWvUPH3cyigBRZaPcuk",
+    "path": "/baseline/SE/alcoholic_beverages_spirits/v002.json",
+    "updated_at": "2026-10-14T14:15:21.929283Z",
+    "content_sha256": "8e4a77c04734db7dbf35ac3bbb25fcb36e4ef0c1a289172d27954339e9c136c1"
+  },
+  {
+    "id": "mem_018v6ywnjn1PfhEsbmoZAEAW",
+    "path": "/baseline/NL/healthcare_adjacent/v002.json",
+    "updated_at": "2026-10-14T14:15:21.773593Z",
+    "content_sha256": "372e2d54c1712b6dd415f96c6dd82beb0f1a9e0eea54f2112ba679d4c4b6ef21"
+  },
+  {
+    "id": "mem_01F6D32LKo1nfJLFkPr3ju4F",
+    "path": "/baseline/NL/electronics/v002.json",
+    "updated_at": "2026-10-14T14:15:21.611136Z",
+    "content_sha256": "90adfd3c28e1a2d0effaa1660f9842c5d5e93c67db7d85459cdbb1fdf0820dc5"
+  },
+  {
+    "id": "mem_01DEn26meXtTNEuHEP1AYaj6",
+    "path": "/baseline/NL/cross_category/v002.json",
+    "updated_at": "2026-10-14T14:15:21.449224Z",
+    "content_sha256": "bd3a70c7ad6ad297b860556c7fe6131699a45e0ffc5e93aa19587e8af3d33501"
+  },
+  {
+    "id": "mem_0193GPCxeXvcZkydM9KWSupQ",
+    "path": "/baseline/NL/cosmetics_personal_care/v002.json",
+    "updated_at": "2026-10-14T14:15:21.297820Z",
+    "content_sha256": "3a1b99982e52c69c8ea04060e44b12e121db0cfb4fbe82175539fdbb42c29364"
+  },
+  {
+    "id": "mem_01AeNbcBVx7rU9JzUBoF2hSK",
+    "path": "/baseline/NL/clothing_textiles/v002.json",
+    "updated_at": "2026-10-14T14:15:21.147676Z",
+    "content_sha256": "2a7a8aaa94d669d9dc4bde1f818d684dcf53b00e8e553f7fa4c8bd749fc72be3"
+  },
+  {
+    "id": "mem_01MPUVN3pZCE1A5af3BjL935",
+    "path": "/baseline/NL/alcoholic_beverages_spirits/v002.json",
+    "updated_at": "2026-10-14T14:15:20.977166Z",
+    "content_sha256": "4fe1bc6dc0f51200d08a871f81dde258063f56e317a29c2d9bc91d6e3df48104"
+  },
+  {
+    "id": "mem_01SaHLME7XKikkCnMok43RjV",
+    "path": "/baseline/IT/healthcare_adjacent/v002.json",
+    "updated_at": "2026-10-14T14:15:20.766321Z",
+    "content_sha256": "7bad1c874d4913339c0bd623b21bdf6fbebc0eb0843df0971c1c450dc5e83008"
+  },
+  {
+    "id": "mem_01NFcJCFCZHvgHbAKGbeGkQH",
+    "path": "/baseline/IT/electronics/v002.json",
+    "updated_at": "2026-10-14T14:15:20.319662Z",
+    "content_sha256": "9ef7bca9dd530755dc502a7be67bf4ef3c564a720bc42a7031d8d2d4e8358d19"
+  },
+  {
+    "id": "mem_011khimsrEqyxsLvXFNAuQia",
+    "path": "/baseline/IT/cosmetics_personal_care/v002.json",
+    "updated_at": "2026-10-14T14:15:20.171178Z",
+    "content_sha256": "2e42850c3f0c884fa56f5a0b85eede748fe6247a5fb7eaf797cf326d9ce08115"
+  },
+  {
+    "id": "mem_01A2ZbJKwExtw74q4Jd2PuXZ",
+    "path": "/baseline/IT/clothing_textiles/v002.json",
+    "updated_at": "2026-10-14T14:15:20.027640Z",
+    "content_sha256": "18440164a55168677adf9f4e5f870c5e03bb480bb22956e5b592028a5a6605a2"
+  },
+  {
+    "id": "mem_012NWj5jQZgWcdXZrbb2RuTS",
+    "path": "/baseline/IT/alcoholic_beverages_spirits/v002.json",
+    "updated_at": "2026-10-14T14:15:19.859992Z",
+    "content_sha256": "985fdcc90211b554015c7e631313b0fc5b5f80426a1c2d4a90b0d73a11d6b979"
+  },
+  {
+    "id": "mem_01VufAQqj2g19a2D3Pb8SuPW",
+    "path": "/baseline/FR/healthcare_adjacent/v002.json",
+    "updated_at": "2026-10-14T14:15:19.706953Z",
+    "content_sha256": "f1795ab17ee0c3489d027430befd980d51e241312fde111a2ce12c93bb61af60"
+  },
+  {
+    "id": "mem_01HgcTWvTkpkzJv6mttTchEo",
+    "path": "/baseline/FR/food_nonalcoholic_beverages/v002.json",
+    "updated_at": "2026-10-14T14:15:19.565020Z",
+    "content_sha256": "8a7b59c6b90554da07bc36c3853548717ad8a883fecf8357b721a92b49c3cf5d"
+  },
+  {
+    "id": "mem_019QkazUNgEvoubiKqQ9Bfvr",
+    "path": "/baseline/FR/cross_category/v003.json",
+    "updated_at": "2026-10-14T14:15:19.428430Z",
+    "content_sha256": "ef0c565036812f46294421454726b467ef4f82cc5a0eaf0963599e5d3dbcf479"
+  },
+  {
+    "id": "mem_01MWdtdDizGWgrpcPKfk231x",
+    "path": "/baseline/FR/cosmetics_personal_care/v002.json",
+    "updated_at": "2026-10-14T14:15:19.264656Z",
+    "content_sha256": "df98c4bd447ad30e7921f4ef7912c8a9db9562270d4feb7bc317ea3725bb50ab"
+  },
+  {
+    "id": "mem_01BWWQSNsa9UpNybsSv1gAQn",
+    "path": "/baseline/EU/healthcare_adjacent/v002.json",
+    "updated_at": "2026-10-14T14:15:19.110137Z",
+    "content_sha256": "0dc4e131119707519f287e417352a21ca3e968e0ddec86980ff99aba52692622"
+  },
+  {
+    "id": "mem_01HBxrUEp4iP7r5iWd1RWvpW",
+    "path": "/baseline/ES/healthcare_adjacent/v002.json",
+    "updated_at": "2026-10-14T14:15:18.940559Z",
+    "content_sha256": "77c79ca3db010164579913475011cffebb4ba2cdce13e58d3074ff4e17f7b361"
+  },
+  {
+    "id": "mem_01TKFjvFaHUpt4ptCZM2GorK",
+    "path": "/baseline/ES/electronics/v002.json",
+    "updated_at": "2026-10-14T14:15:18.801251Z",
+    "content_sha256": "a6c57c870ebfbee0845dcf557ba386ddbd7701535a8fd68725b8b7ecb22364ff"
+  },
+  {
+    "id": "mem_01Ey3dmAQ7HSHLHG6Y9nAsDG",
+    "path": "/baseline/ES/cosmetics_personal_care/v002.json",
+    "updated_at": "2026-10-14T14:15:18.593437Z",
+    "content_sha256": "400eb10fa181ba978a9d0656a1b934c1f94939fdd4f87b68e023975ca5ac6968"
+  },
+  {
+    "id": "mem_017oeNbFWxSTiYqF3WrLLfUU",
+    "path": "/baseline/ES/alcoholic_beverages_spirits/v002.json",
+    "updated_at": "2026-10-14T14:15:18.437989Z",
+    "content_sha256": "cf2f388c57aaa3cf5f4b63c1b26525f1a7059e453ae5560da1106a07e0ea2794"
+  },
+  {
+    "id": "mem_01LXLgXrRgGD8gKGhNMV1LpC",
+    "path": "/baseline/DE/healthcare_adjacent/v002.json",
+    "updated_at": "2026-10-14T14:15:18.284098Z",
+    "content_sha256": "02835a3ac3fbd5362c0920e9cc0d6429237e8c40917c7d54ec8da9420f248538"
+  },
+  {
+    "id": "mem_01DEn26mdeZFsWkuvmNhghNa",
+    "path": "/baseline/DE/food_nonalcoholic_beverages/v002.json",
+    "updated_at": "2026-10-14T14:15:18.131839Z",
+    "content_sha256": "b0a65fb1b4f8d753b5e82f94c885c1c9e42eb7f98b001f394f1e015f7d0121c3"
+  },
+  {
+    "id": "mem_012sAL8R3acU7k9GLFwQe3QZ",
+    "path": "/baseline/DE/electronics/v002.json",
+    "updated_at": "2026-10-14T14:15:17.962100Z",
+    "content_sha256": "ad3eef0d75263afd4db56596fd2ac964f90e84e9d48488ace817616b7d9bee06"
+  },
+  {
+    "id": "mem_01YW4auRs2iVYUFvGJFZ956Q",
+    "path": "/baseline/DE/cosmetics_personal_care/v002.json",
+    "updated_at": "2026-10-14T14:15:17.815645Z",
+    "content_sha256": "91649565186cec24c1e91caa68183d182166ffaea0819049d5cb175e38d96335"
+  },
+  {
+    "id": "mem_01P7k72Sa29M5hagwJFkB8EK",
+    "path": "/baseline/DE/clothing_textiles/v002.json",
+    "updated_at": "2026-10-14T14:15:17.672437Z",
+    "content_sha256": "995c98be0eac223509e23375de2a5547e1e1994e193b204ed249b6eda1192091"
+  },
+  {
+    "id": "mem_01LQBHGgWbVu4WnEaNyfVwtz",
+    "path": "/baseline/DE/alcoholic_beverages_spirits/v002.json",
+    "updated_at": "2026-10-14T14:15:17.530574Z",
+    "content_sha256": "c700ae0781d1d2709563831e9aa1ade236ca13f1976a21353c1bd87d82c50773"
+  },
+  {
+    "id": "mem_011dYKWeF9wgNLiKYgpSZCmN",
+    "path": "/monitoring-plan/v002.json",
+    "updated_at": "2026-10-14T14:01:58.546713Z",
+    "content_sha256": "8336158c57bf38dc22bf72c55cc931a3a26d204f48b1abd820b31538e550cada"
+  },
+  {
+    "id": "mem_01PcPi54XxkP8VqX1YH83pZc",
+    "path": "/baseline/UK/healthcare_adjacent/v001.json",
+    "updated_at": "2026-10-14T14:01:58.373181Z",
+    "content_sha256": "7780463995de2e67ed49dad3be7632c910df3defda9ef8cc0cebfa0d00a65614"
+  },
+  {
+    "id": "mem_018YcnADJQ8xDLUy57o6h8VC",
+    "path": "/baseline/UK/cross_category/v002.json",
+    "updated_at": "2026-10-14T14:01:58.185254Z",
+    "content_sha256": "4df6e1ac3307730010ee663e9b2e7814beaf4c70844df274a722db6cf8ba37c2"
+  },
+  {
+    "id": "mem_01EUQ2iR4eRsvriJAWScLggt",
+    "path": "/baseline/UK/alcoholic_beverages_spirits/v001.json",
+    "updated_at": "2026-10-14T14:01:57.982698Z",
+    "content_sha256": "1970fcfed678119c5156172d926efbb735a9ea8c63412ce9192acbaa7c0d7058"
+  },
+  {
+    "id": "mem_01MWdtdA2kVYFuNt1M2rJ64x",
+    "path": "/baseline/SE/healthcare_adjacent/v001.json",
+    "updated_at": "2026-10-14T14:01:57.516205Z",
+    "content_sha256": "59a3f0c1184064d90b3fec9f24ef3730138ea89f767eff89e0489e27642eae5d"
+  },
+  {
+    "id": "mem_014ibM3v2rbPtxakCaseKDer",
+    "path": "/baseline/SE/electronics/v001.json",
+    "updated_at": "2026-10-14T14:01:57.335517Z",
+    "content_sha256": "454c7db8762582835de368736a5458b08677cb7a37f07d5182841533f6bd8999"
+  },
+  {
+    "id": "mem_018B8aNhZVBnTQ8FyaPp4jmW",
+    "path": "/baseline/SE/cross_category/v001.json",
+    "updated_at": "2026-10-14T14:01:57.170970Z",
+    "content_sha256": "267eac01dd424a7c1288fec229fef891281c0b5fe546779ed7dbb3ac8d510bad"
+  },
+  {
+    "id": "mem_01VR1ZN6P1ab2PbwpSJakHKS",
+    "path": "/baseline/SE/cosmetics_personal_care/v001.json",
+    "updated_at": "2026-10-14T14:01:56.996487Z",
+    "content_sha256": "fa207af049e5f5975ae1f143852b2e38864867235480605e9e387c43992df6f9"
+  },
+  {
+    "id": "mem_0193GPCtwZkFamY6PuvTXNDL",
+    "path": "/baseline/SE/clothing_textiles/v001.json",
+    "updated_at": "2026-10-14T14:01:56.829781Z",
+    "content_sha256": "15f441c1a4681bcdee23dd74083ba69c84436c36a2d19a9588ba15f9354844ee"
+  },
+  {
+    "id": "mem_01AGtPpc4L7iRwiv6jfByvZ6",
+    "path": "/baseline/SE/alcoholic_beverages_spirits/v001.json",
+    "updated_at": "2026-10-14T14:01:56.652353Z",
+    "content_sha256": "bfeff7b6f2c382edec56637a0a297211c9db19784e178cca84e2611594aa1a21"
+  },
+  {
+    "id": "mem_01QUXWuFud1RYASEVKBGToMp",
+    "path": "/baseline/NL/healthcare_adjacent/v001.json",
+    "updated_at": "2026-10-14T14:01:56.477926Z",
+    "content_sha256": "e9e069cfd6d65742d9f50a8b75a7ec24e87cc9662f7e1b27668b2d76b100d021"
+  },
+  {
+    "id": "mem_01Tw4kE3SFbjcjaU7Ki11pQv",
+    "path": "/baseline/NL/electronics/v001.json",
+    "updated_at": "2026-10-14T14:01:56.304138Z",
+    "content_sha256": "512f16f2b874bd00ac27814fcda99a4e6278d6616f75f712e498685bceb937d0"
+  },
+  {
+    "id": "mem_01KHifv5cXSTZmqrUvbDV2ck",
+    "path": "/baseline/NL/cross_category/v001.json",
+    "updated_at": "2026-10-14T14:01:56.157123Z",
+    "content_sha256": "252fcb36e7b50f2cd9b3ed882c0e2aafdb712096b045eb0de958dad32476efa2"
+  },
+  {
+    "id": "mem_0118tiTxax5NfPvRnsrW3E98",
+    "path": "/baseline/NL/cosmetics_personal_care/v001.json",
+    "updated_at": "2026-10-14T14:01:55.998174Z",
+    "content_sha256": "2c623e06182303ea654a2b1d63fdbc5bd4fb9eb71e7291b1415eed0a445423bb"
+  },
+  {
+    "id": "mem_01EbZRyaxxZNyw6mD6mhKhk9",
+    "path": "/baseline/NL/clothing_textiles/v001.json",
+    "updated_at": "2026-10-14T14:01:55.850289Z",
+    "content_sha256": "66a74d85be7eb658b4c60308d347e7e35ba63493f3e6326512b6a0ad0656ab53"
+  },
+  {
+    "id": "mem_01VufAQn2Bw72i7GoswTkedD",
+    "path": "/baseline/NL/alcoholic_beverages_spirits/v001.json",
+    "updated_at": "2026-10-14T14:01:55.705665Z",
+    "content_sha256": "8b68a80e175ed41c11ed8b8805032cf8319953d7f212f58e9cedfcc4ffef649e"
+  },
+  {
+    "id": "mem_01JvEU8ZsigrSuSvoazigsxb",
+    "path": "/baseline/IT/healthcare_adjacent/v001.json",
+    "updated_at": "2026-10-14T14:01:55.549019Z",
+    "content_sha256": "7e73bb1d2fa53a79200b76e01c2d54c9b99f5cae213a1bbde77a3e7f2d3d4b3f"
+  },
+  {
+    "id": "mem_01B1roPdXHRzi1u464sjikfR",
+    "path": "/baseline/IT/food_nonalcoholic_beverages/v001.json",
+    "updated_at": "2026-10-14T14:01:55.392340Z",
+    "content_sha256": "062037823dd5b3cd4456067c919410568dde22012c458e5ddb4cf1abd2a76b70"
+  },
+  {
+    "id": "mem_01DcGDtDfk1Wg6fXSL4Xx1Dp",
+    "path": "/baseline/IT/electronics/v001.json",
+    "updated_at": "2026-10-14T14:01:55.227406Z",
+    "content_sha256": "39ed4e34bf83dd1bda0b70480f9e05b705b37c374ddaf3e42b01a6c7f6e3e3ea"
+  },
+  {
+    "id": "mem_018v6ywj2DMpDUKPwzsZMLrV",
+    "path": "/baseline/IT/cross_category/v002.json",
+    "updated_at": "2026-10-14T14:01:55.058182Z",
+    "content_sha256": "28840e8f770dff1045d93321b5002f6a940e9d234709227bfdbd5c284baefa93"
+  },
+  {
+    "id": "mem_01NFcJCBVLjMPXC2G6MN26n4",
+    "path": "/baseline/IT/cosmetics_personal_care/v001.json",
+    "updated_at": "2026-10-14T14:01:54.900368Z",
+    "content_sha256": "750e4c29b5f698402ca7f4c55a151c363fe59e5f9ffd66aa927ead6f6ebda8bd"
+  },
+  {
+    "id": "mem_015DEx6bfh7ED8QtfuN9RVXy",
+    "path": "/baseline/IT/clothing_textiles/v001.json",
+    "updated_at": "2026-10-14T14:01:54.736266Z",
+    "content_sha256": "4b9c5a175fae0ef34f7f4e930f8012dfe2bc58499b03317d8c30a3c3f64f87ec"
+  },
+  {
+    "id": "mem_01FDNSHSX2mJnNJ2aTZZnzjE",
+    "path": "/baseline/IT/alcoholic_beverages_spirits/v001.json",
+    "updated_at": "2026-10-14T14:01:54.593682Z",
+    "content_sha256": "0f7445bda5de9a6d76d28f8c13deab53e3867c67f6cda5c8d64235c6defa56b6"
+  },
+  {
+    "id": "mem_01S5djJUkSytU9QE1YHUcEFR",
+    "path": "/baseline/FR/healthcare_adjacent/v001.json",
+    "updated_at": "2026-10-14T14:01:54.130241Z",
+    "content_sha256": "c353fe51e340cdf4ecfaa95423e49100a5f1db72999ad47cdc08bc33c9f001bb"
+  },
+  {
+    "id": "mem_012sAL8MLjdB3hyts37LVohp",
+    "path": "/baseline/FR/food_nonalcoholic_beverages/v001.json",
+    "updated_at": "2026-10-14T14:01:53.943887Z",
+    "content_sha256": "4e41a2c2e7426f97ae4aadc6d837d8902db9921f962f3eff2ca4c783fa0d1041"
+  },
+  {
+    "id": "mem_01BkqCxez9J1cdo8sfde7bkm",
+    "path": "/baseline/FR/electronics/v001.json",
+    "updated_at": "2026-10-14T14:01:53.790588Z",
+    "content_sha256": "6e2380cb019cdaf7b292649d8abbc5f86ea87287e8fb8058658b0f4554b06f9e"
+  },
+  {
+    "id": "mem_01SCo8ZefCekT9yrP84sK9V8",
+    "path": "/baseline/FR/cross_category/v002.json",
+    "updated_at": "2026-10-14T14:01:53.642380Z",
+    "content_sha256": "e3820f18a02c325db5ee2b294b38b518e8b3906d2d505583369aa098313ff46f"
+  },
+  {
+    "id": "mem_01VnVm9c6iMVBWqk14VEPtNP",
+    "path": "/baseline/FR/cosmetics_personal_care/v001.json",
+    "updated_at": "2026-10-14T14:01:53.476672Z",
+    "content_sha256": "625cb070a45e9c08c45d096fcc41ce43a9a5ef7d0c4870553d11cdffa2dc0736"
+  },
+  {
+    "id": "mem_011WNvFUJskDGqWjK7xyhz8w",
+    "path": "/baseline/EU/electronics/v002.json",
+    "updated_at": "2026-10-14T14:01:53.318557Z",
+    "content_sha256": "62baeaf2de2cc2cb5f1a1c0d21ee056829cadf4df9161d9ff53cdf9599df4fe0"
+  },
+  {
+    "id": "mem_01Xm6BLLgiuMzH1BqkeD8zKd",
+    "path": "/baseline/EU/cross_category/v004.json",
+    "updated_at": "2026-10-14T14:01:53.149730Z",
+    "content_sha256": "590e12ef1446a2a6c5ccccdc9a66fd88dd191107a6aae70f609248d78913e4b3"
+  },
+  {
+    "id": "mem_014ibM3v1gtt3ku5bJGG3zv5",
+    "path": "/baseline/ES/healthcare_adjacent/v001.json",
+    "updated_at": "2026-10-14T14:01:52.961781Z",
+    "content_sha256": "90b4e53b42927b44f5d1fb502761f1c1b08f2300c8493d90594b8878450568db"
+  },
+  {
+    "id": "mem_016KhZT8s6qowQt2oM2cN7c5",
+    "path": "/baseline/ES/electronics/v001.json",
+    "updated_at": "2026-10-14T14:01:52.788726Z",
+    "content_sha256": "1013e5519489f660a0719697390951635e08ee699b32b177dfcdfa3006296d61"
+  },
+  {
+    "id": "mem_01HgcTWrk7xqCwihweR6jbHV",
+    "path": "/baseline/ES/cosmetics_personal_care/v001.json",
+    "updated_at": "2026-10-14T14:01:52.604699Z",
+    "content_sha256": "f61bd76e5aededa3a809f010fbccac79200525fb66abd80dcf27401e8a5b717b"
+  },
+  {
+    "id": "mem_01NsRJW3366FDu4DUb9qFPUn",
+    "path": "/baseline/ES/clothing_textiles/v001.json",
+    "updated_at": "2026-10-14T14:01:52.431332Z",
+    "content_sha256": "49feac60333787777e0004a287a4d28b36b55fc9cd7944b4ae71b8ede93f8e5d"
+  },
+  {
+    "id": "mem_01M99gqeGhpzzMPvMeY2aSpz",
+    "path": "/baseline/ES/alcoholic_beverages_spirits/v001.json",
+    "updated_at": "2026-10-14T14:01:52.271991Z",
+    "content_sha256": "1241b2c8b8dba400b69a4508325dcd691ef14c61dbb0edd8b02101768f8b82e7"
+  },
+  {
+    "id": "mem_01FxLqrTyeVTnjcobhs7p9QN",
+    "path": "/baseline/DE/healthcare_adjacent/v001.json",
+    "updated_at": "2026-10-14T14:01:52.098389Z",
+    "content_sha256": "052bb3351a584c5eab7485f91aa9fdab1801bac05f4b8d6bcb25fab5d6fb6603"
+  },
+  {
+    "id": "mem_01UvMxKQi8HXA1Y4ScjUSfNo",
+    "path": "/baseline/DE/electronics/v001.json",
+    "updated_at": "2026-10-14T14:01:51.916107Z",
+    "content_sha256": "d0292b21feb2033ab4c4fa73a0321522b068086937c75f979e2753b1a47d384c"
+  },
+  {
+    "id": "mem_01Ck8R42GegGU4yohJTaEp1r",
+    "path": "/baseline/DE/cosmetics_personal_care/v001.json",
+    "updated_at": "2026-10-14T14:01:51.758518Z",
+    "content_sha256": "b365680ffb00209854915c3b32b7b9cda7fcb83dae8bd3022c8143f6a3639ded"
+  },
+  {
+    "id": "mem_01BdfohV4gDAYpvf2Zt99q6m",
+    "path": "/baseline/DE/clothing_textiles/v001.json",
+    "updated_at": "2026-10-14T14:01:51.599557Z",
+    "content_sha256": "a0a48861c6f3eb34031f95f5ad3b0f8d1441cb16599e23882abfd9d2dec80403"
+  },
+  {
+    "id": "mem_01JYkGM47ydSZgHeRWWyXWoW",
+    "path": "/baseline/DE/alcoholic_beverages_spirits/v001.json",
+    "updated_at": "2026-10-14T14:01:51.445599Z",
+    "content_sha256": "febe8b9b9cefe50493b6281288221f464b0f89b101dfd988e1afda06e21883ef"
+  },
+  {
+    "id": "mem_015TZkcwUWmrGaWvorsMoq79",
+    "path": "/baseline/CA/cross_category/v002.json",
+    "updated_at": "2026-10-14T14:01:51.225568Z",
+    "content_sha256": "630d79c3259f79a23aea6f6c75bebff24de8b762da128ac3d8d30a798167f5a1"
+  },
+  {
+    "id": "mem_01U4E9VBAo3xiDzNiaNjYwV9",
+    "path": "/baseline/EU/cross_category/v003.json",
+    "updated_at": "2026-10-14T13:54:03.512985Z",
+    "content_sha256": "fb66f047eea3327fda562c6c6b21fb49b4dff2f81cf423e2edf8b81941a8bd2f"
+  },
+  {
+    "id": "mem_01SKxXpnEmbxvMsZbDKBNg4X",
+    "path": "/runs/2026-10-14-baseline.md",
+    "updated_at": "2026-10-14T14:15:46.706087Z",
+    "content_sha256": "4156344d7fc37425e4c6d1af46f4f3176df3bfe4922906fa9d2b73b9fee1d098"
+  },
+  {
+    "id": "mem_01FqBSbFcs6P7xoYafTen17N",
+    "path": "/baseline/US/cross_category/v002.json",
+    "updated_at": "2026-10-14T13:53:01.052796Z",
+    "content_sha256": "3a645047730991f65c5104c4df9cdda9fb5bd270839be908c6886451c86be8a3"
+  },
+  {
+    "id": "mem_01AQ3o5jW4HGCw87iKwDAZAP",
+    "path": "/baseline/EU/clothing_textiles/v002.json",
+    "updated_at": "2026-10-14T13:53:00.904805Z",
+    "content_sha256": "df8f52973e003e74d8107fd152fd7d78f063f8ed3e6f329f41aff3374d474f1a"
+  },
+  {
+    "id": "mem_01XWmNoxQhpD1ACiJ55KjEJj",
+    "path": "/baseline/EU/cross_category/v002.json",
+    "updated_at": "2026-10-14T13:53:00.774486Z",
+    "content_sha256": "217d040f6ca127406901c365c5ca10620fb703615eee0434368b15acd258dea8"
+  },
+  {
+    "id": "mem_01TKFjv8tSBvvDMDg8gwffr7",
+    "path": "/monitoring-plan/v001.json",
+    "updated_at": "2026-10-14T13:51:07.348596Z",
+    "content_sha256": "c8a799fc28f9491cbe203c5fe4429f6f999a219371641947df7feb0a8aa41f05"
+  },
+  {
+    "id": "mem_01Nd6VyeCUwN5K2x66RWMYY3",
+    "path": "/baseline/US/healthcare_adjacent/v001.json",
+    "updated_at": "2026-10-14T13:50:58.128254Z",
+    "content_sha256": "a9ce4bb1a454210c3ef91af4fd51fea02eadf1392426993d2f9dc2da2e3b3a40"
+  },
+  {
+    "id": "mem_01SKxXpmYskTBQKYjtgUxK1q",
+    "path": "/baseline/US/food_nonalcoholic_beverages/v001.json",
+    "updated_at": "2026-10-14T13:50:57.945712Z",
+    "content_sha256": "1d352afc54f75ace290d6463f7da55565942c1b76ea4d55b245b42ff74b37f22"
+  },
+  {
+    "id": "mem_01Nd6VyeCPyk73wxE21fGqqR",
+    "path": "/baseline/US/electronics/v001.json",
+    "updated_at": "2026-10-14T13:50:57.799922Z",
+    "content_sha256": "ff8c45e168d3761cd45ac31f9623bff8dfde84bb6be361d81e5528ae984cc605"
+  },
+  {
+    "id": "mem_017vomrJhVgrcrvLFswsAATu",
+    "path": "/baseline/US/cross_category/v001.json",
+    "updated_at": "2026-10-14T13:50:57.649500Z",
+    "content_sha256": "c9e7bfd9931141fe5eb327ec9c9b05ba243c4fbd22f344963041ad3d41247259"
+  },
+  {
+    "id": "mem_01N1HVfnduUGTV7zFycGBeRR",
+    "path": "/baseline/US/cosmetics_personal_care/v001.json",
+    "updated_at": "2026-10-14T13:50:57.495667Z",
+    "content_sha256": "2899dd1e8bac60a30072319206be4d2c0a7b388963cd3ab69e898b792ebc9767"
+  },
+  {
+    "id": "mem_015LQMMiYuRah5GLeh1w4rrt",
+    "path": "/baseline/US/clothing_textiles/v001.json",
+    "updated_at": "2026-10-14T13:50:57.332832Z",
+    "content_sha256": "9dc3f21a22fa3dbb486222d7ae5879422df1ea0d0a53e85d2e1f4d0d738b8cea"
+  },
+  {
+    "id": "mem_01Nd6VyeCEJqT64SHeFauHac",
+    "path": "/baseline/US/alcoholic_beverages_spirits/v001.json",
+    "updated_at": "2026-10-14T13:50:57.182974Z",
+    "content_sha256": "10e485444fd5e189e3b225a8801a05d95655c740630e08982198093772e1ff82"
+  },
+  {
+    "id": "mem_01HBxrU85QzxDFUhdLRPXe5V",
+    "path": "/baseline/UK/food_nonalcoholic_beverages/v001.json",
+    "updated_at": "2026-10-14T13:50:57.016075Z",
+    "content_sha256": "1c70655a42021b69f3b43dfcd1d0a64d1fe98bd7875ef1849461e645291ef196"
+  },
+  {
+    "id": "mem_01GCfeNknKPnoQcLN3A7R565",
+    "path": "/baseline/UK/electronics/v001.json",
+    "updated_at": "2026-10-14T13:50:56.853434Z",
+    "content_sha256": "4fb7dc1853cce297a7d4dc174b6f6b0ea77a600c8b438d60e0f4e077c0ec3e9a"
+  },
+  {
+    "id": "mem_01QirKRYh5Eky4AMGttUPnnh",
+    "path": "/baseline/UK/cross_category/v001.json",
+    "updated_at": "2026-10-14T13:50:56.660170Z",
+    "content_sha256": "532b43223bc0aec091c867b88e416a5aebd6b07ae3d964bc8f65a6149c5ec565"
+  },
+  {
+    "id": "mem_01VufAQiz3NGqcPNXSET3Lov",
+    "path": "/baseline/UK/cosmetics_personal_care/v001.json",
+    "updated_at": "2026-10-14T13:50:56.504489Z",
+    "content_sha256": "21b389492fe2d63d0855f5ee2991c751003ac52aa63627d6e49c284e76df574d"
+  },
+  {
+    "id": "mem_01L2h5V43WMcMvWiz3X3iHFp",
+    "path": "/baseline/UK/clothing_textiles/v001.json",
+    "updated_at": "2026-10-14T13:50:56.354750Z",
+    "content_sha256": "9f7c395b923d7970e070527bf822d7b036e1e5928f2798e7cbd818e5815b7b39"
+  },
+  {
+    "id": "mem_01VHrA6sRZ7AcdVMt1WWVRUH",
+    "path": "/baseline/SE/food_nonalcoholic_beverages/v001.json",
+    "updated_at": "2026-10-14T13:50:56.205228Z",
+    "content_sha256": "db500044ae9796a100b857553d564e11f0d59dfc49ff9694e6ec4d59e85447f8"
+  },
+  {
+    "id": "mem_01NFcJC8THcv6vnRC4YtNTBX",
+    "path": "/baseline/NL/food_nonalcoholic_beverages/v001.json",
+    "updated_at": "2026-10-14T13:50:56.052318Z",
+    "content_sha256": "372ca91879d540e1cdc9e970b202bff2e306e8ac07f7df6e9249b4afe97a1fda"
+  },
+  {
+    "id": "mem_019HbBjBiicskS4sWEcnCRLe",
+    "path": "/baseline/IT/cross_category/v001.json",
+    "updated_at": "2026-10-14T13:50:55.902535Z",
+    "content_sha256": "e55569a6d74ed80558c35912b9c46ad9e293df8fb0d4cf6111ce942485cbc8f5"
+  },
+  {
+    "id": "mem_01RDVvUELM3f1gGZwsKAbGz7",
+    "path": "/baseline/FR/cross_category/v001.json",
+    "updated_at": "2026-10-14T13:50:55.718447Z",
+    "content_sha256": "478960491512bf0e406a131e833071cb4b23c6b3b1b469176044b5dc9d806b45"
+  },
+  {
+    "id": "mem_01SwmY8d6asyhpE6xogxgpEs",
+    "path": "/baseline/FR/clothing_textiles/v001.json",
+    "updated_at": "2026-10-14T13:50:55.349836Z",
+    "content_sha256": "ac16fd0d5b30178da97969af30d01659c041f05ba9a6c61cad7215ad67bf2c76"
+  },
+  {
+    "id": "mem_01U4E9VAJUPPdWHiku42pC9B",
+    "path": "/baseline/FR/alcoholic_beverages_spirits/v001.json",
+    "updated_at": "2026-10-14T13:50:55.184008Z",
+    "content_sha256": "8ede15a56dc6cee4fb27f093176e841613ef07d6209731ad8138f652d7f1ed03"
+  },
+  {
+    "id": "mem_01EqtEVsk9QyMXWVfnU35Srq",
+    "path": "/baseline/EU/healthcare_adjacent/v001.json",
+    "updated_at": "2026-10-14T13:50:55.046815Z",
+    "content_sha256": "66097638df9388867f49e55bbc6df33e263a19e45602ab0652d98309487a7821"
+  },
+  {
+    "id": "mem_01QirKRYgbiHXqtkYQyVPgbC",
+    "path": "/baseline/EU/food_nonalcoholic_beverages/v001.json",
+    "updated_at": "2026-10-14T13:50:54.884726Z",
+    "content_sha256": "6c99f562201ec86262dcab1b9503503a3ef88a1e7e08477e15eec5dad77a88b0"
+  },
+  {
+    "id": "mem_01XWmNowq2GUVBV4YAYAvJbW",
+    "path": "/baseline/EU/electronics/v001.json",
+    "updated_at": "2026-10-14T13:50:54.727463Z",
+    "content_sha256": "6d322834e03d05406842e46da74a89942391e9c260975bc2871873cdac5ac8af"
+  },
+  {
+    "id": "mem_01Ey3dm3erc4yVKtBsKX3uZy",
+    "path": "/baseline/EU/cross_category/v001.json",
+    "updated_at": "2026-10-14T13:50:54.413648Z",
+    "content_sha256": "69b6244ef58f13a4f8bd477e8bd34180baab1cd59c64fab6df7c27bc03720809"
+  },
+  {
+    "id": "mem_01R6LXD4R582LZ9mL3vmkEqA",
+    "path": "/baseline/EU/cosmetics_personal_care/v001.json",
+    "updated_at": "2026-10-14T13:50:54.237969Z",
+    "content_sha256": "28c98f6380dae6bec1b025a8a2488f2e92569fc4cfd1ff7c62f10f3cbfe4d498"
+  },
+  {
+    "id": "mem_01AXDCLtq3hHKjUNBYeLewH3",
+    "path": "/baseline/EU/clothing_textiles/v001.json",
+    "updated_at": "2026-10-14T13:50:54.088532Z",
+    "content_sha256": "73019a84266b608c4e6e3f40b82339c00f30b53e580fe22cea6256716f5f7769"
+  },
+  {
+    "id": "mem_0111jKCjd9mNKBU1RYY29qee",
+    "path": "/baseline/EU/alcoholic_beverages_spirits/v001.json",
+    "updated_at": "2026-10-14T13:50:53.935936Z",
+    "content_sha256": "8046809270b70114c2663d2b9138d5502c84c2563ae4eb1128e04326b4f161e2"
+  },
+  {
+    "id": "mem_015aj9t4MiLyCUvgmkp73tyv",
+    "path": "/baseline/ES/food_nonalcoholic_beverages/v001.json",
+    "updated_at": "2026-10-14T13:50:53.768875Z",
+    "content_sha256": "6c54a7c668d218c9500c7b6900c396b2776afd75c668f9587fb710d88b58b720"
+  },
+  {
+    "id": "mem_01SKxXpmXi43eP292cK1oJQh",
+    "path": "/baseline/ES/cross_category/v001.json",
+    "updated_at": "2026-10-14T13:50:53.594750Z",
+    "content_sha256": "b1c4dc0d8725b2b36d33300632bae454cf3ca1eccf1f86438ecbee781322e11f"
+  },
+  {
+    "id": "mem_01Ug39o1rQuUnZ5rVsaX2nAH",
+    "path": "/baseline/EEA/cross_category/v001.json",
+    "updated_at": "2026-10-14T13:50:53.436871Z",
+    "content_sha256": "bc67bfc9a8886c578c3447b42c28eecdd05db6a98c7cf6683714b6375e34bc25"
+  },
+  {
+    "id": "mem_01HBxrU84RUA3LHExrSHaeU2",
+    "path": "/baseline/DE/food_nonalcoholic_beverages/v001.json",
+    "updated_at": "2026-10-14T13:50:53.293977Z",
+    "content_sha256": "b1bb14842360fb75c373a8ba30deef54ef32d1ab9a917ed8405bf4f7a5bc755c"
+  },
+  {
+    "id": "mem_0165Nkvk14cjucmFVqibnBoV",
+    "path": "/baseline/DE/cross_category/v001.json",
+    "updated_at": "2026-10-14T13:50:53.123442Z",
+    "content_sha256": "ff82a8b2ae1a969bec55583234a526ea8cead18b37cc6ea644b969a55db15134"
+  },
+  {
+    "id": "mem_01EiiqEhpha7ou3S37JYwGip",
+    "path": "/baseline/CA/food_nonalcoholic_beverages/v001.json",
+    "updated_at": "2026-10-14T13:50:52.943237Z",
+    "content_sha256": "6afcb5584692714f3513bc2ccded80dfd4ccf2b5461d58a4e4122a433e2913d4"
+  },
+  {
+    "id": "mem_01SCo8ZbccYWgZeVGQQjTVCq",
+    "path": "/baseline/CA/cross_category/v001.json",
+    "updated_at": "2026-10-14T13:50:52.785764Z",
+    "content_sha256": "65d347ef778d41ce57d9e0fc1561ddc9504a877a09f48587c665c00ad1824cf1"
+  },
+  {
+    "id": "mem_01A2ZbJDB8gvcAFb6kmtLYfT",
+    "path": "/baseline/CA/cosmetics_personal_care/v001.json",
+    "updated_at": "2026-10-14T13:50:52.625320Z",
+    "content_sha256": "aa5b1d3bf06c55d15ffed4f1dce9a694ec4b9dc98e1ab69202e344217ae5659c"
+  },
+  {
+    "id": "mem_01GKq3dvg2okFZ4dEes94ic2",
+    "path": "/baseline/CA/clothing_textiles/v001.json",
+    "updated_at": "2026-10-14T13:50:52.473771Z",
+    "content_sha256": "3f44649b25e2fd6611b6934d6b7abcb266b269231efcd935349f1e4bc4b5ce15"
+  },
+  {
+    "id": "mem_01DjRd9Civsu4aUawYq3Zzci",
+    "path": "/schema/monitoring-source.schema.json",
+    "updated_at": "2026-10-14T13:22:38.710016Z",
+    "content_sha256": "5dbb16bba65dea37c27af9ec727be840c3408b4f3150f254b5af11dda32633f9"
+  },
+  {
+    "id": "mem_01QbgvAExMbGStyKijjaxrnN",
+    "path": "/schema/record.schema.json",
+    "updated_at": "2026-10-14T13:22:38.270370Z",
+    "content_sha256": "acb6107465dd51d4786bcafca6b1845a681a255ba7a54d98f4772ca978d9f0ef"
+  },
+  {
+    "id": "mem_019f5PWZddcPMSMgdWY3y6Xr",
+    "path": "/schema/alert-event.schema.json",
+    "updated_at": "2026-10-14T13:22:37.897865Z",
+    "content_sha256": "f1e056595c2fb8d31f82db0036255ef5996cd1da0ce4fc103b1100b93f250cf5"
+  },
+  {
+    "id": "mem_01LeW5nmmxg1kB4c6uo61956",
+    "path": "/README.md",
+    "updated_at": "2026-10-14T13:22:37.515366Z",
+    "content_sha256": "3175020f85f15d84c46a369d060b4f57d87c22c368086cc9fd620542b35af7fe"
+  }
+]

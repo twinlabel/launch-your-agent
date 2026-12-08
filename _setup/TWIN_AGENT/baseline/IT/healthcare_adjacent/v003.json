@@ -1,0 +1,84 @@
+{
+ "version": 3,
+ "written_at": "2026-10-14",
+ "supersedes": "v002",
+ "change_summary": "Replaced the placeholder (v002) with two verified records: IT-healthcare_adjacent-md-italian-dlgs-137-2022 (device information in Italian at delivery, professional and lay) and IT-healthcare_adjacent-food-supplements-dlgs-169-2004 (national mandatory label statements incl. keep out of reach of children under 3).",
+ "records": [
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "Italian label/IFU.",
+   "fields_symbols_languages": "Italian",
+   "exceptions": "Art. 6(1): non-conforming devices may be shown at fairs with a visible notice.",
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "record_id": "IT-healthcare_adjacent-md-italian-dlgs-137-2022",
+   "market": "IT",
+   "product_category": "healthcare_adjacent",
+   "product_subcategory": "medical devices (MDR) delivered to end users in Italy",
+   "requirement": "Information and indications for any type of medical device supplied in writing by the manufacturer to users and patients under MDR Annex I §23 must be in Italian at the time of delivery to the final user, whether for professional or any other use.",
+   "regulation": "D.Lgs. 5 agosto 2022, n. 137, art. 6(2) (national implementation of Reg. (EU) 2017/745)",
+   "authority": "Ministero della Salute",
+   "physical_label_impact": "Italian label/IFU for all devices, including professional-only devices (no English derogation).",
+   "digital_label_impact": "Italian e-IFU only where MDR/Reg. 2021/2226 allows electronic IFU; Italian language applies to it.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2022-08-05;137~art6",
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + text grep (Normattiva art. 6)",
+    "note": "Consistent with EC MDR language table Rev. 3 (Aug 2025), which flags Italian information as not recently confirmed."
+   },
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   }
+  },
+  {
+   "tier": 1,
+   "authority_type": "national",
+   "physical_change_required_note": "IT-specific supplement statements on label.",
+   "fields_symbols_languages": "Italian; 'integratore alimentare'",
+   "exceptions": null,
+   "status": "in_force",
+   "deadline_class": "unknown",
+   "effective_or_deadline_date": null,
+   "enforcement_date": null,
+   "date_not_confirmed": true,
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": null,
+   "last_verified_date": "2026-10-14",
+   "record_id": "IT-healthcare_adjacent-food-supplements-dlgs-169-2004",
+   "market": "IT",
+   "product_category": "healthcare_adjacent",
+   "product_subcategory": "food supplements (integratori alimentari) sold in Italy",
+   "requirement": "Food supplements must be sold as 'integratore alimentare' (or permitted synonym) and the label must carry: the categories/nature of characterising nutrients or substances; recommended daily dose; warning not to exceed it; statement that supplements are not a substitute for a varied diet; statement to keep out of reach of children under three years of age; and the nutritional/physiological effect attributed to the product. Amounts are stated numerically per daily dose. No therapeutic/prevention claims and no claim that a balanced diet is insufficient.",
+   "regulation": "D.Lgs. 21 maggio 2004, n. 169, art. 6 (transposing Dir. 2002/46/EC)",
+   "authority": "Ministero della Salute",
+   "physical_label_impact": "Italian-specific statements (e.g. 'fuori dalla portata dei bambini al di sotto dei tre anni di età') printed on pack.",
+   "digital_label_impact": "No digital-only option; product pages can mirror the statements.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2004-05-21;169~art6",
+   "confidence": "high",
+   "verification": {
+    "method": "curl HTTP 200 + text grep (Normattiva art. 6)",
+    "note": "Art. 6(4) still cross-refers to repealed D.Lgs. 109/1992 (FIC now applies); national notification duty (art. 10) not a label item."
+   },
+   "null_reasons": {
+    "effective_or_deadline_date": "Requirement verified as currently in force on the cited official source; its original effective date was not verified in this run and no upcoming deadline applies.",
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date.",
+    "publication_date": "The source page does not display a publication or last-updated date that could be confirmed."
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "detected_at": "2026-10-14",
+ "market": "SE",
+ "product_category": "clothing_textiles",
+ "record_id": "SE-clothing_textiles-swedish-fibre-label",
+ "change_type": "new_evidence",
+ "material": false,
+ "before": "v002 records: SE-clothing_textiles-national-deviation-status (placeholder: no national deviation verified; digital_presentation to_verify)",
+ "after": "v003: Replaced the 'no national deviation verified' placeholder (v002) with verified record SE-clothing_textiles-swedish-fibre-label (Konsumentverket business guidance: fibre label/marking must be in Swedish). No new national deviation from Reg. 1007/2011 found; Sweden applies the Art. 16(3) official-language default. New/revised record_ids: SE-clothing_textiles-swedish-fibre-label.",
+ "source_url": "https://konsumentverket-se-prod.azurewebsites.net/for-foretag/regler-per-omradebransch/markning-av-textila-produkter/",
+ "confidence": "medium",
+ "materiality_note": "Baseline top-up: obligations newly recorded or re-verified; no change in the underlying law was detected relative to the previous baseline state, so material=false and no outbox alert (per run instructions)."
+}

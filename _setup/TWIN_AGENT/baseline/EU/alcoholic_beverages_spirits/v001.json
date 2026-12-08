@@ -1,0 +1,119 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 3 record(s) for EU x alcoholic_beverages_spirits. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "EU-alcoholic_beverages_spirits-wine-e-label",
+   "market": "EU",
+   "tier": 1,
+   "product_category": "alcoholic_beverages_spirits",
+   "product_subcategory": "wine and aromatised wine products",
+   "requirement": "Wine and aromatised wine products produced from 8 December 2023 must declare ingredients and nutrition. The on-label nutrition declaration may be limited to energy value (symbol 'E' allowed) with the full declaration and the list of ingredients provided by electronic means identified on the package/label; allergens must always appear physically; the e-label must not show sales/marketing content and must not collect or track user data.",
+   "regulation": "Regulation (EU) No 1308/2013 Art. 119 (as amended by Reg. (EU) 2021/2117); Reg. (EU) No 251/2014 Art. 5; Delegated Reg. (EU) 2019/33 as amended",
+   "authority": "European Commission (DG AGRI) / national wine control bodies",
+   "authority_type": "EU",
+   "physical_label_impact": "Energy value and allergens (plus all other compulsory particulars) stay on the bottle label.",
+   "digital_label_impact": "Full nutrition declaration and ingredient list MAY be delivered via QR/e-label; strict no-marketing and no-tracking rules — TwinLabel must serve a clean, cookie-free regulatory page separate from marketing content.",
+   "digital_presentation": "allowed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Allergens and energy value must remain printed.",
+   "fields_symbols_languages": "Energy (E); ingredients heading; allergens; e-label identification on label; official EU language(s) per Member State practice",
+   "exceptions": "Wine solely for export exempt from ingredients/nutrition from 2027-09-19 (Reg. (EU) 2026/471).",
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2023-12-08",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://publications.europa.eu/resource/celex/32021R2117",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": "2021-12-06",
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "human_readable_url": "https://eur-lex.europa.eu/eli/reg/2021/2117/oj/eng",
+   "verification": {
+    "method": "CELLAR full text (32021R2117)",
+    "note": "Art. 119(4)-(5) derogations (energy 'E', electronic means, no marketing/no tracking) and application from 8 Dec 2023 confirmed"
+   }
+  },
+  {
+   "record_id": "EU-alcoholic_beverages_spirits-wine-package-2026-471",
+   "market": "EU",
+   "tier": 1,
+   "product_category": "alcoholic_beverages_spirits",
+   "product_subcategory": "wine, de-alcoholised wine, aromatised wine; GI spirit drinks",
+   "requirement": "Regulation (EU) 2026/471 ('wine package', in force 18 March 2026): from 19 September 2027 de-alcoholised wine categories must use 'alcohol-free' (<=0.5% vol, with '0,0 %' if <=0.05%) or 'reduced alcohol' and 'produced by de-alcoholisation'; compulsory particulars need appear only once per packaging; ingredients/nutrition not required for wine solely for export. It empowers the Commission to adopt delegated acts for a harmonised (language-free, pictogram) identification of the e-label and its layout — not yet adopted. For GI spirit drinks the obligation to show the producer name in the same field of vision as the GI was removed.",
+   "regulation": "Regulation (EU) 2026/471 amending Regs (EU) 1308/2013, 251/2014, 2021/2115 and 2024/1143",
+   "authority": "European Commission (DG AGRI) / national wine control bodies",
+   "authority_type": "EU",
+   "physical_label_impact": "Relabel de-alcoholised wines by 2027-09-19 (stocks labelled before may be sold until exhausted); future harmonised e-label pictogram may require label artwork update.",
+   "digital_label_impact": "Commission DA will harmonise how the e-label is signposted (pictogram instead of words) and its presentation — expect a TwinLabel template update.",
+   "digital_presentation": "allowed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Category terms for de-alcoholised wine are physical-label terms.",
+   "fields_symbols_languages": "'alcohol-free', '0,0 %', 'reduced alcohol', 'produced by de-alcoholisation'; future e-label pictogram",
+   "exceptions": "Labelled-before-2027-09-19 stocks may be sold until exhausted.",
+   "status": "upcoming",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2027-09-19",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://publications.europa.eu/resource/celex/32026R0471",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": "2026-02-26",
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "human_readable_url": "https://eur-lex.europa.eu/eli/reg/2026/471",
+   "verification": {
+    "method": "CELLAR full text (32026R0471) + EUR-Lex/EP Legislative Train via search",
+    "note": "Art. 6: Art. 1 point (10) applies from 19 September 2027; Art. 5 transitional stocks; Art. 4 spirits GI amendment"
+   }
+  },
+  {
+   "record_id": "EU-alcoholic_beverages_spirits-spirits-ingredient-exemption",
+   "market": "EU",
+   "tier": 1,
+   "product_category": "alcoholic_beverages_spirits",
+   "product_subcategory": "spirit drinks, beer and other beverages >1.2% vol (non-wine)",
+   "requirement": "Beverages over 1.2% alcohol (other than wine/aromatised wine) remain exempt at EU level from mandatory ingredient list and nutrition declaration; if a nutrition declaration is given it may be limited to energy value. Member States may keep national ingredient-listing measures pending EU rules. All other FIC and spirit-drink compulsory particulars (name, ABV, allergens, net quantity, etc.) must be physical.",
+   "regulation": "Regulation (EU) No 1169/2011 Art. 16(4), 30(4), 41; Regulation (EU) 2019/787 (spirit drinks)",
+   "authority": "European Commission (DG SANTE / DG AGRI)",
+   "authority_type": "EU",
+   "physical_label_impact": "Allergens, ABV and other compulsory particulars on label; national add-ons (e.g. FR pregnancy warning) also physical.",
+   "digital_label_impact": "Voluntary e-labels (industry practice) may carry ingredients/energy; no EU rule allowing digital substitution of compulsory particulars.",
+   "digital_presentation": "optional",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Allergens and compulsory particulars cannot move to QR.",
+   "fields_symbols_languages": "ABV, allergens, sales denomination, GI rules",
+   "exceptions": "National ingredient-listing measures allowed (Art. 41 FIC).",
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2014-12-13",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://publications.europa.eu/resource/celex/32011R1169",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": "2011-11-22",
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "human_readable_url": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj/eng",
+   "verification": {
+    "method": "CELLAR full text (32011R1169)",
+    "note": "Art. 16(4), 30(4), 41 checked"
+   }
+  }
+ ]
+}

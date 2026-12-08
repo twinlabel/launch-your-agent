@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 1 record(s) for EU x food_nonalcoholic_beverages. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "EU-food_nonalcoholic_beverages-fic-mandatory-particulars",
+   "market": "EU",
+   "tier": 1,
+   "product_category": "food_nonalcoholic_beverages",
+   "product_subcategory": "prepacked food and soft drinks",
+   "requirement": "Prepacked food must carry the FIC mandatory particulars (name, ingredients with emphasised allergens, quantities, net quantity, date marking, storage/use conditions, business operator name/address, origin where required, instructions, nutrition declaration) on the package or an attached label, legibly (x-height >=1.2 mm, 0.9 mm for small packs) and in a language easily understood where marketed (Member States may impose languages). For distance selling the mandatory information (except date) must be available before purchase.",
+   "regulation": "Regulation (EU) No 1169/2011 (FIC), Art. 9, 12-15, 17-35, 44",
+   "authority": "European Commission (DG SANTE) / national food authorities",
+   "authority_type": "EU",
+   "physical_label_impact": "All mandatory particulars must be on the pack/attached label; national language requirements apply.",
+   "digital_label_impact": "No general EU permission to move mandatory particulars to a QR code; digital may only supplement (and must not mislead). Online shops must show the particulars before purchase.",
+   "digital_presentation": "not_addressed",
+   "digital_insufficient": true,
+   "physical_change_required_note": "QR codes cannot replace FIC mandatory particulars on prepacked food.",
+   "fields_symbols_languages": "Art. 9 list; allergen emphasis; nutrition table; font size; language per Member State",
+   "exceptions": "Small packages (<10 cm2) and non-prepacked food have reduced requirements; national rules for non-prepacked foods.",
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2014-12-13",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://publications.europa.eu/resource/celex/32011R1169",
+   "source_type": "legislation",
+   "source_status": "verified",
+   "publication_date": "2011-11-22",
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "human_readable_url": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj/eng",
+   "verification": {
+    "method": "CELLAR full text (32011R1169)",
+    "note": "Articles 9, 13, 14, 15 checked"
+   }
+  }
+ ]
+}

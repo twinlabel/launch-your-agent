@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "written_at": "2026-10-14",
+ "supersedes": null,
+ "change_summary": "Initial baseline (run 2026-10-14): 1 record(s) for UK x electronics. Verified against official sources on 2026-10-14; see run report runs/2026-10-14-baseline.md for gaps.",
+ "records": [
+  {
+   "record_id": "UK-electronics-gb-energy-label",
+   "market": "UK",
+   "tier": 1,
+   "product_category": "electronics",
+   "product_subcategory": "energy-labelled products in GB/NI",
+   "requirement": "Energy labels for products placed on the GB market must show the UK flag, English text and, where applicable, a QR code linking to the required model information on a publicly accessible website (GB label generator); NI uses the EU label with EPREL QR. UKCA or CE marking can be used in GB indefinitely for many product regulations.",
+   "regulation": "Energy Information Regulations (assimilated Reg. (EU) 2017/1369 as applied in GB); Product Safety and Metrology etc. (Amendment) Regulations 2024 (CE recognition)",
+   "authority": "OPSS / BEIS successor (DESNZ)",
+   "authority_type": "national",
+   "physical_label_impact": "GB-specific label variant (UK flag); separate NI/EU label.",
+   "digital_label_impact": "QR on label required where applicable (GB: model information website; NI: EPREL).",
+   "digital_presentation": "required",
+   "digital_insufficient": true,
+   "physical_change_required_note": "Physical label stays.",
+   "fields_symbols_languages": "UK flag; QR; English",
+   "exceptions": null,
+   "status": "in_force",
+   "deadline_class": "confirmed",
+   "effective_or_deadline_date": "2021-01-01",
+   "enforcement_date": null,
+   "date_not_confirmed": false,
+   "null_reasons": {
+    "enforcement_date": "No separate enforcement date published by the source; enforcement follows the application/effective date."
+   },
+   "source_url": "https://www.gov.uk/guidance/the-energy-labelling-of-products",
+   "source_type": "regulator_guidance",
+   "source_status": "verified",
+   "publication_date": "2026-04-08",
+   "last_verified_date": "2026-10-14",
+   "confidence": "high",
+   "verification": {
+    "method": "GOV.UK content API (HTTP 200)",
+    "note": "CE recognition: https://www.gov.uk/guidance/placing-manufactured-goods-on-the-market-in-great-britain (HTTP 200)"
+   }
+  }
+ ]
+}
