@@ -64,12 +64,10 @@ class RegistryTests(unittest.TestCase):
         result = _run(reg, lambda: reg.get_label_requirements(request(product_category="dairy")))
         self.assertEqual(result["status"], "unsupported_request")
 
-    def test_get_rule_returns_rule_with_parent_record(self):
+    def test_get_rule_does_not_return_draft_in_prod(self):
         reg = registry()
         rule_id = reg.get_label_requirements(request(include_drafts=True))["draft_rules"][0]["rule_id"]
-        result = reg.get_rule(rule_id)
-        self.assertEqual(result["rule"]["rule_id"], rule_id)
-        self.assertEqual(result["parent_record"]["record_id"], result["rule"]["parent_record_id"])
+        self.assertEqual(reg.get_rule(rule_id)["status"], "not_found")
 
     def test_get_rule_not_found(self):
         self.assertEqual(registry().get_rule("no-such-rule")["status"], "not_found")
@@ -141,6 +139,28 @@ class DevModeTests(unittest.TestCase):
         result = _run(reg, lambda: reg.get_rule("DEV_SELF_REVIEW_TEST"))
         self.assertEqual(result["status"], "not_found")
         self.assertEqual(result["environment"], "prod")
+
+    def test_dev_get_rule_marks_unapproved_rule_as_not_served(self):
+        seed_id = json.loads((HERE / "EU" / "food_nonalcoholic_beverages" / "v001.json").read_text(encoding="utf-8"))["rules"][0]["rule_id"]
+        reg = self.dev_registry()
+        result = _run(reg, lambda: reg.get_rule(seed_id))
+        self.assertEqual(result["rule"]["review"]["state"], "draft")
+        self.assertIs(result["rule"]["served_for_assessment"], False)
+        self.assertIn("DRAFT", result["rule"]["draft_warning"])
+
+    def test_dev_get_rule_marks_approved_rule_as_served(self):
+        reg = self.dev_registry()
+        result = _run(reg, lambda: reg.get_rule("DEV_SELF_REVIEW_TEST"))
+        self.assertIs(result["rule"]["served_for_assessment"], True)
+        self.assertNotIn("draft_warning", result["rule"])
+        self.assertEqual(result["parent_record"]["record_id"], result["rule"]["parent_record_id"])
+
+    def test_prod_get_rule_never_returns_unapproved_rule(self):
+        seed_id = json.loads((HERE / "EU" / "food_nonalcoholic_beverages" / "v001.json").read_text(encoding="utf-8"))["rules"][0]["rule_id"]
+        reg = self.prod_registry()
+        result = _run(reg, lambda: reg.get_rule(seed_id))
+        self.assertEqual(result["status"], "not_found")
+        self.assertNotIn("rule", result)
 
     def test_prod_unpinned_version_excludes_dev_layer(self):
         reg = self.prod_registry()
