@@ -68,7 +68,7 @@ Lets the engine, annotator and golden tests be built against rules that load, wi
 - CI fails if a `dev_unreviewed` approval appears in a release marked for production.
 - When a `regulatory_reviewer` is named, a rule is promoted by a new version in which that reviewer re-approves the same content. Dev approvals are never converted in place.
 
-**Verification expectations.** Before approving a rule under `dev_unreviewed`, the developer checks the article reference and parameters against the EUR-Lex text and records what was checked in `verified_against`. Parameters not found in the source, such as the 80 cm² small-pack threshold, must be omitted from `params` or marked `test_only: true`. This is a verification of sourcing, not legal review.
+**Verification expectations.** Before approving a rule under `dev_unreviewed`, the developer checks the article reference and parameters against the EUR-Lex text and records what was checked in `verified_against`. Parameters not found in the source, must be omitted from `params` or marked `test_only: true`. This is a verification of sourcing, not legal review.
 
 **Exit criteria (before any external user).** All of the following, or the dev mode stays off:
 
@@ -175,14 +175,15 @@ Product types whose rules sit in other baseline categories (alcoholic beverages 
 Field rules:
 
 - `check.evaluator` names an evaluator registered in `services/rules/engine.py`. A rule whose evaluator is not registered becomes `needs_review`, never skipped.
-- `check.params` carries machine-checkable parameters, for example `{"min_x_height_mm": 1.2, "min_x_height_small_pack_mm": 0.9, "small_pack_area_cm2": 80}`. Parameter values must come from the cited source, not from engineering. The 1.2 mm and 0.9 mm values appear in the baseline text. The 80 cm² threshold does **not**, and is unverified until a reviewer confirms it against the source.
+- `check.params` carries machine-checkable parameters, for example `{"min_x_height_mm": 1.2, "min_x_height_small_pack_mm": 0.9, "small_pack_area_cm2": 80}`. Parameter values must come from the cited source, not from engineering. All three values are in Art. 13(2)-(3) of Regulation (EU) No 1169/2011 as published (checked 2026-12-01, see `fic-seed-verification.md`). That check covers the 2011 text only. Amendments are not checked, so a reviewer must confirm against the consolidated text before production approval.
 - `effective_date` on a rule may only narrow the parent's date. It never overrides it.
 - `severity` is one of `blocking`, `major`, `minor`, `informational`. `severity_basis` is `proposed` until a reviewer sets it to `reviewed`.
 - `review.state`: `draft`, `in_review`, `approved`, `retired`. **Only `approved` rules are served for assessment.** Draft rules may be served only to the review UI, flagged as draft.
 - `review.verified_against` records the exact source text or version the reviewer checked, with date.
 - `confidence` is `high`, `medium` or `low`. Anything below `high` produces a `needs_review` finding, not a pass or fail.
 - `member_states` empty means EU-wide. National rules get their own rules with `member_states` set and their own citations.
-- `exemptions` and `conditions` are structured and evaluable, for example `{"type": "pack_area_below_cm2", "value": 10}`. Free text goes in `requirement`.
+- `exemptions` and `conditions` are structured entries with `type`, `articles`, `description` and `evaluable`. In v002 every entry has `evaluable: false`: the engine does not evaluate them. `get_label_requirements` passes them through unchanged in the served rule, so the checker can see which exemptions or open conditions could apply. Making an entry evaluable, for example `{"type": "pack_area_below_cm2", "value": 10, "evaluable": true}`, needs an engine change and tests. Free text goes in `requirement`.
+- `default_result` is optional. v002 sets it to `needs_review` on `EU_FIC_NET_QUANTITY`, `EU_FIC_DATE_MARKING`, `EU_FIC_STORAGE` and `EU_FIC_ORIGIN`. It is passed through and not evaluated yet. Meaning: it applies only when the element is absent or cannot be decided, where an unread exemption could apply. When the element is present the rule still passes, so a present net quantity must not become `needs_review`.
 
 ## Applicability filtering
 
@@ -278,24 +279,27 @@ If `pin` values are null, the server resolves the current versions and returns t
 4. CI publishes a new `rule_layer_version` to the `rule-layer` container. Versions are immutable and retained 10 years so earlier assessments can be reproduced.
 5. When the Watch changes a parent record, rules pointing to it are flagged `in_review` until a reviewer re-confirms them.
 
-## Seed rules to author first (all draft)
+## Seed rules (v002, all draft)
 
-Article mappings are proposals from the baseline record's article list. A reviewer must verify each against EUR-Lex before approval. Lot number is not in the baseline FIC record's article list and probably needs a separate parent record and source.
+`EU/food_nonalcoholic_beverages/v002.json` supersedes v001 and is not deployed. It applies the corrections in `fic-seed-verification.md`. Every rule is `draft` with `severity_basis: proposed`, and `verified_against` is set to the OJ L 304 (22.11.2011) as-published text read on 2026-12-01 by the developer. That is a sourcing check, not legal review, and the consolidated text and amendments are not checked. A reviewer must verify each rule against the consolidated text before approval. Lot number is not in the baseline FIC record's article list and probably needs a separate parent record and source.
 
-| Proposed `rule_id` | Requirement area | Proposed article | Proposed evaluator | Proposed severity |
-|---|---|---|---|---|
-| `EU_FIC_LEGIBILITY` | Minimum x-height, small-pack variant | Art. 13 | `min_x_height` | major |
-| `EU_FIC_LANGUAGE` | Language easily understood; member-state language | Art. 15 | `language_present` | major |
-| `EU_FIC_NAME` | Name of the food | Art. 17 | `element_present` | blocking |
-| `EU_FIC_INGREDIENTS` | List of ingredients | Art. 18 | `element_present` | blocking |
-| `EU_FIC_ALLERGEN_EMPHASIS` | Allergen emphasis | Art. 21 | `allergen_emphasis` | blocking |
-| `EU_FIC_NET_QUANTITY` | Net quantity | Art. 23 | `element_present` | blocking |
-| `EU_FIC_DATE_MARKING` | Durability date or use-by | Art. 24 | `element_present_conditional` | blocking |
-| `EU_FIC_STORAGE` | Storage and use conditions | Art. 25 | `element_present_conditional` | major |
-| `EU_FIC_ORIGIN` | Country of origin where required | Art. 26 | `element_present_conditional` | major |
-| `EU_FIC_OPERATOR` | Responsible operator name and address | Art. 8-9 | `element_present` | blocking |
-| `EU_FIC_NUTRITION_PRESENT` | Nutrition declaration present | Art. 30-35 | `nutrition_table_present` | blocking |
-| `EU_FIC_NUTRITION_FORMAT` | Required nutrients, units, per-100 basis | Art. 30-35 | `nutrition_table_format` | major |
+| `rule_id` | Requirement area | Article | Evaluator | Severity (proposed) | Open items in the data |
+|---|---|---|---|---|---|
+| `EU_FIC_LEGIBILITY` | Minimum x-height, small-pack variant | Art. 13(2)-(3) | `min_x_height` | major | Annex IV x-height measurement must be defined in the evaluator |
+| `EU_FIC_LANGUAGE` | Language easily understood | Art. 15 | `language_present` | major | Member-state language rules need their own rules |
+| `EU_FIC_NAME` | Name of the food | Art. 17 | `element_present` | blocking | Annex VI particulars not read |
+| `EU_FIC_INGREDIENTS` | List of ingredients | Art. 18(1) | `element_present` | blocking | Exemptions: Art. 19(1), 16(2), 16(4) |
+| `EU_FIC_ALLERGEN_EMPHASIS` | Allergen emphasis | Art. 21 | `allergen_emphasis` | blocking | Needs consolidated Annex II list |
+| `EU_FIC_NET_QUANTITY` | Net quantity | Art. 23(1) | `element_present` | blocking | Annex IX unread, `default_result: needs_review` |
+| `EU_FIC_DATE_MARKING` | Durability date or use-by | Art. 24(1)-(2) | `element_present_conditional` | blocking | Annex X 1(d) read in part, `default_result: needs_review` |
+| `EU_FIC_STORAGE` | Storage and use conditions | Art. 25(1)-(2) | `element_present_conditional` | major | Needs a product data source, `default_result: needs_review` |
+| `EU_FIC_ORIGIN` | Country of origin where required | Art. 26(2)-(3) | `element_present_conditional` | major | Implementing acts not verified, `default_result: needs_review` |
+| `EU_FIC_OPERATOR` | Responsible operator name and address | Art. 9(1)(h), 8(1) | `element_present` | blocking | Exemption: Art. 16(2) small packs |
+| `EU_FIC_NUTRITION_PRESENT` | Nutrition declaration present | Art. 9(1)(l), 29-35 | `nutrition_table_present` | blocking | Exemptions: Art. 29(1), 16(4), 16(2), 16(3) with Annex V (partly read) |
+| `EU_FIC_NUTRITION_FORMAT` | Required nutrients, units, per-100 basis | Art. 30(1), 32(1)-(2), 34(1)-(2) | `nutrition_table_format` | major | Same exemptions plus Art. 30(4)-(5) |
+| `EU_FIC_SAME_FIELD_OF_VISION` (new) | Name and net quantity in the same field of vision | Art. 13(5)-(6) | `same_field_of_vision` (stub) | major | Geometry not defined: the stub always returns `needs_review` with reason "field-of-vision geometry not defined" |
+
+`supplement` is not in any rule's `product_types`, because supplements are `not_covered` and are excluded from the nutrition section by Art. 29(1).
 
 Group rules not in the baseline yet and needing their own parent records before authoring: nutrition and health claims, lot number, alcohol strength, packaging identification and environmental-claims rules (PPWR and green-claims records exist in the baseline's cross-category cell), and every member-state rule.
 
@@ -307,6 +311,9 @@ Group rules not in the baseline yet and needing their own parent records before 
 - Whether pinned baseline versions need an immutable snapshot, depending on the Watch's own retention.
 - Where rule files are authored (repository) before CI publishes them to the `rule-layer` container.
 - Counsel confirmation of the 10-year retention period.
+- Engine support for evaluable exemptions and `default_result`, so the data in v002 has an effect. Until then, only the passed-through fields tell the checker about open conditions.
+- Definition of "field of vision" for `EU_FIC_SAME_FIELD_OF_VISION`.
+- Consolidated-text check of Articles 9, 21 and 26, and Annexes II, V, IX, X, XI, XIII, plus the implementing acts for Art. 26.
 
 ## Tests
 
@@ -323,7 +330,9 @@ Group rules not in the baseline yet and needing their own parent records before 
 - `ENVIRONMENT=prod` never serves a `dev_unreviewed` rule, and the setting cannot be changed from a request.
 - `ENVIRONMENT=dev` marks every response with `environment` and `unreviewed_rules_served`, and every finding from a `dev_unreviewed` rule carries the banner text.
 - A `dev_unreviewed` rule file cannot be published to a path the prod server reads.
-- Parameters not found in the source (80 cm²) are absent from `params` or marked `test_only: true`.
+- Parameters not found in the source are absent from `params` or marked `test_only: true`. The 80 cm² value is sourced to Art. 13(3) and carries no `test_only` flag.
+- `exemptions`, `conditions` and `default_result` pass through to the served rule unchanged and are not evaluated. A rule without `default_result` does not gain one.
+- A rule using the stub `same_field_of_vision` validates, is served once approved, and returns `needs_review`. It does not raise `evaluator_unregistered`.
 - The parent date check uses `effective_or_deadline_date`. Null or `date_not_confirmed: true` goes to `forthcoming`.
 - Product types outside the category mapping (alcohol, supplements) appear in `coverage.not_covered`.
 - The MCP server's identity cannot write to either container.
